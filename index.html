@@ -79,16 +79,16 @@
       background-color: var(--card);
       color: #0F172A;
       border-bottom: 1px solid var(--border);
-      padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
-      padding-bottom: 12px;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+      padding-bottom: 14px;
       padding-left: 16px;
       padding-right: 16px;
       z-index: 20;
     }
 
-    @media (display-mode: standalone) {
+    @media all and (display-mode: standalone) {
       .app-header {
-        padding-top: calc(env(safe-area-inset-top, 44px) + 10px);
+        padding-top: max(calc(env(safe-area-inset-top, 0px) + 24px), 76px);
       }
     }
 
@@ -200,7 +200,7 @@
     // 1. CONFIG（アプリ設定・級定義・ロードマップ定義）
     // =========================================================================
     const CONFIG = {
-      APP_VERSION: 'v2.2',
+      APP_VERSION: 'v2.3',
       STORAGE_KEY: 'futsuken_study_app_v1',
       LEGACY_KEYS: ['futsuken_app_v3', 'futsuken_app_v2', 'futsuken_app_v1'],
       LEVELS: ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'],
@@ -1610,8 +1610,7 @@
             </section>
 
             <p class="text-center text-xs font-semibold text-[#6B7280] pt-1 pb-2">
-              アプリバージョン：${CONFIG.APP_VERSION}（ライトヘッダー・コード整理版）<br />
-              <span class="text-[11px] font-normal">保存キー：${CONFIG.STORAGE_KEY}</span>
+              アプリバージョン：${CONFIG.APP_VERSION}（上部余白拡張版） / 保存キー：${CONFIG.STORAGE_KEY}
             </p>
           </div>
         `;
