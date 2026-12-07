@@ -2,14 +2,14 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>仏検 学習ノート｜5級〜1級対応</title>
 
   <!-- iOS Safari / PWA スタンドアロン表示設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="仏検ノート" />
   <meta name="theme-color" content="#1E3A5F" />
+  <meta name="apple-mobile-web-app-title" content="仏検ノート" />
   <meta name="format-detection" content="telephone=no" />
 
   <!-- Tailwind CSS -->
@@ -24,9 +24,15 @@
       --line: #E2E8F0;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    /* ステータスバー裏側・オーバースクロール時もディープネイビーに統一 */
+    html {
       margin: 0; padding: 0;
-      background: var(--bg); color: var(--ink);
+      background-color: #1E3A5F;
+      overscroll-behavior-y: none;
+    }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--bg); color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       font-size: 16px; line-height: 1.6;
       overscroll-behavior-y: none;
@@ -38,11 +44,24 @@
     .fr { font-size: 1.125rem; line-height: 1.5; letter-spacing: 0.01em; }
     .fr-xl { font-size: 1.5rem; line-height: 1.35; }
     .shell { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--bg); position: relative; }
-    .top-bar { padding-top: env(safe-area-inset-top); background: var(--navy); }
-    .main-area { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    /* ヘッダー：ステータスバーと一体化させ、十分な上部・下部余白を確保 */
+    .top-bar {
+      position: sticky;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background-color: #1E3A5F;
+      padding-top: calc(env(safe-area-inset-top, 20px) + 14px);
+      padding-bottom: 14px;
+    }
+    .main-area { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+    /* 下部タブ：ホームバーと干渉しないよう余白を確保 */
     .bottom-bar {
       max-width: 480px; width: 100%; left: 50%; transform: translateX(-50%);
-      padding-bottom: env(safe-area-inset-bottom);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    }
+    /* トースト通知もヘッダー下に配置 */
+    .toast-wrap {
+      top: calc(env(safe-area-inset-top, 20px) + 74px);
     }
     .no-sb::-webkit-scrollbar { display: none; }
     .no-sb { -ms-overflow-style: none; scrollbar-width: none; }
@@ -50,9 +69,9 @@
 </head>
 <body>
   <div class="shell shadow-sm">
-    <!-- 固定ヘッダー（セーフエリア対応） -->
-    <header class="top-bar sticky top-0 z-30 text-white shadow-sm">
-      <div class="h-14 px-4 flex items-center justify-between gap-2">
+    <!-- 固定ヘッダー（セーフエリア対応・ステータスバー一体化） -->
+    <header class="top-bar text-white shadow-sm">
+      <div class="px-4 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="px-2 py-0.5 rounded-lg bg-white/15 text-xs font-bold shrink-0">仏検</span>
           <h1 id="hdr-title" class="text-base font-bold truncate">ホーム・進捗</h1>
@@ -73,7 +92,7 @@
   </div>
 
   <!-- トースト通知 -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden w-[92%] max-w-[440px] pointer-events-none">
+  <div id="toast" class="toast-wrap fixed left-1/2 -translate-x-1/2 z-[110] hidden w-[92%] max-w-[440px] pointer-events-none">
     <div id="toast-box" class="px-4 py-3 rounded-xl shadow-lg text-white text-sm font-bold text-center"></div>
   </div>
 
@@ -96,7 +115,8 @@
     // =========================================================================
     // 1. 安全なストレージラッパー（iOS/iframeでも絶対クラッシュしない）
     // =========================================================================
-    const STORAGE_KEY = 'futsuken_app_v3';
+    const STORAGE_KEY = 'futsuken_study_app_v1';
+    const LEGACY_STORAGE_KEY = 'futsuken_app_v3';
     const memoryFallback = {};
     const safeStorage = {
       get(key) {
@@ -560,7 +580,15 @@
     }
 
     function loadState() {
-      const raw = safeStorage.get(STORAGE_KEY);
+      let raw = safeStorage.get(STORAGE_KEY);
+      if (!raw) {
+        // 旧バージョンからのデータ引き継ぎ対応
+        const legacy = safeStorage.get(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          raw = legacy;
+          safeStorage.set(STORAGE_KEY, legacy);
+        }
+      }
       if (!raw) return createInitialState();
       try {
         const parsed = JSON.parse(raw);
