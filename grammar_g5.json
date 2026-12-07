@@ -1,0 +1,513 @@
+[
+  {
+    "id": "g5_pronunciation",
+    "grade": "5級",
+    "category": "発音・綴り",
+    "title": "発音・綴り字記号・リエゾン",
+    "summary": "音読とリスニングの土台になる綴り字記号、母音・子音の組み合わせ、語末子音、エリズィオンとリエゾンの基本法則。",
+    "keywords": ["発音", "読み方", "アクサン", "綴り字記号", "リエゾン", "アンシェヌマン", "エリズィオン", "鼻母音", "h", "無音のh", "有音のh", "CaReFuL"],
+    "tables": [
+      {
+        "caption": "5つの綴り字記号（アクサン類）",
+        "headers": ["記号名", "形", "役割・発音の目安", "代表例"],
+        "rows": [
+          ["アクサン・テギュ", "é", "狭い「エ」の音（口を横に引く）", "café / カフェ"],
+          ["アクサン・グラーヴ", "è, à, ù", "èは広い「エ」。à・ùは同音語の区別", "père / ペール"],
+          ["アクサン・シルコンフレックス", "â, ê, î, ô, û", "昔のsの脱落跡。êは広い「エ」", "hôtel / オテル"],
+          ["トレマ", "ë, ï, ü", "直前の母音と分け、独立して発音", "Noël / ノエル"],
+          ["セディーユ", "ç", "a, o, u の前で「ス」の音にする", "français / フランセ"]
+        ]
+      },
+      {
+        "caption": "頻出の母音・子音の組み合わせ",
+        "headers": ["綴り", "発音", "代表例①", "代表例②"],
+        "rows": [
+          ["ou", "ウ（唇を丸める）", "bonjour / ボンジュール", "vous / ヴ"],
+          ["u", "ユ（ウの口でイ）", "tu / テュ", "salut / サリュ"],
+          ["oi", "ワ", "moi / モワ", "trois / トロワ"],
+          ["ai, ei", "エ", "maison / メゾン", "neige / ネージュ"],
+          ["au, eau", "オ", "chaud / ショ", "beau / ボ"],
+          ["eu, œu", "ウとオの中間（丸唇エ）", "deux / ドゥ", "sœur / スール"],
+          ["an, am, en, em", "鼻母音アン（広め）", "France / フランス", "enfant / アンファン"],
+          ["in, im, ain, ein", "鼻母音アン（横引き）", "vin / ヴァン", "pain / パン"],
+          ["on, om", "鼻母音オン", "bon / ボン", "nom / ノン"],
+          ["ch", "シュ", "chat / シャ", "chocolat / ショコラ"],
+          ["gn", "ニュ", "montagne / モンターニュ", "champagne / シャンパーニュ"],
+          ["qu", "ク（uは発音しない）", "qui / キ", "quatre / キャトル"],
+          ["ph", "フ", "photo / フォト", "téléphone / テレフォン"],
+          ["ill（母音の後等）", "イユ", "famille / ファミーユ", "fille / フィーユ"]
+        ]
+      },
+      {
+        "caption": "リエゾン・エリズィオンの基本",
+        "headers": ["現象", "ルール", "例"],
+        "rows": [
+          ["語末子音", "原則発音しないが C, R, F, L は発音しやすい", "sac, mer, chef, hôtel / サック、メール、シェフ、オテル"],
+          ["エリズィオン", "e, a の後ろに母音・無音のhが来ると省略し ' を付ける", "l'ami, j'ai / ラミ、ジェ"],
+          ["義務リエゾン", "冠詞・人称代名詞・前の形容詞＋母音始まり", "les amis, nous avons / レ ザミ、ヌ ザヴォン"],
+          ["禁止リエゾン", "et の後ろ、有音のhの前、主語の名詞句の後ろ", "et un, les haricots / エ アン、レ アリコ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Les amis arrivent à l'hôtel.", "kana": "レ ザミ アリーヴ ア ロテル", "ja": "友人たちがホテルに到着します。", "note": "Les‿amis は義務リエゾン、l'hôtel は無音のhでエリズィオン" },
+      { "fr": "Je parle français et anglais.", "kana": "ジュ パルル フランセ エ アングレ", "ja": "私はフランス語と英語を話します。", "note": "et の後ろ（et // anglais）は必ずリエゾン禁止" }
+    ],
+    "points": [
+      "文字 h はフランス語では一切発音しません（無音のhはエリズィオン・リエゾン可、有音のhは不可）。",
+      "単語の末尾の -e（アクサンなし）や複数形の -s、動詞3人称複数の -ent は発音しません。",
+      "リエゾンすると s / x は [z]（ズ）、d は [t]（ト）、f は [v]（ヴ）の音で次の母音につながります（例：un grand ami = アン グラン タミ）。"
+    ]
+  },
+  {
+    "id": "g5_articles",
+    "grade": "5級",
+    "category": "冠詞・名詞・形容詞",
+    "title": "冠詞と縮約冠詞",
+    "summary": "名詞の前に必ず置く不定・定・部分冠詞の変化表と、前置詞 à / de との縮約、否定文での de 変化ルール。",
+    "keywords": ["冠詞", "不定冠詞", "定冠詞", "部分冠詞", "縮約", "un", "une", "des", "le", "la", "les", "du", "de la", "au", "aux", "否定", "de"],
+    "tables": [
+      {
+        "caption": "3種類の冠詞一覧",
+        "headers": ["種類", "男性単数", "女性単数", "母音・無音h前", "複数（男女共通）"],
+        "rows": [
+          ["不定冠詞（ある1つの）", "un / アン", "une / ユヌ", "un, une / アン、ユヌ", "des / デ"],
+          ["定冠詞（その・総称）", "le / ル", "la / ラ", "l' / ル", "les / レ"],
+          ["部分冠詞（いくらかの）", "du / デュ", "de la / ドゥ ラ", "de l' / ドゥ ル", "—"]
+        ]
+      },
+      {
+        "caption": "前置詞 à / de ＋ 定冠詞の縮約表",
+        "headers": ["前置詞", "+ le（男単）", "+ la（女単）", "+ l'（母音前）", "+ les（複数）"],
+        "rows": [
+          ["à（〜へ・〜に）", "au / オ", "à la / ア ラ", "à l' / ア ル", "aux / オ"],
+          ["de（〜の・〜から）", "du / デュ", "de la / ドゥ ラ", "de l' / ドゥ ル", "des / デ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Je vais au cinéma avec des amis.", "kana": "ジュ ヴェ オ シネマ アヴェック デ ザミ", "ja": "私は友人たちと映画館へ行きます。", "note": "à + le cinéma → au cinéma（縮約）" },
+      { "fr": "Je bois du café, mais je ne bois pas de lait.", "kana": "ジュ ボワ デュ カフェ、メ ジュ ヌ ボワ パ ドゥ レ", "ja": "私はコーヒーを飲みますが、牛乳は飲みません。", "note": "否定文の直接目的語では部分冠詞 du が de に変化" },
+      { "fr": "J'aime le chocolat.", "kana": "ジェム ル ショコラ", "ja": "私はチョコレートが好きです。", "note": "aimer など好悪の動詞の目的語は「総称の定冠詞」" }
+    ],
+    "points": [
+      "否定文（ne ... pas）の直接目的語では、不定冠詞（un/une/des）と部分冠詞（du/de la/de l'）はすべて de (母音前 d') に変化します。",
+      "例外：être の後ろ（Ce n'est pas un chat.）や定冠詞（Je n'aime pas le café.）は de に変わりません。",
+      "職業・身分・国籍を être の後ろで言うときは無冠詞が基本です（Je suis étudiant.）。"
+    ]
+  },
+  {
+    "id": "g5_nouns",
+    "grade": "5級",
+    "category": "冠詞・名詞・形容詞",
+    "title": "名詞の性数変化",
+    "summary": "語尾から推測できる名詞の性（男性・女性）の傾向と、単数から複数・男性形から女性形への変化パターン。",
+    "keywords": ["名詞", "男性名詞", "女性名詞", "複数形", "性数一致", "-tion", "-ment", "-al", "-aux", "-eau", "-eaux"],
+    "tables": [
+      {
+        "caption": "語尾による名詞の性の傾向（目安）",
+        "headers": ["性", "代表的な語尾", "代表例①", "代表例②"],
+        "rows": [
+          ["男性になりやすい", "-age, -ment, -eau", "un fromage / アン フロマージュ", "un appartement / アン ナパルトマン"],
+          ["男性になりやすい", "-isme, -ier, -oir", "un cahier / アン カイエ", "un miroir / アン ミロワール"],
+          ["女性になりやすい", "-tion, -sion, -té", "une station / ユヌ スタスィオン", "une université / ユヌ ユニヴェルスィテ"],
+          ["女性になりやすい", "-ette, -ence, -ie", "une baguette / ユヌ バゲット", "une boulangerie / ユヌ ブランジュリー"]
+        ]
+      },
+      {
+        "caption": "名詞の複数形の作り方",
+        "headers": ["パターン", "変化ルール", "単数", "複数"],
+        "rows": [
+          ["規則変化", "語尾に -s（発音しない）", "un livre / アン リーヴル", "des livres / デ リーヴル"],
+          ["-s, -x, -z 終わり", "形が変わらない", "un fils / アン フィス", "des fils / デ フィス"],
+          ["-au, -eau, -eu", "語尾に -x（発音しない）", "un gâteau / アン ガトー", "des gâteaux / デ ガトー"],
+          ["-al 終わり", "-al → -aux（オ）", "un journal / アン ジュルナル", "des journaux / デ ジュルノー"],
+          ["重要不規則", "暗記必須（目・仕事など）", "un œil / アン ヌイユ", "des yeux / デ ズィユ"]
+        ]
+      },
+      {
+        "caption": "人を表す名詞の男性形 → 女性形",
+        "headers": ["語尾パターン", "男性形", "女性形"],
+        "rows": [
+          ["基本（+ e）", "un ami / アン ナミ", "une amie / ユヌ アミ"],
+          ["-er → -ère", "un boulanger / アン ブランジェ", "une boulangère / ユヌ ブランジェール"],
+          ["-eur → -euse", "un vendeur / アン ヴァンドゥール", "une vendeuse / ユヌ ヴァンドゥーズ"],
+          ["-teur → -trice", "un acteur / アン ナクトゥール", "une actrice / ユヌ アクトリス"],
+          ["-ien → -ienne", "un musicien / アン ミュズィスィアン", "une musicienne / ユヌ ミュズィスィエンヌ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "J'achète deux gâteaux et des journaux.", "kana": "ジャシェット ドゥ ガトー エ デ ジュルノー", "ja": "私はケーキを2つと新聞を買います。", "note": "gâteau→gâteaux, journal→journaux" },
+      { "fr": "Ma sœur est musicienne.", "kana": "マ スール エ ミュズィスィエンヌ", "ja": "私の姉（妹）は音楽家です。", "note": "女性名詞に合わせて musicienne" }
+    ],
+    "points": [
+      "名詞は必ず冠詞（un / une や le / la）とセットで音読して性を覚えるのが最も確実です。",
+      "頻出の例外に注意：une page（ページ）、une plage（浜辺）、une image（絵）は -age でも女性名詞。un musée（美術館）、un lycée（高校）は -ée でも男性名詞。"
+    ]
+  },
+  {
+    "id": "g5_adjectives",
+    "grade": "5級",
+    "category": "冠詞・名詞・形容詞",
+    "title": "形容詞の性数変化と位置",
+    "summary": "形容詞の女性形・複数形・男性第2形（母音前）の変化表と、名詞の「前」に置く頻出形容詞のまとめ。",
+    "keywords": ["形容詞", "性数一致", "位置", "語順", "beau", "bel", "nouveau", "vieux", "blanc", "bon", "cher", "男性第2形", "前置き"],
+    "tables": [
+      {
+        "caption": "形容詞の性数変化（規則・頻出不規則）",
+        "headers": ["意味", "男性単数", "女性単数", "男性複数", "女性複数"],
+        "rows": [
+          ["大きい（規則）", "grand / グラン", "grande / グランド", "grands / グラン", "grandes / グランド"],
+          ["若い（-e不変）", "jeune / ジュヌ", "jeune / ジュヌ", "jeunes / ジュヌ", "jeunes / ジュヌ"],
+          ["良い（子音重ね）", "bon / ボン", "bonne / ボンヌ", "bons / ボン", "bonnes / ボンヌ"],
+          ["高価な（-er→-ère）", "cher / シェール", "chère / シェール", "chers / シェール", "chères / シェール"],
+          ["幸せな（-eux→-euse）", "heureux / ウルー", "heureuse / ウルーズ", "heureux / ウルー", "heureuses / ウルーズ"],
+          ["スポーツ好き（-f→-ve）", "sportif / スポルティフ", "sportive / スポルティーヴ", "sportifs / スポルティフ", "sportives / スポルティーヴ"],
+          ["白い（不規則）", "blanc / ブラン", "blanche / ブランシュ", "blancs / ブラン", "blanches / ブランシュ"],
+          ["長い（不規則）", "long / ロン", "longue / ロング", "longs / ロン", "longues / ロング"],
+          ["優しい（不規則）", "gentil / ジャンティ", "gentille / ジャンティーユ", "gentils / ジャンティ", "gentilles / ジャンティーユ"]
+        ]
+      },
+      {
+        "caption": "男性第2形を持つ重要形容詞（母音・無音hの前）",
+        "headers": ["意味", "男性単数（子音前）", "男性第2形（母音前）", "女性単数", "男性複数"],
+        "rows": [
+          ["美しい", "beau / ボ", "bel / ベル", "belle / ベル", "beaux / ボ"],
+          ["新しい", "nouveau / ヌヴォ", "nouvel / ヌヴェル", "nouvelle / ヌヴェル", "nouveaux / ヌヴォ"],
+          ["古い・年老いた", "vieux / ヴュー", "vieil / ヴイェイユ", "vieille / ヴイェイユ", "vieux / ヴュー"]
+        ]
+      },
+      {
+        "caption": "原則「名詞の前」に置く頻出形容詞",
+        "headers": ["グループ", "形容詞", "使用例"],
+        "rows": [
+          ["大きさ・長さ", "grand, petit, gros, long / グラン、プティ、グロ、ロン", "une grande maison / ユヌ グランド メゾン"],
+          ["良さ・美しさ", "bon, mauvais, beau, joli / ボン、モヴェ、ボ、ジョリ", "un bon restaurant / アン ボン レストラン"],
+          ["新旧・年齢", "nouveau, vieux, jeune / ヌヴォ、ヴュー、ジュヌ", "un bel hôtel / アン ベル オテル"],
+          ["順番・その他", "premier, dernier, autre, même / プルミエ、デルニエ、オートル、メーム", "le premier jour / ル プルミエ ジュール"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "C'est un bel appartement.", "kana": "セ タン ベル アパルトマン", "ja": "それは素敵なアパートです。", "note": "appartement が母音始まりの男性単数なので bel" },
+      { "fr": "J'ai acheté de jolies fleurs.", "kana": "ジェ アシュテ ドゥ ジョリ フルール", "ja": "私はきれいな花を買いました。", "note": "名詞の前に複数形容詞が来ると不定冠詞 des は de に変化" }
+    ],
+    "points": [
+      "フランス語の形容詞は原則「名詞の後ろ」（色・国籍・形など）に置きますが、上の表の短く頻出な形容詞は「名詞の前」に置きます。",
+      "複数名詞の前に形容詞が来るとき、不定冠詞 des は de に変わるのが標準ルールです（des fleurs → de belles fleurs）。",
+      "男性と女性が混ざった複数の主語・名詞を修飾するときは「男性複数形」にします。"
+    ]
+  },
+  {
+    "id": "g5_poss_dem",
+    "grade": "5級",
+    "category": "冠詞・名詞・形容詞",
+    "title": "所有形容詞・指示形容詞",
+    "summary": "「私の〜」「この〜」を表す所有形容詞・指示形容詞の完全変化表と、女性名詞でも母音前で mon / ton / son を使う特例。",
+    "keywords": ["所有形容詞", "指示形容詞", "mon", "ma", "mes", "ton", "son", "notre", "votre", "leur", "ce", "cet", "cette", "ces"],
+    "tables": [
+      {
+        "caption": "所有形容詞の一覧（後ろの名詞の性数に一致）",
+        "headers": ["所有者", "男性単数（＆母音前女単）", "女性単数（子音前）", "複数（男女共通）"],
+        "rows": [
+          ["私の (je)", "mon / モン", "ma / マ", "mes / メ"],
+          ["君の (tu)", "ton / トン", "ta / タ", "tes / テ"],
+          ["彼・彼女の (il/elle)", "son / ソン", "sa / サ", "ses / セ"],
+          ["私たちの (nous)", "notre / ノートル", "notre / ノートル", "nos / ノ"],
+          ["あなた（方）の (vous)", "votre / ヴォートル", "votre / ヴォートル", "vos / ヴォ"],
+          ["彼ら・彼女らの (ils/elles)", "leur / ルール", "leur / ルール", "leurs / ルール"]
+        ]
+      },
+      {
+        "caption": "指示形容詞の一覧（この・その・あの）",
+        "headers": ["区分", "形", "使用例", "意味"],
+        "rows": [
+          ["男性単数（子音前）", "ce / ス", "ce livre / ス リーヴル", "この本"],
+          ["男性単数（母音・無音h前）", "cet / セット", "cet hôtel / セット オテル", "このホテル"],
+          ["女性単数（すべて）", "cette / セット", "cette école / セット エコル", "この学校"],
+          ["複数（男女共通）", "ces / セ", "ces enfants / セ ザンファン", "これらの子どもたち"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "C'est mon amie Marie.", "kana": "セ モン ナミ マリ", "ja": "こちらは私の女友達のマリです。", "note": "amie は女性名詞だが母音始まりなので ma ではなく mon" },
+      { "fr": "Cet homme habite dans cette maison.", "kana": "セット オム アビット ダン セット メゾン", "ja": "この男性はこの家に住んでいます。", "note": "homme は無音のhの男性単数なので cet" }
+    ],
+    "points": [
+      "所有形容詞は「持ち主の性別」ではなく「後ろに続く名詞の性・数」で決まります（彼の母 = sa mère、彼女の父 = son père）。",
+      "女性単数名詞でも母音・無音のhで始まる場合は、発音しやすくするため ma / ta / sa ではなく mon / ton / son を使います（例：mon école）。",
+      "指示形容詞で「これ」と「あれ」を区別したいときは名詞の後ろに -ci（近い）／-là（遠い）を付けます（ce livre-ci / ce livre-là）。"
+    ]
+  },
+  {
+    "id": "g5_subject_tonic",
+    "grade": "5級",
+    "category": "代名詞",
+    "title": "主語人称代名詞・強勢形・on",
+    "summary": "動詞を動かす主語人称代名詞と、前置詞の後ろや強調に使う強勢形（独立形）の対応表、および会話頻出の on の3用法。",
+    "keywords": ["人称代名詞", "主語", "強勢形", "moi", "toi", "lui", "elle", "nous", "vous", "eux", "elles", "on", "私たち", "前置詞"],
+    "tables": [
+      {
+        "caption": "主語人称代名詞 vs 強勢形（独立形）",
+        "headers": ["人称", "主語形", "強勢形", "強勢形の用例"],
+        "rows": [
+          ["1人称単数", "je / ジュ", "moi / モワ", "avec moi / アヴェック モワ"],
+          ["2人称単数", "tu / テュ", "toi / トワ", "chez toi / シェ トワ"],
+          ["3人称単数（男）", "il / イル", "lui / リュイ", "pour lui / プール リュイ"],
+          ["3人称単数（女）", "elle / エル", "elle / エル", "sans elle / サン ゼル"],
+          ["1人称複数", "nous / ヌ", "nous / ヌ", "chez nous / シェ ヌ"],
+          ["2人称複・敬称", "vous / ヴ", "vous / ヴ", "avec vous / アヴェック ヴ"],
+          ["3人称複数（男）", "ils / イル", "eux / ウ", "pour eux / プール ウ"],
+          ["3人称複数（女）", "elles / エル", "elles / エル", "avec elles / アヴェック エル"]
+        ]
+      },
+      {
+        "caption": "主語 on の3つの意味（動詞は3人称単数）",
+        "headers": ["用法", "意味", "例文"],
+        "rows": [
+          ["① 一般の人々", "人々は・世間では", "En France, on parle français. / アン フランス、オン パルル フランセ"],
+          ["② 私たち（口語）", "私たちは（= nous）", "On va au cinéma ? / オン ヴァ オ シネマ"],
+          ["③ 不特定の誰か", "誰かが", "On frappe à la porte. / オン フラッブ ア ラ ポルト"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Moi, j'aime le tennis. Et toi ?", "kana": "モワ、ジェム ル テニス。エ トワ？", "ja": "私はテニスが好きです。君は？", "note": "主語の強調や単独の返答には強勢形を使う" },
+      { "fr": "Tu viens chez moi ce soir ?", "kana": "テュ ヴィアン シェ モワ ス ソワール？", "ja": "今夜うちに来る？", "note": "前置詞 chez の後ろは強勢形 moi" }
+    ],
+    "points": [
+      "強勢形を使う4大場面：①前置詞の後ろ（avec lui, chez moi）、②c'est の後ろ（C'est moi.）、③動詞なしの返答（Moi aussi.）、④主語の強調（Lui, il est grand.）。",
+      "3人称複数の強勢形「eux（ウ）」は最頻出の引っ掛けポイント（ils をそのまま前置詞の後ろに置かない）。",
+      "on は意味が「私たち」でも、動詞の活用は必ず「il / elle と同じ3人称単数」になります。"
+    ]
+  },
+  {
+    "id": "g5_core_verbs",
+    "grade": "5級",
+    "category": "動詞・時制",
+    "title": "4大基本動詞の現在形（être / avoir / aller / faire）",
+    "summary": "フランス語で最も使用頻度が高く、時制や熟語の土台になる4大不規則動詞の直説法現在形・横比較表。",
+    "keywords": ["動詞", "現在形", "不規則動詞", "être", "avoir", "aller", "faire", "suis", "ai", "vais", "fais", "sont", "ont", "vont", "font", "活用表"],
+    "tables": [
+      {
+        "caption": "4大基本動詞の現在形 6人称一覧（セルタップで音読）",
+        "headers": ["主語", "être（〜である）", "avoir（持つ）", "aller（行く）", "faire（する・作る）"],
+        "rows": [
+          ["je / j'", "je suis / ジュ スュイ", "j'ai / ジェ", "je vais / ジュ ヴェ", "je fais / ジュ フェ"],
+          ["tu", "tu es / テュ エ", "tu as / テュ ア", "tu vas / テュ ヴァ", "tu fais / テュ フェ"],
+          ["il / elle / on", "il est / イ レ", "il a / イ ラ", "il va / イル ヴァ", "il fait / イル フェ"],
+          ["nous", "nous sommes / ヌ ソム", "nous avons / ヌ ザヴォン", "nous allons / ヌ ザロン", "nous faisons / ヌ フゾン"],
+          ["vous", "vous êtes / ヴ ゼット", "vous avez / ヴ ザヴェ", "vous allez / ヴ ザレ", "vous faites / ヴ フェット"],
+          ["ils / elles", "ils sont / イル ソン", "ils ont / イ ルゾン", "ils vont / イル ヴォン", "ils font / イル フォン"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Comment allez-vous ? — Je vais très bien, merci.", "kana": "コマン タレ ヴ？ — ジュ ヴェ トレ ビアン、メルスィ", "ja": "ご機嫌いかがですか？ — とても元気です、ありがとう。", "note": "aller は体調・調子を尋ねる挨拶でも使う" },
+      { "fr": "Qu'est-ce que vous faites le week-end ?", "kana": "ケスク ヴ フェット ル ウィーケンド？", "ja": "週末は何をしていますか？", "note": "vous faites（× faisez）は5級・4級の超頻出問題" },
+      { "fr": "J'ai faim et j'ai vingt-cinq ans.", "kana": "ジェ ファン エ ジェ ヴァン サンカン", "ja": "お腹が空きました。私は25歳です。", "note": "年齢・空腹・渇き・寒暑は avoir を使う" }
+    ],
+    "points": [
+      "faire の nous faisons は「フェゾン」ではなく「フゾン」、vous faites（フェット）は -ez にならない最重要例外です。",
+      "3人称複数の語尾がすべて -ont（sont / ont / vont / font）で揃うため、縦ではなく横リズムで覚えると定着します。",
+      "avoir の熟語：avoir faim（空腹）、avoir soif（喉が渇く）、avoir chaud/froid（暑い/寒い）、avoir besoin de（〜が必要）。"
+    ]
+  },
+  {
+    "id": "g5_regular_verbs",
+    "grade": "5級",
+    "category": "動詞・時制",
+    "title": "規則動詞3群と語幹変化動詞",
+    "summary": "規則動詞（-er / -ir / -re）の現在形語尾パターンと、綴り・アクサンが変わる頻出 -er 動詞（manger / acheter 等）の整理。",
+    "keywords": ["規則動詞", "-er動詞", "-ir動詞", "-re動詞", "parler", "finir", "vendre", "語幹変化", "manger", "commencer", "acheter", "préférer", "appeler", "payer"],
+    "tables": [
+      {
+        "caption": "規則動詞3タイプの現在形活用表",
+        "headers": ["主語", "-er型：parler（話す）", "-ir型：finir（終える）", "-re型：vendre（売る）"],
+        "rows": [
+          ["je", "je parle / ジュ パルル", "je finis / ジュ フィニ", "je vends / ジュ ヴァン"],
+          ["tu", "tu parles / テュ パルル", "tu finis / テュ フィニ", "tu vends / テュ ヴァン"],
+          ["il / elle", "il parle / イル パルル", "il finit / イル フィニ", "il vend / イル ヴァン"],
+          ["nous", "nous parlons / ヌ パルロン", "nous finissons / ヌ フィニソン", "nous vendons / ヌ ヴァンドン"],
+          ["vous", "vous parlez / ヴ パルレ", "vous finissez / ヴ フィニセ", "vous vendez / ヴ ヴァンデ"],
+          ["ils / elles", "ils parlent / イル パルル", "ils finissent / イル フィニス", "ils vendent / イル ヴァンド"]
+        ]
+      },
+      {
+        "caption": "綴りが少し変わる重要 -er 動詞（要注意箇所のみ）",
+        "headers": ["タイプ", "動詞", "je / tu / il / ils", "nous（変化に注意）"],
+        "rows": [
+          ["-ger 動詞", "manger（食べる）", "je mange / ジュ マンジュ", "nous mangeons / ヌ マンジョン"],
+          ["-cer 動詞", "commencer（始める）", "je commence / ジュ コマンス", "nous commençons / ヌ コマンソン"],
+          ["e→è 型", "acheter（買う）", "j'achète / ジャシェット", "nous achetons / ヌ ザシュトン"],
+          ["é→è 型", "préférer（好む）", "je préfère / ジュ プレフェール", "nous préférons / ヌ プレフェロン"],
+          ["l/t 重ね型", "appeler（呼ぶ）", "j'appelle / ジャペル", "nous appelons / ヌ ザプロン"],
+          ["-yer 型", "payer（払う）", "je paie / ジュ ペ", "nous payons / ヌ ペイヨン"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Nous mangeons au restaurant et nous commençons à midi.", "kana": "ヌ マンジョン オ レストラン エ ヌ コマンソン ア ミディ", "ja": "私たちはレストランで食事をし、正午に始めます。", "note": "nous の前で音を保つため e や ç を挿入" },
+      { "fr": "J'achète du pain tous les matins.", "kana": "ジャシェット デュ パン トゥ レ マタン", "ja": "私は毎朝パンを買います。", "note": "acheter は nous/vous 以外で e が è に変化" }
+    ],
+    "points": [
+      "-er 動詞は je / tu / il / ils の4つがすべて同じ発音（語尾 -e, -es, -e, -ent は黙字）になります。",
+      "-ir 規則動詞（finir, choisir, réussir 等）は複数形で -iss- が入るのが特徴。partir や dormir は不規則動詞なので区別します。",
+      "語幹変化 -er 動詞のアクサン変化・子音重ねは「nous と vous 以外の4人称」で起き、-ger / -cer の変化は「nous のみ」で起きます。"
+    ]
+  },
+  {
+    "id": "g5_neg_interrog",
+    "grade": "5級",
+    "category": "文構造・表現",
+    "title": "否定・疑問の基本と疑問詞",
+    "summary": "否定文 ne...pas、否定疑問への答え方（oui / non / si）、3つの疑問文形式、基本疑問詞と quel の4変化。",
+    "keywords": ["否定文", "ne pas", "疑問文", "Est-ce que", "倒置", "oui", "non", "si", "疑問詞", "qui", "que", "quoi", "où", "quand", "comment", "pourquoi", "combien", "quel"],
+    "tables": [
+      {
+        "caption": "疑問文の3形式と返答（oui / non / si）",
+        "headers": ["形式", "作り方・ニュアンス", "例文"],
+        "rows": [
+          ["① 語尾上げ（口語）", "肯定文のまま語尾を上げて読む", "Tu aimes le café ? / テュ エム ル カフェ？"],
+          ["② Est-ce que（標準）", "文頭に Est-ce que (qu') を置く", "Est-ce que vous parlez français ? / エスク ヴ パルレ フランセ？"],
+          ["③ 主語・動詞の倒置", "動詞-主語代名詞（母音衝突時は -t-）", "Parle-t-il japonais ? / パルル ティル ジャポネ？"],
+          ["肯定疑問への返事", "はい＝oui ／ いいえ＝non", "Oui, j'aime le café. / ウィ、ジェム ル カフェ"],
+          ["否定疑問への返事", "いいえ、〜します＝si ／ ええ、しません＝non", "Tu ne viens pas ? — Si, je viens ! / テュ ヌ ヴィアン パ？ — スィ、ジュ ヴィアン"]
+        ]
+      },
+      {
+        "caption": "基本の疑問詞一覧",
+        "headers": ["疑問詞", "意味", "例文"],
+        "rows": [
+          ["qui / キ", "誰（を・が）", "Qui est-ce ? / キ エス？"],
+          ["que, qu'est-ce que / ク、ケスク", "何（を）", "Qu'est-ce que tu fais ? / ケスク テュ フェ？"],
+          ["où / ウ", "どこ（に・で）", "Où habitez-vous ? / ウ アビテ ヴ？"],
+          ["quand / カン", "いつ", "Quand partez-vous ? / カン パルテ ヴ？"],
+          ["comment / コマン", "どうやって・どんな", "Comment t'appelles-tu ? / コマン タペル テュ？"],
+          ["pourquoi / プルコワ", "なぜ（答えは parce que）", "Pourquoi es-tu content ? / プルコワ エ テュ コンタン？"],
+          ["combien (de) / コンビアン ドゥ", "いくら・いくつ", "C'est combien ? / セ コンビアン？"]
+        ]
+      },
+      {
+        "caption": "疑問形容詞 quel（どの・何の）の4変化（発音はすべてケル）",
+        "headers": ["性・数", "形", "例文"],
+        "rows": [
+          ["男性単数", "quel / ケル", "Quel temps fait-il ? / ケル タン フェ ティル？"],
+          ["女性単数", "quelle / ケル", "Quelle heure est-il ? / ケル ウール エ ティル？"],
+          ["男性複数", "quels / ケル", "Quels livres lisez-vous ? / ケル リーヴル リゼ ヴ？"],
+          ["女性複数", "quelles / ケル", "Quelles langues parlez-vous ? / ケル ラング パルレ ヴ？"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Vous n'aimez pas le poisson ? — Si, j'aime beaucoup le poisson.", "kana": "ヴ ネメ パ ル ポワソン？ — スィ、ジェム ボク ル ポワソン", "ja": "お魚はお好きではないのですか？ — いいえ、とても好きです。", "note": "否定疑問に対して肯定で返すときは必ず si" },
+      { "fr": "Combien de frères avez-vous ?", "kana": "コンビアン ドゥ フレール アヴェ ヴ？", "ja": "兄弟は何人いますか？", "note": "Combien de + 無冠詞複数名詞" }
+    ],
+    "points": [
+      "否定文は動詞を ne (n') ... pas で挟みます（例：Je n'ai pas de voiture.）。",
+      "「はい／いいえ」の si は、否定疑問文に対して内容を肯定するとき専用です。",
+      "倒置疑問で3人称単数の動詞が母音で終わる場合は、発音のため -t- を挟みます（Aime-t-il ...? / Va-t-elle ...?）。"
+    ]
+  },
+  {
+    "id": "g5_numbers_time",
+    "grade": "5級",
+    "category": "文構造・表現",
+    "title": "数字・序数・時刻・日付",
+    "summary": "0〜100の数詞ルール（70/80/90の法則）、序数、時刻の言い方、曜日・月・季節の早見表。",
+    "keywords": ["数字", "数詞", "序数", "時刻", "時間", "曜日", "月", "季節", "日付", "soixante-dix", "quatre-vingts", "midi", "minuit", "et quart", "et demie"],
+    "tables": [
+      {
+        "caption": "0〜100の重要数詞（つまずきやすい箇所を抜粋）",
+        "headers": ["数", "表記・読み", "数", "表記・読み"],
+        "rows": [
+          ["0〜5", "zéro, un, deux, trois, quatre, cinq / ゼロ、アン、ドゥ、トロワ、キャトル、サンク", "6〜10", "six, sept, huit, neuf, dix / スィス、セット、ユイット、ヌフ、ディス"],
+          ["11〜16", "onze, douze, treize, quatorze, quinze, seize / オンズ、ドゥーズ、トレーズ、キャトルズ、キャンズ、セーズ", "17〜20", "dix-sept, dix-huit, dix-neuf, vingt / ディセット、ディズユイット、ディズヌフ、ヴァン"],
+          ["21 / 30", "vingt et un, trente / ヴァンテアン、トラント", "40 / 50 / 60", "quarante, cinquante, soixante / キャラント、サンカント、ソワサント"],
+          ["70 / 71", "soixante-dix, soixante et onze / ソワサントディス、ソワサンテオンズ", "75", "soixante-quinze / ソワサントキャンズ"],
+          ["80 / 81", "quatre-vingts, quatre-vingt-un / キャトルヴァン、キャトルヴァンアン", "90 / 95 / 100", "quatre-vingt-dix, quatre-vingt-quinze, cent / キャトルヴァンディス、キャトルヴァンキャンズ、サン"]
+        ]
+      },
+      {
+        "caption": "時刻と序数の表現",
+        "headers": ["項目", "フランス語表現", "意味・ルール"],
+        "rows": [
+          ["正午 / 真夜中", "Il est midi. / イ レ ミディ", "12:00（真夜中0:00は Il est minuit.）"],
+          ["1時 / 3時", "Il est une heure. / イ レ ユ ヌール", "1時は単数 heure、2時以降は複数 heures"],
+          ["〜時15分", "Il est deux heures et quart. / イ レ ドゥ ズール エ キャール", "et quart（+15分）"],
+          ["〜時30分", "Il est trois heures et demie. / イ レ トロワ ズール エ ドゥミ", "midi/minuit のみ et demi（eなし）"],
+          ["〜時45分", "Il est quatre heures moins le quart. / イ レ キャト ルール モワン ル キャール", "4時15分前（= 3:45）"],
+          ["序数（1番目〜）", "premier, deuxième, troisième / プルミエ、ドゥズィエム、トロワズィエム", "基本は「数詞 + -ième」。1番目女性は première"]
+        ]
+      },
+      {
+        "caption": "曜日・月・季節",
+        "headers": ["分類", "一覧（左から順）"],
+        "rows": [
+          ["曜日（月〜日）", "lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche / ランディ、マルディ、メルクルディ、ジュディ、ヴァンドルディ、サムディ、ディマンシュ"],
+          ["1月〜6月", "janvier, février, mars, avril, mai, juin / ジャンヴィエ、フェヴリエ、マルス、アヴリル、メ、ジュアン"],
+          ["7月〜12月", "juillet, août, septembre, octobre, novembre, décembre / ジュイエ、ウット、セプタンブル、オクトーブル、ノヴァンブル、デサンブル"],
+          ["季節（春夏秋冬）", "au printemps, en été, en automne, en hiver / オ プランタン、アン ネテ、アン ノトンヌ、アン ニヴェール"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Nous sommes le premier mai.", "kana": "ヌ ソム ル プルミエ メ", "ja": "今日は5月1日です。", "note": "1日だけ序数 le premier、2日以降は普通の数字（le deux mai）" },
+      { "fr": "Le magasin ferme le lundi.", "kana": "ル マガザン フェルム ル ランディ", "ja": "その店は毎週月曜日に閉まります。", "note": "定冠詞 le + 曜日 ＝「毎週〜曜日に」（冠詞なしなら今度の月曜）" }
+    ],
+    "points": [
+      "21〜71の1の位には et が入りますが、81（quatre-vingt-un）と91（quatre-vingt-onze）には et が入りません。",
+      "80（quatre-vingts）の末尾の s は、後ろに数字が続くと脱落します（82 = quatre-vingt-deux）。",
+      "季節の前置詞は春だけ au printemps、夏・秋・冬はすべて en（en été / en automne / en hiver）です。"
+    ]
+  },
+  {
+    "id": "g5_cest_preps",
+    "grade": "5級",
+    "category": "文構造・表現",
+    "title": "c'est / il est と基本前置詞",
+    "summary": "「これは〜です」の c'est と il/elle est の決定的な使い分け、存在を表す il y a、基本の位置・移動前置詞のまとめ。",
+    "keywords": ["c'est", "ce sont", "il est", "elle est", "il y a", "前置詞", "à", "de", "chez", "dans", "sur", "sous", "devant", "derrière", "avec", "sans", "pour"],
+    "tables": [
+      {
+        "caption": "c'est（ce sont）vs il / elle est の判定表",
+        "headers": ["後ろに来るもの", "使う形", "例文"],
+        "rows": [
+          ["冠詞・所有形容詞＋名詞", "c'est / ce sont", "C'est un bon étudiant. / セ タン ボン ネテュディアン"],
+          ["固有名詞（人名など）", "c'est", "C'est Paul. / セ ポル"],
+          ["強勢形代名詞", "c'est", "C'est moi ! / セ モワ"],
+          ["無冠詞の職業・国籍・身分", "il / elle est", "Il est étudiant. / イ レ テュディアン"],
+          ["特定の人・物を指す形容詞", "il / elle est", "Elle est gentille. / エ レ ジャンティーユ"],
+          ["事柄・一般的な感想の形容詞", "c'est + 男性単数形", "Le français, c'est intéressant ! / ル フランセ、セ タンテレサン"]
+        ]
+      },
+      {
+        "caption": "存在表現 il y a と基本前置詞",
+        "headers": ["表現・前置詞", "意味・用法", "例文"],
+        "rows": [
+          ["il y a / イ リ ア", "〜がある・いる（否定：il n'y a pas de）", "Il y a un parc ici. / イ リ ア アン パルク イスィ"],
+          ["à / ア", "〜に・〜へ（地点・時刻・都市）", "J'habite à Tokyo. / ジャビット ア トキオ"],
+          ["de / ドゥ", "〜の・〜から（所属・起点）", "Je viens de Paris. / ジュ ヴィアン ドゥ パリ"],
+          ["chez / シェ", "〜の家・店に（後ろは人・店の人）", "Je vais chez le médecin. / ジュ ヴェ シェ ル メドゥサン"],
+          ["dans / ダン", "〜の中に", "dans le sac / ダン ル サック"],
+          ["sur / スュール", "〜の上に（接している）", "sur la table / スュール ラ ターブル"],
+          ["sous / ス", "〜の下に", "sous la chaise / ス ラ シェーズ"],
+          ["devant / ドゥヴァン", "〜の前に（反対：derrière 後ろに）", "devant la gare / ドゥヴァン ラ ギャール"],
+          ["entre / アントル", "〜の間に（2つの間）", "entre Paris et Lyon / アントル パリ エ リヨン"],
+          ["avec / アヴェック", "〜と一緒に（反対：sans 〜なしで）", "un café sans sucre / アン カフェ サン スュクル"],
+          ["pour / プール", "〜のために・〜行きの", "un cadeau pour toi / アン カド プール トワ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Il est japonais. C'est un ami japonais.", "kana": "イ レ ジャポネ。セ タン ナミ ジャポネ", "ja": "彼は日本人です。彼は日本人の友人です。", "note": "無冠詞なら Il est、冠詞 un が付けば C'est" },
+      { "fr": "Il n'y a pas de cinéma dans cette ville.", "kana": "イル ニャ パ ドゥ シネマ ダン セット ヴィル", "ja": "この街には映画館がありません。", "note": "il y a の否定でも不定冠詞は de に変わる" }
+    ],
+    "points": [
+      "迷ったら「後ろに冠詞（un/le/mon等）があるか」で判断します。冠詞付き名詞なら必ず C'est（複数 Ce sont）、無冠詞の職業・形容詞だけなら Il / Elle est。",
+      "chez は必ず「人（chez moi / chez Paul / chez le coiffeur）」と結びつき、場所の名詞（× chez la gare）には使えません。",
+      "c'est の後ろに形容詞を置いて一般的な感想を言うとき、形容詞は元の名詞が女性でも常に「男性単数形」になります（La musique, c'est bon.）。"
+    ]
+  }
+]

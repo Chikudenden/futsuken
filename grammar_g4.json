@@ -1,0 +1,610 @@
+[
+  {
+    "id": "g4_irreg_verbs1",
+    "grade": "4級",
+    "category": "動詞・時制",
+    "title": "頻出不規則動詞①（法助動詞・基本）",
+    "summary": "不定詞と組む法助動詞（pouvoir / vouloir / devoir / savoir）と、派生語の多い重要基本動詞（connaître / venir / tenir / prendre）の現在形一覧。",
+    "keywords": ["不規則動詞", "現在形", "活用表", "pouvoir", "vouloir", "devoir", "savoir", "connaître", "venir", "tenir", "prendre", "peux", "veux", "dois", "sais", "viens", "prends", "apprendre", "comprendre"],
+    "tables": [
+      {
+        "caption": "法助動詞4種（＋不定詞で使う最重要動詞）",
+        "headers": ["主語", "pouvoir（できる）", "vouloir（欲しい・したい）", "devoir（ねばならぬ）", "savoir（知っている）"],
+        "rows": [
+          ["je", "je peux / ジュ プ", "je veux / ジュ ヴ", "je dois / ジュ ドワ", "je sais / ジュ セ"],
+          ["tu", "tu peux / テュ プ", "tu veux / テュ ヴ", "tu dois / テュ ドワ", "tu sais / テュ セ"],
+          ["il / elle", "il peut / イル プ", "il veut / イル ヴ", "il doit / イル ドワ", "il sait / イル セ"],
+          ["nous", "nous pouvons / ヌ プヴォン", "nous voulons / ヌ ヴロン", "nous devons / ヌ ドゥヴォン", "nous savons / ヌ サヴォン"],
+          ["vous", "vous pouvez / ヴ プヴェ", "vous voulez / ヴ ヴレ", "vous devez / ヴ ドゥヴェ", "vous savez / ヴ サヴェ"],
+          ["ils / elles", "ils peuvent / イル プーヴ", "ils veulent / イル ヴル", "ils doivent / イル ドワーヴ", "ils savent / イル サーヴ"]
+        ]
+      },
+      {
+        "caption": "基本不規則動詞4種（派生動詞も同じ活用）",
+        "headers": ["主語", "connaître（知っている）", "venir（来る）", "tenir（持つ・保つ）", "prendre（取る）"],
+        "rows": [
+          ["je", "je connais / ジュ コネ", "je viens / ジュ ヴィアン", "je tiens / ジュ ティアン", "je prends / ジュ プラン"],
+          ["tu", "tu connais / テュ コネ", "tu viens / テュ ヴィアン", "tu tiens / テュ ティアン", "tu prends / テュ プラン"],
+          ["il / elle", "il connaît / イル コネ", "il vient / イル ヴィアン", "il tient / イル ティアン", "il prend / イル プラン"],
+          ["nous", "nous connaissons / ヌ コネソン", "nous venons / ヌ ヴノン", "nous tenons / ヌ トゥノン", "nous prenons / ヌ プルノン"],
+          ["vous", "vous connaissez / ヴ コネセ", "vous venez / ヴ ヴネ", "vous tenez / ヴ トゥネ", "vous prenez / ヴ プルネ"],
+          ["ils / elles", "ils connaissent / イル コネス", "ils viennent / イル ヴィエンヌ", "ils tiennent / イル ティエンヌ", "ils prennent / イル プレンヌ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Je peux parler français, mais je dois étudier encore.", "kana": "ジュ プ パルレ フランセ、メ ジュ ドワ ゼテュディエ アンコール", "ja": "私はフランス語を話せますが、もっと勉強しなければなりません。", "note": "pouvoir / devoir は前置詞なしで不定詞を続ける" },
+      { "fr": "Je sais jouer du piano, et je connais bien Paris.", "kana": "ジュ セ ジュエ デュ ピアノ、エ ジュ コネ ビアン パリ", "ja": "私はピアノを弾けますし、パリをよく知っています。", "note": "savoir＋不定詞・事実 ／ connaître＋人・場所・作品" },
+      { "fr": "Ils prennent le train et ils viennent à midi.", "kana": "イル プレンヌ ル トラン エ イル ヴィエンヌ ア ミディ", "ja": "彼らは電車に乗って正午に来ます。", "note": "prendre / venir は3人称複数で n が重なる" }
+    ],
+    "points": [
+      "savoir と connaître の区別は4級超頻出：人・場所・本などの名詞は connaître、不定詞（〜できる）や que節・事実を知っているときは savoir を使います。",
+      "prendre と同じ活用：apprendre（学ぶ）、comprendre（理解する）。venir と同じ活用：revenir（戻る）、devenir（〜になる）。",
+      "pouvoir の倒置疑問で je のときだけ「Puis-je ... ?（〜してもよろしいですか？）」という特別形を使います。"
+    ]
+  },
+  {
+    "id": "g4_irreg_verbs2",
+    "grade": "4級",
+    "category": "動詞・時制",
+    "title": "頻出不規則動詞②（日常・移動）",
+    "summary": "日常会話と読解に欠かせない12の不規則動詞（voir / dire / lire / écrire / boire / partir / sortir / dormir / ouvrir / mettre / recevoir 等）の現在形表。",
+    "keywords": ["不規則動詞", "現在形", "voir", "croire", "dire", "dites", "lire", "écrire", "boire", "partir", "sortir", "dormir", "ouvrir", "mettre", "recevoir"],
+    "tables": [
+      {
+        "caption": "日常・知覚・飲食の重要6動詞",
+        "headers": ["主語", "voir（見る）", "croire（信じる）", "dire（言う）", "lire（読む）", "écrire（書く）", "boire（飲む）"],
+        "rows": [
+          ["je", "je vois / ジュ ヴォワ", "je crois / ジュ クロワ", "je dis / ジュ ディ", "je lis / ジュ リ", "j'écris / ジェクリ", "je bois / ジュ ボワ"],
+          ["tu", "tu vois / テュ ヴォワ", "tu crois / テュ クロワ", "tu dis / テュ ディ", "tu lis / テュ リ", "tu écris / テュ エクリ", "tu bois / テュ ボワ"],
+          ["il / elle", "il voit / イル ヴォワ", "il croit / イル クロワ", "il dit / イル ディ", "il lit / イル リ", "il écrit / イ レクリ", "il boit / イル ボワ"],
+          ["nous", "nous voyons / ヌ ヴォワヨン", "nous croyons / ヌ クロワヨン", "nous disons / ヌ ディゾン", "nous lisons / ヌ リゾン", "nous écrivons / ヌ ゼクリヴォン", "nous buvons / ヌ ビュヴォン"],
+          ["vous", "vous voyez / ヴ ヴォワイエ", "vous croyez / ヴ クロワイエ", "vous dites / ヴ ディット", "vous lisez / ヴ リゼ", "vous écrivez / ヴ ゼクリヴェ", "vous buvez / ヴ ビュヴェ"],
+          ["ils / elles", "ils voient / イル ヴォワ", "ils croient / イル クロワ", "ils disent / イル ディーズ", "ils lisent / イル リーズ", "ils écrivent / イ ルゼクリーヴ", "ils boivent / イル ボワーヴ"]
+        ]
+      },
+      {
+        "caption": "移動・動作の重要6動詞",
+        "headers": ["主語", "partir（出発する）", "sortir（外出する）", "dormir（眠る）", "ouvrir（開ける）", "mettre（置く・着る）", "recevoir（受け取る）"],
+        "rows": [
+          ["je", "je pars / ジュ パール", "je sors / ジュ ソール", "je dors / ジュ ドール", "j'ouvre / ジュヴル", "je mets / ジュ メ", "je reçois / ジュ ルソワ"],
+          ["tu", "tu pars / テュ パール", "tu sors / テュ ソール", "tu dors / テュ ドール", "tu ouvres / テュ ウヴル", "tu mets / テュ メ", "tu reçois / テュ ルソワ"],
+          ["il / elle", "il part / イル パール", "il sort / イル ソール", "il dort / イル ドール", "il ouvre / イ ルヴル", "il met / イル メ", "il reçoit / イル ルソワ"],
+          ["nous", "nous partons / ヌ パルトン", "nous sortons / ヌ ソルトン", "nous dormons / ヌ ドルモン", "nous ouvrons / ヌ ズヴロン", "nous mettons / ヌ メトン", "nous recevons / ヌ ルスヴォン"],
+          ["vous", "vous partez / ヴ パルテ", "vous sortez / ヴ ソルテ", "vous dormez / ヴ ドルメ", "vous ouvrez / ヴ ズヴレ", "vous mettez / ヴ メテ", "vous recevez / ヴ ルスヴェ"],
+          ["ils / elles", "ils partent / イル パルト", "ils sortent / イル ソルト", "ils dorment / イル ドルム", "ils ouvrent / イ ルズヴル", "ils mettent / イル メット", "ils reçoivent / イル ルソワーヴ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Qu'est-ce que vous dites ? — Je dis que nous buvons du thé.", "kana": "ケスク ヴ ディット？ — ジュ ディ ク ヌ ビュヴォン デュ テ", "ja": "何とおっしゃっていますか？ — 私たちは紅茶を飲んでいると言っています。", "note": "vous dites（× disez）と nous buvons は定番の引っ掛け" },
+      { "fr": "J'ouvre la fenêtre et je pars à huit heures.", "kana": "ジュヴル ラ フネートル エ ジュ パール ア ユイ トゥール", "ja": "私は窓を開けて8時に出発します。", "note": "ouvrir は -ir だが現在形は -er 動詞と同じ語尾" }
+    ],
+    "points": [
+      "dire の2人称複数は「vous dites」（-ez にならない3大例外：vous êtes / vous faites / vous dites）。",
+      "ouvrir / offrir / découvrir は -ir 動詞ですが、現在形の語尾は -er 動詞とまったく同じ（-e, -es, -e, -ons, -ez, -ent）になります。",
+      "partir / sortir / dormir / servir は単数形で語幹末の子音（t, m, v）が脱落し、複数形で復活します（je pars / nous partons）。",
+      "recevoir は o の前で「ス」の音を保つためセディーユ（ç）を付けます（je reçois / ils reçoivent）。"
+    ]
+  },
+  {
+    "id": "g4_periphrastic",
+    "grade": "4級",
+    "category": "動詞・時制",
+    "title": "近接未来・近接過去・進行形",
+    "summary": "「〜するつもり（近接未来）」「〜したばかり（近接過去）」「〜しているところ（進行形）」の3大迂言表現と否定文の語順。",
+    "keywords": ["近接未来", "近接過去", "進行形", "aller", "venir de", "être en train de", "つもり", "ばかり", "ところ", "否定"],
+    "tables": [
+      {
+        "caption": "3つの準時制表現 比較表",
+        "headers": ["表現名", "公式", "意味", "例文"],
+        "rows": [
+          ["近接未来", "aller（現在）+ 不定詞 / アレ ＋ 不定詞", "もうすぐ〜する・〜するつもりだ", "Je vais prendre le métro. / ジュ ヴェ プランドル ル メトロ"],
+          ["近接過去", "venir de（現在）+ 不定詞 / ヴニール ドゥ ＋ 不定詞", "ちょうど〜したばかりだ", "Il vient d'arriver à la gare. / イル ヴィアン ダリヴェ ア ラ ギャール"],
+          ["現在進行形", "être en train de + 不定詞 / エートル アン トラン ドゥ", "ちょうど〜している最中だ", "Nous sommes en train de manger. / ヌ ソム アン トラン ドゥ マンジェ"]
+        ]
+      },
+      {
+        "caption": "否定文と代名詞の位置（活用動詞を挟む）",
+        "headers": ["表現", "否定文の例", "代名詞が入る位置（不定詞の直前）"],
+        "rows": [
+          ["近接未来", "Je ne vais pas sortir. / ジュ ヌ ヴェ パ ソルティール", "Je vais le voir. / ジュ ヴェ ル ヴォワール"],
+          ["近接過去", "Elle ne vient pas de partir. / エル ヌ ヴィアン パ ドゥ パルティール", "Je viens de lui parler. / ジュ ヴィアン ドゥ リュイ パルレ"],
+          ["進行形", "Il n'est pas en train de dormir. / イル ネ パ ザン トラン ドゥ ドルミール", "Je suis en train de le lire. / ジュ スュイ ザン トラン ドゥ ル リール"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Ne fais pas de bruit, le bébé vient de s'endormir.", "kana": "ヌ フェ パ ドゥ ブリュイ、ル ベベ ヴィアン ドゥ サンドルミール", "ja": "音を立てないで、赤ちゃんが今寝ついたばかりです。", "note": "代名動詞では再帰代名詞を主語に合わせる（s'endormir）" },
+      { "fr": "Qu'est-ce que tu vas faire demain ? — Je vais aller chez mes parents.", "kana": "ケスク テュ ヴァ フェール ドゥマン？ — ジュ ヴェ ザレ シェ メ パラン", "ja": "明日何をするつもり？ — 両親の家へ行くつもりだよ。", "note": "aller + aller の重ね使いも自然" }
+    ],
+    "points": [
+      "否定の ne ... pas は必ず最初の活用動詞（aller / venir / être）だけを挟みます（× Je vais ne pas...）。",
+      "venir de の de は母音・無音のhの前で d' にエリズィオンします（Il vient d'arriver.）。",
+      "目的補語代名詞（le / lui 等）や再帰代名詞は、必ず後ろの「不定詞の直前」に置きます。"
+    ]
+  },
+  {
+    "id": "g4_imperative",
+    "grade": "4級",
+    "category": "動詞・時制",
+    "title": "命令法（肯定・否定・例外）",
+    "summary": "「〜しなさい／〜しましょう」を表す命令法の作り方、-er動詞の s 脱落ルール、4つの例外動詞、代名詞付きの語順。",
+    "keywords": ["命令法", "命令文", "s脱落", "sois", "aie", "sache", "veuillez", "vas-y", "manges-en", "moi", "toi", "肯定命令", "否定命令"],
+    "tables": [
+      {
+        "caption": "命令法の作り方（主語を外した tu / nous / vous の3形のみ）",
+        "headers": ["動詞タイプ", "tu（〜しなさい）", "nous（〜しましょう）", "vous（〜してください）"],
+        "rows": [
+          ["-er 動詞：parler（s脱落）", "Parle ! / パルル", "Parlons ! / パルロン", "Parlez ! / パルレ"],
+          ["aller（s脱落）", "Va ! / ヴァ", "Allons ! / アロン", "Allez ! / アレ"],
+          ["ouvrir（-er型なのでs脱落）", "Ouvre ! / ウヴル", "Ouvrons ! / ウヴロン", "Ouvrez ! / ウヴレ"],
+          ["-ir 動詞：finir（s残る）", "Finis ! / フィニ", "Finissons ! / フィニソン", "Finissez ! / フィニセ"],
+          ["-re / 不規則：prendre（s残る）", "Prends ! / プラン", "Prenons ! / プルノン", "Prenez ! / プルネ"]
+        ]
+      },
+      {
+        "caption": "命令法が不規則になる4大例外動詞",
+        "headers": ["動詞", "tu", "nous", "vous"],
+        "rows": [
+          ["être（〜でありなさい）", "Sois ! / ソワ", "Soyons ! / ソワヨン", "Soyez ! / ソワイエ"],
+          ["avoir（持ちなさい）", "Aie ! / エ", "Ayons ! / エイヨン", "Ayez ! / エイエ"],
+          ["savoir（知っておきなさい）", "Sache ! / サシュ", "Sachons ! / サション", "Sachez ! / サシェ"],
+          ["vouloir（どうか〜して下さい）", "—", "—", "Veuillez + 不定詞 / ヴイエ"]
+        ]
+      },
+      {
+        "caption": "代名詞を伴う命令法の語順（肯定 vs 否定）",
+        "headers": ["区分", "語順ルール", "例文"],
+        "rows": [
+          ["肯定命令", "動詞の後ろにハイフン（-）で結ぶ。me/te → moi/toi", "Regarde-le ! / ルガルドゥ ル"],
+          ["肯定命令（moi/toi）", "me → moi、te → toi に変化", "Donne-moi ton stylo. / ドンヌ モワ トン スティロ"],
+          ["否定命令", "通常の平叙文と同じく動詞の前（me/te のまま）", "Ne le regarde pas ! / ヌ ル ルガルドゥ パ"],
+          ["否定命令（me/te）", "Ne + me/te + 動詞 + pas", "Ne me téléphone pas ce soir. / ヌ ム テレフォン パ ス ソワール"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "N'ayez pas peur, soyez calme !", "kana": "ネイエ パ プール、ソワイエ カルム", "ja": "怖がらないで、落ち着いてください！", "note": "avoir と être の例外命令形は4級で定番" },
+      { "fr": "Vas-y ! Manges-en un peu !", "kana": "ヴァズィ！ マンジュザン アン プ", "ja": "さあ行って！ 少し食べて！", "note": "-er動詞とallerのtu命令形でも、直後に y / en が来ると発音のため s が復活" }
+    ],
+    "points": [
+      "-er 動詞（および aller, ouvrir 等）の tu 命令形では末尾の -s を取ります（Tu parles → Parle !）。",
+      "特例：s を取った直後に中性代名詞 y や en が続く場合のみ、発音しやすくするため s を復活させます（Vas-y ! / Penses-y ! / Achètes-en !）。",
+      "丁寧な依頼「Veuillez + 不定詞」（例：Veuillez patienter. = 少々お待ちください）はアナウンスや掲示でよく出ます。"
+    ]
+  },
+  {
+    "id": "g4_passe_compose",
+    "grade": "4級",
+    "category": "動詞・時制",
+    "title": "複合過去と不規則過去分詞30語",
+    "summary": "過去の出来事を表す複合過去（avoir型 vs être型14動詞）、過去分詞の性数一致ルール、4級必須の不規則過去分詞30語早見表。",
+    "keywords": ["複合過去", "過去形", "過去分詞", "avoir", "être", "性数一致", "不規則過去分詞", "été", "eu", "fait", "vu", "pris", "mis", "venu", "né", "mort"],
+    "tables": [
+      {
+        "caption": "複合過去の基本構造と規則過去分詞",
+        "headers": ["種類", "作り方", "例文（肯定 / 否定）"],
+        "rows": [
+          ["avoir 型（大多数）", "avoir 現在形 + 過去分詞", "J'ai mangé. / Je n'ai pas mangé. / ジェ マンジェ"],
+          ["être 型（移動14動詞・代名動詞）", "être 現在形 + 過去分詞（主語と性数一致）", "Elle est partie. / Elles sont venues. / エ レ パルティ"],
+          ["規則 -er → -é", "parler → parlé / パルレ", "Nous avons parlé français. / ヌ ザヴォン パルレ フランセ"],
+          ["規則 -ir → -i", "finir → fini / フィニ", "Tu as fini ton travail ? / テュ ア フィニ トン トラヴァイユ？"],
+          ["規則 -re → -u", "vendre → vendu / ヴァンデュ", "Il a vendu sa voiture. / イ ラ ヴァンデュ サ ヴォワテュール"]
+        ]
+      },
+      {
+        "caption": "助動詞に être を取る移動・状態変化の14動詞（対で暗記）",
+        "headers": ["対①（行く・来る系）", "対②（入る・出る系）", "対③（上下・生死系）", "その他（通過・滞在）"],
+        "rows": [
+          ["aller → allé / アレ", "entrer → entré / アントレ", "monter → monté / モンテ", "passer → passé / パセ"],
+          ["venir → venu / ヴニュ", "sortir → sorti / ソルティ", "descendre → descendu / デサンデュ", "rester → resté / レステ"],
+          ["arriver → arrivé / アリヴェ", "naître → né / ネ", "tomber → tombé / トンベ", "retourner → retourné / ルトゥルネ"],
+          ["partir → parti / パルティ", "mourir → mort / モール", "（派生：revenir, devenir, rentrer も être）", "（＋すべての代名動詞）"]
+        ]
+      },
+      {
+        "caption": "頻出不規則過去分詞 30語早見表（型別グループ）",
+        "headers": ["グループ", "不定詞 → 過去分詞①", "不定詞 → 過去分詞②", "不定詞 → 過去分詞③"],
+        "rows": [
+          ["基本超頻出", "être → été / エテ", "avoir → eu / ユ", "faire → fait / フェ"],
+          ["-u 型①", "voir → vu / ヴュ", "boire → bu / ビュ", "lire → lu / リュ"],
+          ["-u 型②", "pouvoir → pu / ピュ", "vouloir → voulu / ヴリュ", "devoir → dû / デュ"],
+          ["-u 型③", "savoir → su / スュ", "connaître → connu / コニュ", "recevoir → reçu / ルスュ"],
+          ["-u 型④", "venir → venu / ヴニュ", "tenir → tenu / トゥニュ", "courir → couru / クルュ"],
+          ["-u 型⑤", "croire → cru / クリュ", "vivre → vécu / ヴェキュ", "pleuvoir → plu / プリュ"],
+          ["-is 型", "prendre → pris / プリ", "apprendre → appris / アプリ", "comprendre → compris / コンプリ"],
+          ["-is 型②", "mettre → mis / ミ", "permettre → permis / ペルミ", "s'asseoir → assis / アスィ"],
+          ["-t / -it 型", "dire → dit / ディ", "écrire → écrit / エクリ", "conduire → conduit / コンデュイ"],
+          ["-ert / 特殊", "ouvrir → ouvert / ウヴェール", "offrir → offert / オフェール", "mourir → mort / モール（naître → né / ネ）"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Hier, Marie est allée à Lyon et elle a pris des photos.", "kana": "イエール、マリ エ タレ ア リヨン エ エ ラ プリ デ フォト", "ja": "昨日、マリはリヨンへ行き、写真を撮りました。", "note": "aller は être なので女性単数 -e 一致（allée）、prendre は avoir なので一致なし" },
+      { "fr": "Je n'ai pas encore lu ce livre.", "kana": "ジュ ネ パ ザンコール リュ ス リーヴル", "ja": "私はまだその本を読んでいません。", "note": "複合過去の否定は助動詞だけを ne ... pas で挟む" }
+    ],
+    "points": [
+      "être を使う複合過去では、過去分詞が主語の性・数に一致します（Elle est venue / Ils sont partis / Elles sont arrivées）。",
+      "注意：sortir / monter / descendre / passer / rentrer に「直接目的語（〜を）」が付くときは助動詞が avoir に変わります（J'ai passé une bonne journée.）。",
+      "avoir を使う場合でも、直接目的語（le/la/les や関係代名詞 que）が動詞より前に置かれたときだけ過去分詞が性数一致します（Cette lettre, je l'ai écrite.）。",
+      "devoir の過去分詞 dû のアクサン（û）は男性単数のみに付き、女性・複数では due / dus / dues となります。"
+    ]
+  },
+  {
+    "id": "g4_pronominal",
+    "grade": "4級",
+    "category": "動詞・時制",
+    "title": "代名動詞（現在・命令・複合過去）",
+    "summary": "「自分自身を〜する（再帰）」や日常動作を表す代名動詞の活用パターン（現在・否定・命令・複合過去）と代表動詞一覧。",
+    "keywords": ["代名動詞", "再帰代名詞", "se lever", "se laver", "s'appeler", "se coucher", "se promener", "se dépêcher", "se souvenir", "Lève-toi", "複合過去"],
+    "tables": [
+      {
+        "caption": "代名動詞 se lever（起きる）の完全活用表",
+        "headers": ["主語", "現在（肯定）", "現在（否定）", "複合過去（常に être）"],
+        "rows": [
+          ["je", "je me lève / ジュ ム レーヴ", "je ne me lève pas / ジュ ヌ ム レーヴ パ", "je me suis levé(e) / ジュ ム スュイ ルヴェ"],
+          ["tu", "tu te lèves / テュ トゥ レーヴ", "tu ne te lèves pas / テュ ヌ トゥ レーヴ パ", "tu t'es levé(e) / テュ テ ルヴェ"],
+          ["il / elle", "il se lève / イル ス レーヴ", "il ne se lève pas / イル ヌ ス レーヴ パ", "elle s'est levée / エル セ ルヴェ"],
+          ["nous", "nous nous levons / ヌ ヌ ルヴォン", "nous ne nous levons pas / ヌ ヌ ヌ ルヴォン パ", "nous nous sommes levés / ヌ ヌ ソム ルヴェ"],
+          ["vous", "vous vous levez / ヴ ヴ ルヴェ", "vous ne vous levez pas / ヴ ヌ ヴ ルヴェ パ", "vous vous êtes levé(e)(s) / ヴ ヴ ゼット ルヴェ"],
+          ["ils / elles", "ils se lèvent / イル ス レーヴ", "ils ne se lèvent pas / イル ヌ ス レーヴ パ", "elles se sont levées / エル ス ソン ルヴェ"]
+        ]
+      },
+      {
+        "caption": "代名動詞の命令法（肯定 vs 否定）",
+        "headers": ["人称", "肯定命令（ハイフンで後ろ・te→toi）", "否定命令（動詞の前・teのまま）"],
+        "rows": [
+          ["tu", "Lève-toi ! / レーヴ トワ", "Ne te lève pas ! / ヌ トゥ レーヴ パ"],
+          ["nous", "Levons-nous ! / ルヴォン ヌ", "Ne nous levons pas ! / ヌ ヌ ルヴォン パ"],
+          ["vous", "Levez-vous ! / ルヴェ ヴ", "Ne vous levez pas ! / ヌ ヴ ルヴェ パ"]
+        ]
+      },
+      {
+        "caption": "4級で必ず覚える代名動詞（4つの意味タイプ）",
+        "headers": ["タイプ", "代表動詞", "意味"],
+        "rows": [
+          ["日常動作（再帰）", "se réveiller, se lever, se coucher / ス レヴェイエ、ス ルヴェ、ス クシェ", "目を覚ます、起きる、寝る"],
+          ["日常動作（再帰）", "se laver, s'habiller, se promener / ス ラヴェ、サビエ、ス プロムネ", "洗う、服を着る、散歩する"],
+          ["感情・状態", "se dépêcher, s'amuser, s'intéresser à / ス デペシェ、サミュゼ、サンテレセ ア", "急ぐ、楽しむ、〜に興味を持つ"],
+          ["相互・本質・受動", "se rencontrer, se souvenir de, s'appeler / ス ランコントレ、ス スヴニール ドゥ、サプレ", "会う、〜を覚えている、〜という名だ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Hier, elle s'est couchée tôt et elle s'est réveillée à six heures.", "kana": "イエール、エル セ クシェ ト エ エル セ レヴェイエ ア スィ ズール", "ja": "昨日、彼女は早く寝て6時に目を覚ましました。", "note": "代名動詞の複合過去はすべて助動詞 être" },
+      { "fr": "Dépêche-toi, le train va partir !", "kana": "デペシュ トワ、ル トラン ヴァ パルティール", "ja": "急いで、電車が出ちゃうよ！", "note": "肯定命令では te が toi になって後ろに付く" },
+      { "fr": "Elle s'est lavé les mains.", "kana": "エル セ ラヴェ レ マン", "ja": "彼女は自分の手を洗いました。", "note": "後ろに直接目的語（les mains）があるため lavé に -e は付かない" }
+    ],
+    "points": [
+      "代名動詞の複合過去は例外なく助動詞に être を使います（再帰代名詞は être の直前：Je me suis levé.）。",
+      "近接未来や法助動詞と組むときは、不定詞の前の se を主語に合わせて変化させます（Je vais me coucher. / Tu dois te dépêcher.）。",
+      "体の部位（les mains, les dents）が後ろにあるとき、再帰代名詞は間接目的語（自分に）になるため過去分詞は性数一致しません（Elle s'est brossé les dents.）。"
+    ]
+  },
+  {
+    "id": "g4_object_pronouns",
+    "grade": "4級",
+    "category": "代名詞",
+    "title": "目的補語人称代名詞（直接・間接）",
+    "summary": "「〜を（直接 COD）」と「〜に（間接 COI）」の対照表、および現在・否定・複合過去・不定詞・命令法での配置ルール。",
+    "keywords": ["目的補語", "人称代名詞", "直接目的補語", "間接目的補語", "COD", "COI", "le", "la", "les", "lui", "leur", "語順", "位置"],
+    "tables": [
+      {
+        "caption": "直接目的補語（〜を）vs 間接目的補語（〜に）対照表",
+        "headers": ["人称", "直接（COD：〜を）", "間接（COI：〜に）", "違いが出る箇所"],
+        "rows": [
+          ["私", "me (m') / ム", "me (m') / ム", "同形"],
+          ["君", "te (t') / トゥ", "te (t') / トゥ", "同形"],
+          ["彼 / それ(男)", "le (l') / ル", "lui / リュイ", "★ 3人称は別形"],
+          ["彼女 / それ(女)", "la (l') / ラ", "lui / リュイ", "★ lui は男女共通"],
+          ["私たち", "nous / ヌ", "nous / ヌ", "同形"],
+          ["あなた（方）", "vous / ヴ", "vous / ヴ", "同形"],
+          ["彼ら・それら", "les / レ", "leur / ルール", "★ leur に s は付かない"]
+        ]
+      },
+      {
+        "caption": "時制・文型ごとの代名詞の配置図",
+        "headers": ["文型", "配置ルール", "例文"],
+        "rows": [
+          ["現在形（肯定）", "活用動詞の直前", "Je le connais. / ジュ ル コネ"],
+          ["現在形（否定）", "ne + 代名詞 + 動詞 + pas", "Je ne lui parle pas. / ジュ ヌ リュイ パルル パ"],
+          ["複合過去（肯定）", "助動詞の直前（CODは性数一致）", "Je l'ai vue hier. / ジュ レ ヴュ イエール"],
+          ["複合過去（否定）", "ne + 代名詞 + 助動詞 + pas + 過去分詞", "Je ne leur ai pas écrit. / ジュ ヌ ルール エ パ ゼクリ"],
+          ["助動詞＋不定詞", "不定詞の直前（意味上の動詞の前）", "Je vais les acheter. / ジュ ヴェ レ ザシュテ"],
+          ["肯定命令", "動詞の後ろ（ハイフン付き・me/te→moi/toi）", "Téléphone-lui ! / テレフォン リュイ"],
+          ["否定命令", "ne + 代名詞 + 動詞 + pas", "Ne l'oublie pas ! / ヌ ルブリ パ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Tu connais Paul ? — Oui, je le vois souvent et je lui téléphone.", "kana": "テュ コネ ポル？ — ウィ、ジュ ル ヴォワ スーヴァン エ ジュ リュイ テレフォン", "ja": "ポールを知っていますか？ — はい、よく会いますし電話もします。", "note": "voir qn（直接→le）、téléphoner à qn（間接→lui）" },
+      { "fr": "Mes parents habitent loin, je vais leur écrire une lettre.", "kana": "メ パラン ザビット ロワン、ジュ ヴェ ルール エクリール ユヌ レットル", "ja": "両親は遠くに住んでいるので、手紙を書くつもりです。", "note": "écrire à ses parents → leur（所有形容詞 leurs と違い s なし）" }
+    ],
+    "points": [
+      "3人称だけ直接（le/la/les）と間接（lui/leur）が分かれます。動詞が「直接目的語を取るか（voir, aimer, écouter, attendre）」「à + 人を取るか（parler à, téléphoner à, donner à, répondre à）」で判断します。",
+      "間接目的補語の lui は「彼に・彼女に」の男女共通。leur には絶対に -s を付けません。",
+      "複合過去で直接目的補語（la / les 等）が avoir の前に来ると過去分詞が性数一致しますが、間接目的補語（lui / leur）では絶対に一致しません。"
+    ]
+  },
+  {
+    "id": "g4_en_y_impersonal",
+    "grade": "4級",
+    "category": "代名詞",
+    "title": "中性代名詞 en / y と非人称構文",
+    "summary": "4級最大の頻出テーマである中性代名詞 en（de系・数量）と y（à系・場所）の置き換え法則、および非人称構文（Il faut / Il fait 等）の一覧。",
+    "keywords": ["中性代名詞", "en", "y", "数量", "非人称", "il faut", "il fait", "il pleut", "il neige", "il y a", "天気", "置き換え"],
+    "tables": [
+      {
+        "caption": "中性代名詞 en と y の置き換え判定表",
+        "headers": ["代名詞", "置き換える元の形", "元の表現 → 置き換え後の例文"],
+        "rows": [
+          ["en / アン", "部分冠詞（du, de la, de l'）＋名詞", "Je bois du café. → J'en bois. / ジャン ボワ"],
+          ["en / アン", "不定冠詞（un, une, des）＋名詞", "Il a des amis. → Il en a. / イ ラン ナ"],
+          ["en / アン", "数詞・数量副詞（trois, beaucoup de...）", "J'ai deux chats. → J'en ai deux. / ジャン ネ ドゥ"],
+          ["en / アン", "de ＋ 場所・モノ（venir de, parler de 等）", "Je viens de Paris. → J'en viens. / ジャン ヴィアン"],
+          ["y / イ", "場所の前置詞（à, dans, sur, chez...）＋場所", "Je vais à Paris. → J'y vais. / ジ ヴェ"],
+          ["y / イ", "à ＋ モノ・事柄（penser à, répondre à 等）", "Je pense à l'examen. → J'y pense. / ジ パンス"]
+        ]
+      },
+      {
+        "caption": "頻出の非人称構文（主語 il は「それ」と訳さない）",
+        "headers": ["表現", "意味・構造", "例文"],
+        "rows": [
+          ["Il faut + 不定詞 / イル フォ", "〜しなければならない", "Il faut partir tôt. / イル フォ パルティール ト"],
+          ["Il faut + 名詞 / イル フォ", "〜が必要だ", "Il me faut un passeport. / イル ム フォ アン パスポール"],
+          ["Il fait + 天気・気温 / イル フェ", "（天気が）〜だ", "Il fait beau / chaud / froid. / イル フェ ボ、ショ、フロワ"],
+          ["Il pleut / Il neige / イル プル、イル ネージュ", "雨が降る ／ 雪が降る", "Il pleut beaucoup aujourd'hui. / イル プル ボク オジュルドュイ"],
+          ["Il vaut mieux + 不定詞 / イル ヴォ ミュー", "〜したほうがよい", "Il vaut mieux prendre un taxi. / イル ヴォ ミュー プランドル アン タクスィ"],
+          ["Il est + 形容詞 + de + 不定詞 / イ レ", "〜することは…だ", "Il est important d'écouter. / イ レ タンポルタン デクテ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Vous avez des enfants ? — Oui, j'en ai deux. / Non, je n'en ai pas.", "kana": "ヴ ザヴェ デ ザンファン？ — ウィ、ジャン ネ ドゥ ／ ノン、ジュ ナン ネ パ", "ja": "お子さんはいますか？ — はい、2人います。／ いいえ、いません。", "note": "肯定文では数詞（deux）や数量（beaucoup）を文末に残す。否定文では残さない" },
+      { "fr": "Tu vas souvent à la bibliothèque ? — Oui, j'y vais tous les samedis.", "kana": "テュ ヴァ スーヴァン ア ラ ビブリオテック？ — ウィ、ジ ヴェ トゥ レ サムディ", "ja": "図書館によく行きますか？ — はい、毎週土曜日に行きます。", "note": "à la bibliothèque（場所）→ y" }
+    ],
+    "points": [
+      "数量表現（un, deux, beaucoup, un peu, trop 等）の付いた名詞を en で受けるとき、肯定文では必ず数量を文末に残します（Tu veux un café ? — Oui, j'en veux un.）。",
+      "y と en は原則「モノ・場所」専用です。「à + 人」（Je pense à Marie.）は y にせず「Je pense à elle.」または間接目的補語「lui」を使います。",
+      "否定の「Il ne faut pas + 不定詞」は「〜してはいけない（禁止）」という強い意味になります（「〜しなくてよい」は Il n'est pas nécessaire de...）。"
+    ]
+  },
+  {
+    "id": "g4_negations",
+    "grade": "4級",
+    "category": "文構造・表現",
+    "title": "否定表現のバリエーション",
+    "summary": "ne...pas 以外の6つの重要否定表現（plus / jamais / rien / personne / aucun / que）の意味と、複合過去での語順の違い。",
+    "keywords": ["否定", "ne plus", "ne jamais", "ne rien", "ne personne", "ne que", "ne aucun", "ni", "もう〜ない", "決して", "何も", "誰も", "〜しか", "語順"],
+    "tables": [
+      {
+        "caption": "否定表現一覧（肯定との対比・複合過去での語順）",
+        "headers": ["否定表現", "意味（対応する肯定）", "現在形の例", "複合過去の位置"],
+        "rows": [
+          ["ne ... plus / ヌ … プリュ", "もう〜ない（encore）", "Je n'habite plus ici. / ジュ ナビット プリュ イスィ", "過去分詞の前：Je n'ai plus faim."],
+          ["ne ... jamais / ヌ … ジャメ", "一度も〜ない（toujours/déjà）", "Il ne boit jamais de vin. / イル ヌ ボワ ジャメ ドゥ ヴァン", "過去分詞の前：Je n'y suis jamais allé."],
+          ["ne ... rien / ヌ … リアン", "何も〜ない（quelque chose）", "Je ne comprends rien. / ジュ ヌ コンプラン リアン", "過去分詞の前：Je n'ai rien mangé."],
+          ["ne ... personne / ヌ … ペルソンヌ", "誰も〜ない（quelqu'un）", "Je ne vois personne. / ジュ ヌ ヴォワ ペルソンヌ", "★ 過去分詞の後：Je n'ai vu personne."],
+          ["ne ... aucun(e) / ヌ … オカン", "一つも〜ない（単数名詞前）", "Je n'ai aucune idée. / ジュ ネ オキュヌ イデ", "★ 過去分詞の後：Je n'ai fait aucune faute."],
+          ["ne ... que / ヌ … ク", "〜しか…ない（制限＝seulement）", "Il n'a que cinq euros. / イル ナ ク サン クーロ", "★ 制限対象の前：Je n'ai bu qu'un café."],
+          ["ne ... ni A ni B / ヌ … ニ … ニ", "AもBも〜ない", "Je n'aime ni le thé ni le café. / ジュ ネム ニ ル テ ニ ル カフェ", "並べる語の前：Il n'a mangé ni pain ni riz."]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Tu as déjà visité la France ? — Non, je n'y suis jamais allé.", "kana": "テュ ア デジャ ヴィズィテ ラ フランス？ — ノン、ジュ ニ スュイ ジャメ ザレ", "ja": "フランスを訪れたことはありますか？ — いいえ、一度も行ったことがありません。", "note": "déjà（すでに）を否定するときは ne ... pas encore または ne ... jamais" },
+      { "fr": "Personne n'est venu, et rien n'a changé.", "kana": "ペルソンヌ ネ ヴニュ、エ リアン ナ シャンジェ", "ja": "誰も来なかったし、何も変わらなかった。", "note": "personne / rien が主語になるときは文頭に置き ne だけ動詞の前" }
+    ],
+    "points": [
+      "複合過去での語順は4級最頻出：plus / jamais / rien は「助動詞と過去分詞の間」、personne / aucun / que は「過去分詞の後ろ」に置きます。",
+      "pas と他の否定語（plus / jamais / rien / personne）は絶対に重ねません（× Je ne vois pas personne. → ○ Je ne vois personne.）。",
+      "ne ... que は否定ではなく「〜だけ（制限）」なので、後ろの不定冠詞・部分冠詞は de に変わりません（Je n'ai qu'un frère.）。",
+      "単独で返答するときは ne を外して「Rien.（何もない）」「Personne.（誰もいない）」「Jamais !（決してない）」と言えます。"
+    ]
+  },
+  {
+    "id": "g4_adverbs_qty",
+    "grade": "4級",
+    "category": "前置詞・副詞・接続詞",
+    "title": "副詞の作り方と数量・頻度表現",
+    "summary": "形容詞から -ment 副詞を作る法則と例外、数量表現＋無冠詞の de、頻度を表す副詞の位置と一覧。",
+    "keywords": ["副詞", "-ment", "bien", "mal", "vite", "数量", "beaucoup de", "trop de", "peu de", "assez de", "頻度", "toujours", "souvent", "parfois", "rarement"],
+    "tables": [
+      {
+        "caption": "-ment 副詞の作り方と頻出例外",
+        "headers": ["パターン", "作り方", "形容詞 → 副詞"],
+        "rows": [
+          ["基本ルール", "形容詞の女性形 + -ment", "lent → lentement / ラントマン"],
+          ["母音終わり男性形", "そのまま + -ment", "vrai → vraiment / ヴレマン（poli → poliment）"],
+          ["-ant → -amment", "発音は「アマン」", "courant → couramment / クラマン"],
+          ["-ent → -emment", "発音は「アマン」", "récent → récemment / レサマン"],
+          ["重要例外（暗記）", "形が大きく変わる・-mentなし", "bon → bien / ビアン（mauvais → mal / マル）"],
+          ["重要例外（暗記）", "速く ／ 優しく", "rapide → vite / ヴィット（gentil → gentiment / ジャンティマン）"]
+        ]
+      },
+      {
+        "caption": "数量表現 ＋ de（後ろの名詞は無冠詞！）",
+        "headers": ["数量表現", "意味", "用例"],
+        "rows": [
+          ["beaucoup de / ボク ドゥ", "たくさんの", "beaucoup d'amis / ボク ダミ"],
+          ["trop de / トロ ドゥ", "あまりに多くの（〜すぎる）", "trop de sucre / トロ ドゥ スュクル"],
+          ["assez de / アセ ドゥ", "十分な", "assez de temps / アセ ドゥ タン"],
+          ["un peu de / アン プ ドゥ", "少しの（肯定的）", "un peu d'eau / アン プ ドー"],
+          ["peu de / プ ドゥ", "ほとんどない（否定的）", "peu d'argent / プ ダルジャン"],
+          ["容器・単位 + de", "一杯の〜・1キロの〜", "une tasse de café / ユヌ タス ドゥ カフェ"]
+        ]
+      },
+      {
+        "caption": "頻度の副詞（高い → 低い順）",
+        "headers": ["頻度副詞", "意味", "例文"],
+        "rows": [
+          ["toujours / トゥジュール", "いつも・常に", "Il arrive toujours à l'heure. / イ ラリーヴ トゥジュール ア ルール"],
+          ["souvent / スーヴァン", "しばしば・よく", "Je vais souvent au parc. / ジュ ヴェ スーヴァン オ パルク"],
+          ["quelquefois, parfois / ケルクトワ、パルフォワ", "ときどき", "Je cuisine parfois. / ジュ キュイズィヌ パルフォワ"],
+          ["rarement / ラールマン", "めったに〜ない", "Il pleut rarement ici. / イル プル ラールマン イスィ"],
+          ["ne ... jamais / ヌ … ジャメ", "決して〜ない", "Je ne bois jamais de café. / ジュ ヌ ボワ ジャメ ドゥ カフェ"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Parlez plus lentement, s'il vous plaît.", "kana": "パルレ プリュ ラントマン、スィル ヴ プレ", "ja": "もう少しゆっくり話してください。", "note": "lent（男性）→ lente（女性）→ lentement" },
+      { "fr": "Il a beaucoup travaillé et il a bu trop de café.", "kana": "イ ラ ボク トラヴァイエ エ イ ラ ビュ トロ ドゥ カフェ", "ja": "彼はたくさん働き、コーヒーを飲みすぎました。", "note": "短い副詞（beaucoup, bien, souvent, déjà）は複合過去で過去分詞の前" }
+    ],
+    "points": [
+      "数量表現（beaucoup / trop / peu / assez / combien / un verre 等）の後ろは必ず「de (d') + 無冠詞名詞」になります（× beaucoup des amis → ○ beaucoup d'amis）。",
+      "beaucoup の前に très は絶対に付けません（× très beaucoup → ○ beaucoup / énormément）。",
+      "副詞の位置：現在形では動詞の直後。複合過去では短い頻出副詞（bien, mal, beaucoup, trop, déjà, souvent, toujours）は「助動詞と過去分詞の間」に入ります。"
+    ]
+  },
+  {
+    "id": "g4_preps_time_place",
+    "grade": "4級",
+    "category": "前置詞・副詞・接続詞",
+    "title": "時間・場所・交通手段の前置詞",
+    "summary": "4級で最も混同しやすい時間の6前置詞（dans / en / pendant / depuis / il y a / pour）、国・都市、交通手段の前置詞を完全比較。",
+    "keywords": ["前置詞", "時間", "dans", "en", "pendant", "depuis", "il y a", "pour", "国名", "都市", "交通手段", "à pied", "en train", "〜してから", "〜後に"],
+    "tables": [
+      {
+        "caption": "時間の6大前置詞 決定版比較表",
+        "headers": ["前置詞", "意味・ニュアンス", "主な時制", "例文"],
+        "rows": [
+          ["dans / ダン", "今から〜後に（未来の起点）", "現在・未来", "Le train part dans dix minutes. / ル トラン パール ダン ディ ミニュット"],
+          ["en / アン", "〜（の所要時間）で・〜以内に", "過去・現在", "J'ai fini ce livre en deux jours. / ジェ フィニ ス リーヴル アン ドゥ ジュール"],
+          ["pendant / パンダン", "〜の間（継続した期間）", "過去・現在・未来", "Il a plu pendant trois heures. / イ ラ プリュ パンダン トロワ ズール"],
+          ["depuis / ドゥピュイ", "〜前からずっと（現在も継続）", "★ 現在形", "J'étudie le français depuis un an. / ジェテュディ ル フランセ ドゥピュイ アン ナン"],
+          ["il y a / イ リ ア", "〜前に（過去の時点）", "★ 複合過去", "Je suis arrivé il y a deux jours. / ジュ スュイ ザリヴェ イ リ ア ドゥ ジュール"],
+          ["pour / プール", "〜の予定で（滞在・貸借の予定期間）", "現在・未来", "Je pars à Paris pour une semaine. / ジュ パール ア パリ プール ユヌ スメーヌ"]
+        ]
+      },
+      {
+        "caption": "国・地域・都市の前置詞（〜に・〜へ ／ 〜から）",
+        "headers": ["地名の種類", "〜に・〜へ（滞在・移動）", "〜から（起点）", "代表例"],
+        "rows": [
+          ["都市・島（無冠詞）", "à / ア", "de (d') / ドゥ", "à Paris, à Tokyo / ア パリ、ア トキオ"],
+          ["女性国名（語尾 -e）", "en / アン", "de (d') / ドゥ", "en France, en Italie / アン フランス、アン ニタリ"],
+          ["男性国名（母音始まり）", "en / アン", "d' / ドゥ", "en Iran, en Israël / アン ニラン"],
+          ["男性国名（子音始まり）", "au / オ", "du / デュ", "au Japon, au Canada / オ ジャポン、オ カナダ"],
+          ["複数国名", "aux / オ", "des / デ", "aux États-Unis / オ ゼタ ズュニ"]
+        ]
+      },
+      {
+        "caption": "交通手段の前置詞（en vs à）",
+        "headers": ["前置詞", "使い分けルール", "代表例"],
+        "rows": [
+          ["en / アン", "中に入って乗る乗り物（無冠詞）", "en train, en métro, en voiture, en avion, en bus / アン トラン、アン メトロ、アン ヴォワテュール"],
+          ["à / ア", "またがる・外に出る・徒歩（無冠詞）", "à pied, à vélo, à cheval, à moto / ア ピエ、ア ヴェロ、ア シュヴァル"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "J'habite à Saitama depuis trois ans.", "kana": "ジャビット ア サイタマ ドゥピュイ トロワ ザン", "ja": "私は3年前からずっと埼玉に住んでいます。", "note": "現在も続いているので depuis＋現在形（×複合過去）" },
+      { "fr": "Je suis allé en France il y a deux ans, et j'y retourne dans un mois.", "kana": "ジュ スュイ ザレ アン フランス イ リ ア ドゥ ザン、エ ジ ルトゥルヌ ダン ザン モワ", "ja": "2年前にフランスへ行き、1ヶ月後にまた戻ります。", "note": "過去時点＝il y a、今から先＝dans" }
+    ],
+    "points": [
+      "depuis（〜前からずっと）は「今も続いている」ため原則「現在形」と組みます。英語の現在完了に引きずられて複合過去にしないよう注意。",
+      "語尾が -e で終わる国名はほぼ女性（la France, la Chine, l'Espagne）ですが、le Mexique（メキシコ）と le Cambodge（カンボジア）は例外で男性（au Mexique）。",
+      "交通手段に冠詞が付く場合（例：特定の一台）は par le train / dans sa voiture のように別の前置詞を使います。"
+    ]
+  },
+  {
+    "id": "g4_verb_preps",
+    "grade": "4級",
+    "category": "前置詞・副詞・接続詞",
+    "title": "動詞と前置詞の語法辞典",
+    "summary": "「不定詞をそのまま取る動詞／à を取る動詞／de を取る動詞」の分類表と、英語・日本語とズレやすい動詞＋名詞の重要語法。",
+    "keywords": ["語法", "動詞", "前置詞", "不定詞", "commencer à", "essayer de", "finir de", "jouer à", "jouer de", "penser à", "penser de", "attendre", "chercher", "楽器", "スポーツ"],
+    "tables": [
+      {
+        "caption": "後ろに不定詞（動詞の原形）を続けるときの3分類",
+        "headers": ["接続タイプ", "頻出動詞", "用例"],
+        "rows": [
+          ["前置詞なし（直結）", "vouloir, pouvoir, devoir, savoir, aller, aimer, préférer, espérer", "J'espère réussir. / ジェスペール レユスィール"],
+          ["à + 不定詞", "commencer à, continuer à, apprendre à, aider à, réussir à, hésiter à", "J'apprends à nager. / ジャプラン ア ナジェ"],
+          ["de + 不定詞", "finir de, arrêter de, essayer de, décider de, oublier de, refuser de, venir de", "N'oublie pas de fermer la porte. / ヌブリ パ ドゥ フェルメ ラ ポルト"]
+        ]
+      },
+      {
+        "caption": "前置詞で意味が変わる・間違えやすい重要動詞",
+        "headers": ["動詞＋前置詞", "意味・ルール", "用例"],
+        "rows": [
+          ["jouer à / ジュエ ア", "スポーツ・ゲームをする", "jouer au tennis / ジュエ オ テニス"],
+          ["jouer de / ジュエ ドゥ", "楽器を演奏する", "jouer du piano / ジュエ デュ ピアノ"],
+          ["penser à / パンセ ア", "〜のことを考える・思い出す", "Je pense à mes vacances. / ジュ パンス ア メ ヴァカンス"],
+          ["penser de / パンセ ドゥ", "〜についてどう思う（意見）", "Que penses-tu de ce film ? / ク パンス テュ ドゥ ス フィルム？"],
+          ["直接目的語（前置詞なし）", "attendre（待つ）, chercher（探す）, écouter（聞く）, regarder（見る）, payer（払う）", "J'attends le bus. / ジャタン ル ビュス"],
+          ["à + 人（間接）", "téléphoner à, répondre à, ressembler à, plaire à, obéir à", "Je réponds à mon ami. / ジュ レポン ア モン ナミ"],
+          ["de + 名詞（間接）", "se souvenir de, avoir besoin de, avoir envie de, s'occuper de, parler de", "J'ai besoin d'un dictionnaire. / ジェ ブゾワン ダン ディクスィオネール"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Il joue au football le dimanche et il joue de la guitare le soir.", "kana": "イル ジュ オ フットボル ル ディマンシュ エ イル ジュ ドゥ ラ ギタール ル ソワール", "ja": "彼は日曜にサッカーをし、夜にギターを弾きます。", "note": "スポーツは jouer à（au）、楽器は jouer de（du / de la）" },
+      { "fr": "J'essaie de comprendre cette question, et je commence à voir la réponse.", "kana": "ジェセ ドゥ コンプランドル セット ケスティオン、エ ジュ コマンス ア ヴォワール ラ レポンス", "ja": "この問題を理解しようとしていて、答えが見え始めました。", "note": "essayer de ＋ 不定詞 ／ commencer à ＋ 不定詞" }
+    ],
+    "points": [
+      "attendre（〜を待つ）、chercher（〜を探す）、écouter（〜を聞く）は英語の wait for / look for / listen to と違い、前置詞なしで直接名詞を置きます（× attendre pour le bus）。",
+      "「faire de + スポーツ・趣味」（faire du ski, faire de la natation）は部分冠詞を使い、否定文では de になります（Je ne fais pas de sport.）。",
+      "人に対して「〜するのを手伝う」は aider qn à + 不定詞、「〜するよう頼む／言う」は demander / dire à qn de + 不定詞 とセットで覚えます。"
+    ]
+  },
+  {
+    "id": "g4_comp_tout_conj",
+    "grade": "4級",
+    "category": "文構造・表現",
+    "title": "比較級・最上級・tout・基本接続詞",
+    "summary": "優等・同等・劣等の比較級と最上級（bon→meilleur / bien→mieux の例外）、tout の4変化、文をつなぐ基本接続詞の総まとめ。",
+    "keywords": ["比較級", "最上級", "plus que", "aussi que", "moins que", "meilleur", "mieux", "tout", "toute", "tous", "toutes", "接続詞", "parce que", "donc", "mais", "quand", "si"],
+    "tables": [
+      {
+        "caption": "比較級と最上級の公式（形容詞・副詞・名詞・動詞）",
+        "headers": ["対象", "優等（より〜）", "同等（同じくらい）", "劣等（より〜でない）"],
+        "rows": [
+          ["形容詞・副詞", "plus ... que / プリュ … ク", "aussi ... que / オスィ … ク", "moins ... que / モワン … ク"],
+          ["名詞（数・量）", "plus de + 名詞 + que / プリュ ドゥ … ク", "autant de + 名詞 + que / オタン ドゥ … ク", "moins de + 名詞 + que / モワン ドゥ … ク"],
+          ["動詞（程度）", "動詞 + plus que / プリュ ク", "動詞 + autant que / オタン ク", "動詞 + moins que / モワン ク"],
+          ["最上級（形容詞）", "le / la / les plus + 形容詞 (+ de)", "—", "le / la / les moins + 形容詞 (+ de)"],
+          ["最上級（副詞）", "le plus + 副詞（常に le 不変）", "—", "le moins + 副詞（常に le 不変）"]
+        ]
+      },
+      {
+        "caption": "比較級・最上級の超重要例外（bon / bien）",
+        "headers": ["原級", "優等比較級", "優等最上級", "用例"],
+        "rows": [
+          ["bon(ne)（良い・形容詞）", "meilleur(e) / メユール", "le / la meilleur(e) / ル メユール", "Ce vin est meilleur. / ス ヴァン エ メユール"],
+          ["bien（よく・副詞）", "mieux / ミュー", "le mieux / ル ミュー", "Elle chante mieux que moi. / エル シャント ミュー ク モワ"]
+        ]
+      },
+      {
+        "caption": "tout の4変化と3つの用法",
+        "headers": ["用法", "形（男単 / 女単 / 男複 / 女複）", "代表表現"],
+        "rows": [
+          ["形容詞（すべての・〜中）", "tout / toute / tous / toutes / トゥ、トゥット、トゥ、トゥット", "tout le monde, tous les jours / トゥ ル モンド、トゥ レ ジュール"],
+          ["代名詞（すべて・全員）", "tout（すべて） / tous（全員：トゥスとs発音）", "Tout va bien. / Tous sont ici. / トゥ ヴァ ビアン、トゥス ソン ティスィ"],
+          ["副詞（とても・すっかり）", "原則 tout 不変（子音始まり女性形容詞前のみ toute/toutes）", "tout près, toute petite / トゥ プレ、トゥット プティット"]
+        ]
+      },
+      {
+        "caption": "基本接続詞（文と文をつなぐ必須語）",
+        "headers": ["接続詞", "意味", "例文"],
+        "rows": [
+          ["et / mais / ou / エ、メ、ウ", "そして ／ しかし ／ または", "Il est fatigué, mais il travaille. / イ レ ファティゲ、メ イル トラヴァイユ"],
+          ["donc / car / ドンク、キャール", "だから ／ なぜなら（書き言葉）", "Il pleut, donc je reste chez moi. / イル プル、ドンク ジュ レスト シェ モワ"],
+          ["parce que / パルスク", "〜なので（Pourquoi の答え）", "Je viens parce que je t'aime. / ジュ ヴィアン パルスク ジュ テム"],
+          ["quand / lorsque / カン、ロルスク", "〜するとき", "Quand il arrive, appelle-moi. / カン ティ ラリーヴ、アペル モワ"],
+          ["si / スィ", "もし〜なら（s'il のみエリズィオン）", "S'il fait beau, nous irons au parc. / スィル フェ ボ、ヌ ズィロン オ パルク"]
+        ]
+      }
+    ],
+    "examples": [
+      { "fr": "Ce gâteau est meilleur que l'autre, c'est le meilleur de la ville.", "kana": "ス ガトー エ メユール ク ロートル、セ ル メユール ドゥ ラ ヴィル", "ja": "このケーキはもう一方よりおいしく、この街で一番です。", "note": "× plus bon → ○ meilleur。最上級の範囲「〜の中で」は de（× dans）" },
+      { "fr": "Je fais du sport tous les jours, et tout le monde est content.", "kana": "ジュ フェ デュ スポール トゥ レ ジュール、エ トゥ ル モンド エ コンタン", "ja": "私は毎日運動をしていて、みんな満足しています。", "note": "tout le monde（みんな）の動詞は必ず3人称単数" }
+    ],
+    "points": [
+      "比較の基準を表す que の後ろに人称代名詞が来るときは強勢形を使います（Il est plus grand que moi.）。",
+      "最上級で「〜の中で」を表す前置詞は原則 de です（la plus grande ville du Japon）。また名詞の後ろに最上級形容詞を置くときは定冠詞を重ねます（le livre le plus intéressant）。",
+      "si（もし〜なら）は il / ils の前だけでエリズィオンし（s'il / s'ils）、elle の前ではしません（si elle）。",
+      "形容詞の tous（tous les jours = トゥ レ ジュール）は s を発音しませんが、代名詞の tous（Tous sont venus = トゥス ソン ヴニュ）は語末の s を「ス」と発音します。"
+    ]
+  }
+]
