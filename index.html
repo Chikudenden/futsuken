@@ -8,8 +8,8 @@
   <!-- iOS Safari / PWA スタンドアロン表示・ステータスバー統合設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#1E3A5F" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-title" content="仏検ノート" />
   <meta name="format-detection" content="telephone=no" />
 
@@ -33,7 +33,7 @@
       --amber-bg: #FEF3C7;
       --red: #DC2626;
       --accent: #2563EB;
-      --radius: 14px;
+      --radius: 16px;
     }
 
     * {
@@ -41,14 +41,14 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 最上位の背景をディープネイビーに固定し、iOS上端の白ぼかし干渉を構造的に遮断 */
+    /* 最上位の背景を純白に固定し、iOS標準アプリ風のライトヘッダーと一体化 */
     html, body {
       margin: 0;
       padding: 0;
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background-color: var(--navy);
+      background-color: var(--card);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       font-size: 16px;
@@ -60,7 +60,7 @@
     input, textarea, select { font-size: 16px !important; }
     button, a, label { touch-action: manipulation; }
 
-    /* アプリ全体シェル：固定ヘッダー + 内部スクロールメイン + 固定下部ナビ */
+    /* アプリ全体シェル：固定ライトヘッダー + 内部スクロールメイン + 固定下部ナビ */
     .app-shell {
       display: flex;
       flex-direction: column;
@@ -70,16 +70,17 @@
       background-color: var(--bg);
       overflow: hidden;
       position: relative;
-      box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
     }
 
-    /* ヘッダー：ステータスバー領域を一体化したディープネイビー */
+    /* ヘッダー：iOS標準風の清潔なライトヘッダー（OSの暗いぼかし干渉を完全に解消） */
     .app-header {
       flex-shrink: 0;
-      background-color: var(--navy);
-      color: #FFFFFF;
-      padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
-      padding-bottom: 14px;
+      background-color: var(--card);
+      color: #0F172A;
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+      padding-bottom: 12px;
       padding-left: 16px;
       padding-right: 16px;
       z-index: 20;
@@ -87,7 +88,7 @@
 
     @media (display-mode: standalone) {
       .app-header {
-        padding-top: calc(env(safe-area-inset-top, 44px) + 14px);
+        padding-top: calc(env(safe-area-inset-top, 44px) + 10px);
       }
     }
 
@@ -152,14 +153,14 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 固定ヘッダー -->
+    <!-- 固定ライトヘッダー（案C：iOS標準風） -->
     <header class="app-header">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="px-2 py-0.5 rounded-lg bg-white/15 text-xs font-bold shrink-0">仏検</span>
-          <h1 id="hdr-title" class="text-base font-bold truncate">ホーム・進捗</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white text-xs font-bold shrink-0">仏検</span>
+          <h1 id="hdr-title" class="text-base font-bold text-[#0F172A] truncate">ホーム・進捗</h1>
         </div>
-        <button id="hdr-goal-btn" type="button" class="tap px-3 py-1 rounded-full bg-white/15 active:bg-white/25 text-xs font-bold shrink-0">
+        <button id="hdr-goal-btn" type="button" class="tap px-3.5 py-1 rounded-full bg-[#F1F5F9] active:bg-[#E2E8F0] border border-[#E2E8F0] text-[#1E3A5F] text-xs font-bold shrink-0">
           目標：4級
         </button>
       </div>
@@ -199,7 +200,7 @@
     // 1. CONFIG（アプリ設定・級定義・ロードマップ定義）
     // =========================================================================
     const CONFIG = {
-      APP_VERSION: 'v2.1',
+      APP_VERSION: 'v2.2',
       STORAGE_KEY: 'futsuken_study_app_v1',
       LEGACY_KEYS: ['futsuken_app_v3', 'futsuken_app_v2', 'futsuken_app_v1'],
       LEVELS: ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'],
@@ -657,6 +658,17 @@
         if (filter === '3級〜') return !['5級', '4級'].includes(g);
         return g === filter;
       },
+      // 共通ピルフィルター生成ヘルパー（重複HTMLの削減）
+      renderPills(items, activeVal, attrName, styleType) {
+        return items.map(item => {
+          const [val, label] = Array.isArray(item) ? item : [item, item];
+          const on = activeVal === val;
+          const cls = styleType === 'primary'
+            ? (on ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-[#F8FAFC] text-[#4B5563] border-[#E5E7EB]')
+            : (on ? 'bg-[#EAF0F7] text-[#1E3A5F] border-[#1E3A5F]' : 'bg-white text-[#4B5563] border-[#E5E7EB]');
+          return `<button type="button" data-${attrName}="${this.esc(val)}" class="tap px-3.5 rounded-xl text-xs font-bold shrink-0 border ${cls}">${this.esc(label)}</button>`;
+        }).join('');
+      },
       calcStreak(cal) {
         let streak = 0;
         const c = new Date(TODAY);
@@ -993,10 +1005,10 @@
           <div class="space-y-4">
             <div class="card p-3.5 space-y-2">
               <div class="flex gap-1.5 overflow-x-auto no-sb">
-                ${['すべて', '5級', '4級', '3級〜'].map(g => `<button type="button" data-lg="${g}" class="tap px-3.5 rounded-xl text-xs font-bold shrink-0 border ${ui.lGrade === g ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-[#F8FAFC] text-[#4B5563] border-[#E5E7EB]'}">${g}</button>`).join('')}
+                ${Helpers.renderPills(['すべて', '5級', '4級', '3級〜'], ui.lGrade, 'lg', 'primary')}
               </div>
               <div class="flex gap-1.5 overflow-x-auto no-sb">
-                ${['すべて', '日次', '週間', '未完了', '要復習★'].map(t => `<button type="button" data-lt="${t}" class="tap px-3 rounded-xl text-xs font-semibold shrink-0 border ${ui.lType === t ? 'bg-[#EAF0F7] text-[#1E3A5F] border-[#1E3A5F]' : 'bg-white text-[#4B5563] border-[#E5E7EB]'}">${t}</button>`).join('')}
+                ${Helpers.renderPills(['すべて', '日次', '週間', '未完了', '要復習★'], ui.lType, 'lt', 'soft')}
               </div>
             </div>
 
@@ -1285,10 +1297,10 @@
           <div class="space-y-4">
             <div class="card p-3.5 space-y-2">
               <div class="flex gap-1.5 overflow-x-auto no-sb">
-                ${['すべて', '5級', '4級', '3級〜'].map(g => `<button type="button" data-gg="${g}" class="tap px-3.5 rounded-xl text-xs font-bold shrink-0 border ${ui.gGrade === g ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-[#F8FAFC] text-[#4B5563] border-[#E5E7EB]'}">${g}</button>`).join('')}
+                ${Helpers.renderPills(['すべて', '5級', '4級', '3級〜'], ui.gGrade, 'gg', 'primary')}
               </div>
               <div class="flex gap-1.5 overflow-x-auto no-sb">
-                ${cats.map(([id, lb]) => `<button type="button" data-gc="${id}" class="tap px-3 rounded-xl text-xs font-bold shrink-0 border ${ui.gCat === id ? 'bg-[#EAF0F7] text-[#1E3A5F] border-[#1E3A5F]' : 'bg-white text-[#4B5563] border-[#E5E7EB]'}">${lb}</button>`).join('')}
+                ${Helpers.renderPills(cats, ui.gCat, 'gc', 'soft')}
               </div>
             </div>
             <p class="text-xs font-semibold text-[#4B5563] px-1">🔊 フランス語・活用形をタップするとその場で音声再生されます</p>
@@ -1498,10 +1510,10 @@
             ${ui.vMode !== 'weak' ? `
               <div class="card p-3.5 space-y-2">
                 <div class="flex gap-1.5 overflow-x-auto no-sb">
-                  ${['すべて', '5級', '4級', '3級〜'].map(g => `<button type="button" data-vg="${g}" class="tap px-3.5 rounded-xl text-xs font-bold shrink-0 border ${ui.vGrade === g ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-[#F8FAFC] text-[#4B5563] border-[#E5E7EB]'}">${g}</button>`).join('')}
+                  ${Helpers.renderPills(['すべて', '5級', '4級', '3級〜'], ui.vGrade, 'vg', 'primary')}
                 </div>
                 <div class="flex gap-1.5">
-                  ${['すべて', '苦手', '未習得'].map(s => `<button type="button" data-vs="${s}" class="tap px-3 rounded-xl text-xs font-semibold border ${ui.vStatus === s ? 'bg-[#EAF0F7] text-[#1E3A5F] border-[#1E3A5F]' : 'bg-white text-[#4B5563] border-[#E5E7EB]'}">${s === '苦手' ? '苦手★のみ' : s}</button>`).join('')}
+                  ${Helpers.renderPills([['すべて', 'すべて'], ['苦手', '苦手★のみ'], ['未習得', '未習得']], ui.vStatus, 'vs', 'soft')}
                 </div>
               </div>
             ` : ''}
@@ -1598,7 +1610,8 @@
             </section>
 
             <p class="text-center text-xs font-semibold text-[#6B7280] pt-1 pb-2">
-              アプリバージョン：${CONFIG.APP_VERSION}（iOSレイアウト修正版）
+              アプリバージョン：${CONFIG.APP_VERSION}（ライトヘッダー・コード整理版）<br />
+              <span class="text-[11px] font-normal">保存キー：${CONFIG.STORAGE_KEY}</span>
             </p>
           </div>
         `;
