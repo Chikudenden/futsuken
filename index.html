@@ -265,7 +265,7 @@
     };
 
     const CONFIG = {
-      APP_VERSION: 'v2.7',
+      APP_VERSION: 'v2.9',
       STORAGE_KEY: 'futsuken_study_app_v1',
       LEGACY_KEYS: ['futsuken_app_v3', 'futsuken_app_v2', 'futsuken_app_v1', 'french_study_app_v1', 'futsuken_data'],
       LEVELS: ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'],
@@ -285,7 +285,6 @@
         { id: 'vocab', label: '単語・弱点', title: '単語帳・マイ弱点', d: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z' },
         { id: 'settings', label: '追加・設定', title: '追加・設定', d: 'M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110 4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110 4m0 4v2m0-6V4' }
       ],
-      PROMPT_DAILY: `仏検（対象級：4級）の毎日の10分学習メニューを、学習アプリ取込用の以下のJSON形式のみで出力してください（前後の説明文は不要）。フランス語の綴りとカタカナ読みは正確に精査してください。\n{\n  "grade": "4級", "type": "daily", "number": 8, "code": "第8回",\n  "title": "動詞 prendre と数字 8", "numRange": "8",\n  "points": [{ "h": "見出し", "d": "解説", "ex": [["Je prends un café.", "ジュ・プラン・アン・カフェ。", "コーヒーを1つ注文します。"]] }],\n  "vocab": [{ "fr": "huit", "k": "ユイット", "ja": "8", "pos": "数字", "ex": "Il est huit heures.（8時です。）" }],\n  "quizzes": [{ "type": "文法", "q": "問題文", "opts": ["選択肢1", "選択肢2", "選択肢3"], "ans": 0, "exp": "解説" }],\n  "column": { "theme": "コラムテーマ", "sents": [["フランス語1文目。", "カタカナ。", "日本語訳。"]], "note": "文法解説" }\n}`,
       PROMPT_WEEKLY: `仏検（対象級：4級）の週間振り返り＆確認テストを、以下のJSON形式のみで出力してください（前後の説明文は不要）。\n{\n  "grade": "4級", "type": "weekly", "number": 2, "code": "第2週 振り返り",\n  "title": "第2週 週間振り返り＆確認テスト", "numRange": "7〜11",\n  "summary": ["ポイント1", "ポイント2"],\n  "phonetic": { "title": "発音法則名", "items": ["解説1", "解説2"] },\n  "keyPhrases": ["Je vais à l'aéroport.", "Je prends un café."],\n  "reading": { "text": "読解フランス語。", "kana": "カタカナ。", "ja": "日本語訳。" },\n  "quizzes": [{ "type": "文法", "q": "問題文", "opts": ["選択肢1", "選択肢2", "選択肢3"], "ans": 0, "exp": "解説" }],\n  "comp": { "ja": "日本語お題", "hint": "ヒント", "model": "模範解答", "kana": "カタカナ", "point": "解説" }\n}`
     };
 
@@ -641,13 +640,15 @@
     // =========================================================================
     // 3. Helpers（共通ユーティリティ・色計算・安全コピー・JSON整形）
     // =========================================================================
-    const TODAY = new Date();
     const Helpers = {
       esc(s) {
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       },
       dateKey(d) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      },
+      todayKey() {
+        return this.dateKey(new Date());
       },
       matchGrade(g, filter) {
         if (filter === 'すべて') return true;
@@ -666,7 +667,7 @@
       },
       calcStreak(cal) {
         let streak = 0;
-        const c = new Date(TODAY);
+        const c = new Date();
         if (!cal[this.dateKey(c)]) c.setDate(c.getDate() - 1);
         while ((cal[this.dateKey(c)] || 0) > 0) {
           streak++;
@@ -684,7 +685,7 @@
         let daysLeft = null;
         if (!st.settings.examUndecided && st.settings.examDate) {
           const ex = new Date(st.settings.examDate + 'T00:00:00');
-          const td = new Date(this.dateKey(TODAY) + 'T00:00:00');
+          const td = new Date(this.todayKey() + 'T00:00:00');
           daysLeft = Math.max(0, Math.ceil((ex - td) / 86400000));
         }
         const nextL = gLessons.find(l => !l.completed && l.type === 'daily') || gLessons.find(l => !l.completed) || gLessons[gLessons.length - 1] || st.lessons[0];
@@ -730,9 +731,57 @@
         const g = Math.round(((num >> 8) & 0x00FF) * (1 - ratio) + 255 * ratio);
         const b = Math.round((num & 0x0000FF) * (1 - ratio) + 255 * ratio);
         return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+      },
+      // 選択した級・日数から「日次＋1週間またぎ時の週間振り返り」の構成プランを自動計算
+      calcBatchPlan(st, grade, days, autoWeekly) {
+        const gLessons = st.lessons.filter(l => l.grade === grade);
+        const maxDaily = gLessons.filter(l => l.type === 'daily').reduce((m, l) => Math.max(m, Number(l.number) || 0), 0);
+        const maxWeekly = gLessons.filter(l => l.type === 'weekly').reduce((m, l) => Math.max(m, Number(l.number) || 0), 0);
+        const startNum = maxDaily + 1;
+        let nextWeek = maxWeekly + 1;
+        const items = [];
+        const weekNums = [];
+        const safeDays = Math.max(1, Math.min(14, Number(days) || 1));
+
+        for (let i = 0; i < safeDays; i++) {
+          const n = startNum + i;
+          items.push({ type: 'daily', number: n, code: `第${n}回` });
+          // 日次6回ごと（第6回・第12回・第18回…）を1週間の区切りとして週間振り返りを自動挿入
+          if (autoWeekly && n % 6 === 0) {
+            const wStart = Math.max(1, n - 5);
+            items.push({ type: 'weekly', number: nextWeek, code: `第${nextWeek}週 振り返り`, range: `${wStart}〜${n}` });
+            weekNums.push(nextWeek);
+            nextWeek++;
+          }
+        }
+        return {
+          grade,
+          days: safeDays,
+          startNum,
+          endNum: startNum + safeDays - 1,
+          weekNums,
+          items,
+          totalCount: items.length
+        };
+      },
+      // 計算されたプランに応じた一括JSON出力用プロンプトを生成
+      buildBatchPrompt(st, grade, days, autoWeekly) {
+        const plan = this.calcBatchPlan(st, grade, days, autoWeekly);
+        if (plan.totalCount === 1) {
+          return `仏検（対象級：${plan.grade}）の第${plan.startNum}回の毎日10分学習メニューを、学習アプリ取込用の以下のJSON形式のみで出力してください（前後の説明文は不要）。フランス語の綴りとカタカナ読みは正確に精査してください。\n{\n  "grade": "${plan.grade}", "type": "daily", "number": ${plan.startNum}, "code": "第${plan.startNum}回",\n  "title": "テーマ名", "numRange": "${plan.startNum}",\n  "points": [{ "h": "見出し", "d": "解説", "ex": [["フランス語例文。", "カタカナ。", "日本語訳。"]] }],\n  "vocab": [{ "fr": "単語", "k": "カタカナ", "ja": "意味", "pos": "品詞", "ex": "例文。（日本語訳。）" }],\n  "quizzes": [{ "type": "文法", "q": "問題文", "opts": ["選択肢1", "選択肢2", "選択肢3"], "ans": 0, "exp": "解説" }],\n  "column": { "theme": "コラムテーマ", "sents": [["フランス語1文目。", "カタカナ。", "日本語訳。"]], "note": "文法解説" }\n}`;
+        }
+        const orderLines = plan.items.map((it, idx) =>
+          it.type === 'weekly'
+            ? `${idx + 1}. 【週間振り返り】code: "${it.code}", number: ${it.number}（第${it.range}回のまとめ＆確認テスト）`
+            : `${idx + 1}. 【日次】code: "${it.code}", number: ${it.number}`
+        ).join('\n');
+        const hasWeekly = plan.weekNums.length > 0;
+        const weeklySchema = hasWeekly
+          ? `,\n  {\n    "grade": "${plan.grade}", "type": "weekly", "number": ${plan.weekNums[0]}, "code": "第${plan.weekNums[0]}週 振り返り",\n    "title": "第${plan.weekNums[0]}週 週間振り返り＆確認テスト", "numRange": "対象範囲",\n    "summary": ["ポイント1", "ポイント2"],\n    "phonetic": { "title": "発音法則名", "items": ["解説1", "解説2"] },\n    "keyPhrases": ["フランス語フレーズ1。", "フランス語フレーズ2。"],\n    "reading": { "text": "読解フランス語。", "kana": "カタカナ。", "ja": "日本語訳。" },\n    "quizzes": [{ "type": "文法", "q": "問題文", "opts": ["選択肢1", "選択肢2", "選択肢3"], "ans": 0, "exp": "解説" }],\n    "comp": { "ja": "日本語お題", "hint": "ヒント", "model": "模範解答", "kana": "カタカナ", "point": "解説" }\n  }`
+          : '';
+        return `仏検（対象級：${plan.grade}）の学習メニュー計${plan.totalCount}件を、以下の順番で学習アプリ取込用の**JSON配列 [ ... ] 形式のみ**でまとめて出力してください（前後の説明文は不要）。フランス語の綴りとカタカナ読みは正確に精査してください。\n\n【出力する順番】\n${orderLines}\n\n【JSON配列スキーマ例】\n[\n  {\n    "grade": "${plan.grade}", "type": "daily", "number": ${plan.startNum}, "code": "第${plan.startNum}回",\n    "title": "テーマ名", "numRange": "${plan.startNum}",\n    "points": [{ "h": "見出し", "d": "解説", "ex": [["フランス語例文。", "カタカナ。", "日本語訳。"]] }],\n    "vocab": [{ "fr": "単語", "k": "カタカナ", "ja": "意味", "pos": "品詞", "ex": "例文。（日本語訳。）" }],\n    "quizzes": [{ "type": "文法", "q": "問題文", "opts": ["選択肢1", "選択肢2", "選択肢3"], "ans": 0, "exp": "解説" }],\n    "column": { "theme": "コラムテーマ", "sents": [["フランス語1文目。", "カタカナ。", "日本語訳。"]], "note": "文法解説" }\n  }${weeklySchema}\n]`;
       }
     };
-    const TODAY_KEY = Helpers.dateKey(TODAY);
 
     // =========================================================================
     // 4. Store（状態管理・localStorage・旧キー移行・バックアップ検証）
@@ -744,8 +793,9 @@
       delRaw(k) { try { localStorage.removeItem(k); } catch (e) { delete memFallback[k]; } },
       defaultCalendar() {
         const m = {};
+        const now = new Date();
         [[-8, 1], [-7, 2], [-5, 1], [-3, 1], [-2, 2]].forEach(([off, cnt]) => {
-          const d = new Date(TODAY);
+          const d = new Date(now);
           d.setDate(d.getDate() + off);
           m[Helpers.dateKey(d)] = cnt;
         });
@@ -806,6 +856,18 @@
         }));
         return Array.from(map.values());
       },
+      filteredVocab(st, uiState) {
+        return this.allVocab(st).filter(v => {
+          if (!Helpers.matchGrade(v.grade, uiState.vGrade)) return false;
+          if (uiState.vStatus === '苦手★' && !st.weakVocab.includes(v.id)) return false;
+          if (uiState.vStatus === '未習得' && st.learnedVocab.includes(v.id)) return false;
+          if (uiState.vQuery) {
+            const q = uiState.vQuery.toLowerCase();
+            if (!`${v.fr} ${v.k} ${v.ja}`.toLowerCase().includes(q)) return false;
+          }
+          return true;
+        });
+      },
       allQuizzes(st) {
         const out = [];
         st.lessons.forEach(l => (l.quizzes || []).forEach(q => out.push({ ...q, grade: l.grade, lid: l.id, lcode: l.code })));
@@ -814,13 +876,17 @@
     };
 
     let state = Store.load();
+    const INIT_NOW = new Date();
     const ui = {
-      tab: 'home', calY: TODAY.getFullYear(), calM: TODAY.getMonth(),
+      tab: 'home', calY: INIT_NOW.getFullYear(), calM: INIT_NOW.getMonth(),
       openId: null, lGrade: 'すべて', lType: 'すべて',
       gGrade: 'すべて', gCat: 'verbs',
       vMode: 'cards', vGrade: 'すべて', vStatus: 'すべて', vQuery: '',
       cIdx: 0, cFlip: false, showKana: true, showJa: true,
-      addMode: 'routeA', rbGrade: '4級', rbType: 'daily', busy: false
+      addMode: 'routeA',
+      raGrade: state.settings.targetGrade || '4級', raDays: 5, raAutoWeekly: true,
+      rbGrade: state.settings.targetGrade || '4級', rbType: 'batch', rbDays: 5, rbAutoWeekly: true,
+      busy: false
     };
 
     // =========================================================================
@@ -960,6 +1026,7 @@
       home() {
         const st = Helpers.calcProgress(state);
         const streak = Helpers.calcStreak(state.calendar);
+        const todayKey = Helpers.todayKey();
         const ym = `${ui.calY}-${String(ui.calM + 1).padStart(2, '0')}-`;
         let mDays = 0, mCnt = 0;
         Object.keys(state.calendar).forEach(k => { if (k.startsWith(ym) && state.calendar[k] > 0) { mDays++; mCnt += state.calendar[k]; } });
@@ -971,8 +1038,8 @@
         for (let d = 1; d <= totalDays; d++) {
           const dt = new Date(ui.calY, ui.calM, d);
           const k = Helpers.dateKey(dt);
-          const isToday = k === TODAY_KEY;
-          const isFut = dt > TODAY && !isToday;
+          const isToday = k === todayKey;
+          const isFut = k > todayKey;
           const cnt = state.calendar[k] || 0;
           let cls = 'bg-white text-[#9CA3AF] border border-[#E5E7EB]';
           let badge = '';
@@ -1434,16 +1501,7 @@
       },
 
       vocab() {
-        const allV = Store.allVocab(state).filter(v => {
-          if (!Helpers.matchGrade(v.grade, ui.vGrade)) return false;
-          if (ui.vStatus === '苦手★' && !state.weakVocab.includes(v.id)) return false;
-          if (ui.vStatus === '未習得' && state.learnedVocab.includes(v.id)) return false;
-          if (ui.vQuery) {
-            const q = ui.vQuery.toLowerCase();
-            if (!`${v.fr} ${v.k} ${v.ja}`.toLowerCase().includes(q)) return false;
-          }
-          return true;
-        });
+        const allV = Store.filteredVocab(state, ui);
 
         let body = '';
         if (ui.vMode === 'cards') {
@@ -1553,6 +1611,9 @@
       settings() {
         const s = state.settings;
         const activeCustom = Boolean(s.customColor);
+        const raPlan = Helpers.calcBatchPlan(state, ui.raGrade, ui.raDays, ui.raAutoWeekly);
+        const rbPlan = Helpers.calcBatchPlan(state, ui.rbGrade, ui.rbDays, ui.rbAutoWeekly);
+        const dayOpts = [1, 3, 5, 7, 10, 14];
         return `
           <div class="space-y-4">
             <!-- レッスン追加（ルートA / ルートB） -->
@@ -1563,14 +1624,37 @@
               </div>
 
               ${ui.addMode === 'routeA' ? `
-                <div class="space-y-2.5 pt-1">
-                  <p class="text-xs text-[#4B5563]">Geminiチャットにプロンプトを貼って出力されたJSONをここに貼り付けると、新しい回が即座に追加されます。</p>
+                <div class="space-y-3 pt-1">
+                  <p class="text-xs text-[#4B5563]">取り込みたい日数を選ぶと、1週間（6回ごと）をまたぐタイミングで週間振り返りも自動追加するプロンプトを作成します。</p>
                   <div class="grid grid-cols-2 gap-2">
-                    <button type="button" data-action="copy-prompt" data-kind="daily" class="tap btn-soft text-xs">📋 日次用プロンプト</button>
-                    <button type="button" data-action="copy-prompt" data-kind="weekly" class="tap btn-soft text-xs">📋 週間用プロンプト</button>
+                    <div>
+                      <label class="block text-xs font-bold text-[#4B5563] mb-1">対象級</label>
+                      <select data-action="ra-grade" class="w-full rounded-xl border border-[#CBD5E1] bg-white p-2.5 text-sm">
+                        ${CONFIG.LEVELS.map(lv => `<option value="${lv}" ${ui.raGrade === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-[#4B5563] mb-1">取り込む日数</label>
+                      <select data-action="ra-days" class="w-full rounded-xl border border-[#CBD5E1] bg-white p-2.5 text-sm">
+                        ${dayOpts.map(d => `<option value="${d}" ${Number(ui.raDays) === d ? 'selected' : ''}>${d}日分</option>`).join('')}
+                      </select>
+                    </div>
                   </div>
-                  <textarea id="json-in" rows="4" placeholder='{"grade":"4級","type":"daily", ...} を貼り付け' class="w-full rounded-xl border border-[#CBD5E1] p-3 text-xs font-mono"></textarea>
-                  <button type="button" data-action="import-json" class="tap btn-primary w-full py-2.5 text-sm">＋ アプリに取り込む</button>
+                  <label class="flex items-center gap-2 text-xs font-bold text-[#374151] cursor-pointer">
+                    <input type="checkbox" data-action="ra-auto-weekly" ${ui.raAutoWeekly ? 'checked' : ''} class="w-4 h-4 accent-[#1E3A5F]" />
+                    1週間（6回ごと）をまたぐときは週間振り返りも含める
+                  </label>
+                  <div class="rounded-xl bg-[#EAF0F7] border border-[#1E3A5F]/20 p-3 text-xs text-[#1E3A5F] space-y-1">
+                    <p class="font-bold">📦 作成プラン（計 ${raPlan.totalCount} 件）</p>
+                    <p>日次：${Helpers.esc(raPlan.grade)} 第${raPlan.startNum}回${raPlan.days > 1 ? `〜第${raPlan.endNum}回` : ''}（${raPlan.days}日分）</p>
+                    <p>週間振り返り：${raPlan.weekNums.length ? `<strong>第${raPlan.weekNums.join('・第')}週 振り返り</strong>を自動追加` : '今回の範囲には含まれません'}</p>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" data-action="copy-prompt" data-kind="batch" class="tap btn-primary col-span-2 text-xs px-2">📋 ${raPlan.totalCount}件まとめプロンプトをコピー</button>
+                    <button type="button" data-action="copy-prompt" data-kind="weekly" class="tap btn-soft text-xs px-2">📋 週間のみ</button>
+                  </div>
+                  <textarea id="json-in" rows="4" placeholder='1件の { ... } または複数件の [ { ... }, { ... } ] を貼り付け' class="w-full rounded-xl border border-[#CBD5E1] p-3 text-xs font-mono"></textarea>
+                  <button type="button" data-action="import-json" class="tap btn-primary w-full py-2.5 text-sm">＋ アプリに取り込む（複数件一括OK）</button>
                 </div>
               ` : `
                 <div class="space-y-3 pt-1">
@@ -1582,19 +1666,36 @@
                       </select>
                     </div>
                     <div>
-                      <label class="block text-xs font-bold text-[#4B5563] mb-1">種別</label>
+                      <label class="block text-xs font-bold text-[#4B5563] mb-1">生成パターン</label>
                       <select data-action="rb-type" class="w-full rounded-xl border border-[#CBD5E1] bg-white p-2.5 text-sm">
-                        <option value="daily" ${ui.rbType === 'daily' ? 'selected' : ''}>日次10分レッスン</option>
-                        <option value="weekly" ${ui.rbType === 'weekly' ? 'selected' : ''}>週間振り返りテスト</option>
+                        <option value="batch" ${ui.rbType === 'batch' ? 'selected' : ''}>日次まとめ（週またぎ対応）</option>
+                        <option value="weekly" ${ui.rbType === 'weekly' ? 'selected' : ''}>週間振り返りのみ（1件）</option>
                       </select>
                     </div>
                   </div>
+                  ${ui.rbType === 'batch' ? `
+                    <div class="grid grid-cols-2 gap-2 items-center">
+                      <div>
+                        <label class="block text-xs font-bold text-[#4B5563] mb-1">生成する日数</label>
+                        <select data-action="rb-days" class="w-full rounded-xl border border-[#CBD5E1] bg-white p-2.5 text-sm">
+                          ${dayOpts.map(d => `<option value="${d}" ${Number(ui.rbDays) === d ? 'selected' : ''}>${d}日分</option>`).join('')}
+                        </select>
+                      </div>
+                      <label class="flex items-center gap-1.5 text-xs font-bold text-[#374151] cursor-pointer pt-4">
+                        <input type="checkbox" data-action="rb-auto-weekly" ${ui.rbAutoWeekly ? 'checked' : ''} class="w-4 h-4 accent-[#1E3A5F]" />
+                        週またぎで振り返り追加
+                      </label>
+                    </div>
+                    <div class="rounded-xl bg-[#EAF0F7] border border-[#1E3A5F]/20 p-2.5 text-xs text-[#1E3A5F]">
+                      生成予定：${Helpers.esc(rbPlan.grade)} 第${rbPlan.startNum}回${rbPlan.days > 1 ? `〜第${rbPlan.endNum}回` : ''}${rbPlan.weekNums.length ? ` ＋ 第${rbPlan.weekNums.join('・第')}週振り返り` : ''}（計${rbPlan.totalCount}件）
+                    </div>
+                  ` : ''}
                   <div>
                     <label class="block text-xs font-bold text-[#4B5563] mb-1">Gemini APIキー（任意・端末内のみ保存）</label>
                     <input type="password" data-action="set-apikey" value="${Helpers.esc(s.apiKey)}" placeholder="未設定でも内蔵サンプルを生成できます" class="w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm" />
                   </div>
                   <button type="button" data-action="generate-lesson" ${ui.busy ? 'disabled' : ''} class="tap btn-primary w-full py-3 text-sm ${ui.busy ? 'opacity-60' : ''}">
-                    ${ui.busy ? '生成中...' : (s.apiKey ? '✨ Gemini APIで次の回を生成' : '✨ 内蔵サンプルで次の回を追加（体験）')}
+                    ${ui.busy ? '生成中...' : (s.apiKey ? `✨ Gemini APIで${ui.rbType === 'weekly' ? '週間テスト' : rbPlan.totalCount + '件'}を生成` : `✨ 内蔵サンプルで${ui.rbType === 'weekly' ? '週間テスト' : rbPlan.totalCount + '件'}を追加`)}
                   </button>
                 </div>
               `}
@@ -1675,7 +1776,7 @@
               </div>
               <button type="button" data-action="confirm-reset" class="tap w-full rounded-xl border border-[#FECACA] bg-[#FEE2E2] text-[#991B1B] text-xs font-bold py-2.5">初期状態にリセット</button>
               <p class="text-[11px] text-[#6B7280] text-center pt-1">
-                アプリバージョン：${CONFIG.APP_VERSION}（コードレビュー・デバッグ版） / 保存キー：${CONFIG.STORAGE_KEY}
+                アプリバージョン：${CONFIG.APP_VERSION}（デバッグ完了・一括取込＆週間振り返り自動追加対応） / 保存キー：${CONFIG.STORAGE_KEY}
               </p>
             </section>
           </div>
@@ -1733,9 +1834,9 @@
             <div>
               <label class="flex items-center gap-2 text-sm font-bold cursor-pointer mb-2">
                 <input id="m-undec" type="checkbox" ${s.examUndecided ? 'checked' : ''} class="w-4 h-4 accent-[#1E3A5F]" />
-                試験日はまだ未定（マイペース進行）
+                試験日は未定（マイペースで進める）
               </label>
-              <input id="m-date" type="date" value="${Helpers.esc(s.examDate)}" ${s.examUndecided ? 'disabled' : ''} class="w-full rounded-xl border border-[#CBD5E1] p-2.5 disabled:opacity-40" />
+              <input id="m-date" type="date" value="${Helpers.esc(s.examDate || '')}" ${s.examUndecided ? 'disabled' : ''} class="w-full rounded-xl border border-[#CBD5E1] p-2.5 ${s.examUndecided ? 'opacity-50' : ''}" />
             </div>
           </div>
         `;
@@ -1743,9 +1844,14 @@
           { label: 'キャンセル', cls: 'btn-soft px-4', fn: () => this.closeModal() },
           {
             label: '保存する', cls: 'btn-primary px-5', fn: () => {
-              state.settings.targetGrade = document.getElementById('m-grade').value;
-              state.settings.examUndecided = document.getElementById('m-undec').checked;
-              state.settings.examDate = document.getElementById('m-date').value;
+              const newGrade = document.getElementById('m-grade').value;
+              const undec = document.getElementById('m-undec').checked;
+              const dt = document.getElementById('m-date').value;
+              state.settings.targetGrade = newGrade;
+              state.settings.examUndecided = undec;
+              state.settings.examDate = undec ? '' : dt;
+              ui.raGrade = newGrade;
+              ui.rbGrade = newGrade;
               Store.save(state);
               this.closeModal();
               this.render();
@@ -1754,35 +1860,60 @@
           }
         ]);
         const chk = document.getElementById('m-undec');
-        const dt = document.getElementById('m-date');
-        if (chk && dt) chk.onchange = () => { dt.disabled = chk.checked; };
+        const dateIn = document.getElementById('m-date');
+        if (chk && dateIn) {
+          chk.addEventListener('change', () => {
+            dateIn.disabled = chk.checked;
+            dateIn.classList.toggle('opacity-50', chk.checked);
+          });
+        }
       },
 
       openDayModal(dateKey) {
-        const cur = state.calendar[dateKey] || 0;
+        let cnt = Number(state.calendar[dateKey] || 0);
+        const renderCount = () => {
+          const el = document.getElementById('m-day-cnt');
+          if (el) el.textContent = `${cnt} 回`;
+        };
         const html = `
-          <p class="text-sm mb-3"><strong>${Helpers.esc(dateKey)}</strong> の学習回数を設定します（現在：${cur}回）。</p>
-          <div class="grid grid-cols-4 gap-2">
-            ${[0, 1, 2, 3].map(n => `<button type="button" data-m-cnt="${n}" class="tap rounded-xl border font-bold text-sm ${cur === n ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-[#F8FAFC] border-[#CBD5E1]'}">${n === 0 ? '未実施' : `${n}回`}</button>`).join('')}
+          <div class="space-y-4">
+            <p class="text-sm text-[#4B5563]"><strong>${Helpers.esc(dateKey)}</strong> の学習回数を調整します。</p>
+            <div class="flex items-center justify-center gap-4">
+              <button type="button" id="m-day-dec" class="tap w-12 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] text-xl font-bold">−</button>
+              <span id="m-day-cnt" class="text-2xl font-bold text-[#1E3A5F] min-w-[72px] text-center">${cnt} 回</span>
+              <button type="button" id="m-day-inc" class="tap w-12 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] text-xl font-bold">＋</button>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${[0, 1, 2, 3].map(n => `<button type="button" data-quick-cnt="${n}" class="tap rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] text-xs font-bold">${n}回</button>`).join('')}
+            </div>
           </div>
         `;
-        this.openModal('学習記録の調整', html, [{ label: '閉じる', cls: 'btn-soft px-4', fn: () => this.closeModal() }]);
-        document.querySelectorAll('[data-m-cnt]').forEach(btn => {
-          btn.onclick = () => {
-            const n = Number(btn.dataset.mCnt);
-            if (n <= 0) delete state.calendar[dateKey];
-            else state.calendar[dateKey] = n;
-            Store.save(state);
-            this.closeModal();
-            this.render();
-            this.toast(`${dateKey} を ${n === 0 ? '未実施' : n + '回'} に更新しました`, 'ok');
-          };
+        this.openModal('学習記録の調整', html, [
+          { label: 'キャンセル', cls: 'btn-soft px-4', fn: () => this.closeModal() },
+          {
+            label: '保存する', cls: 'btn-primary px-5', fn: () => {
+              if (cnt <= 0) delete state.calendar[dateKey];
+              else state.calendar[dateKey] = cnt;
+              Store.save(state);
+              this.closeModal();
+              this.render();
+              this.toast(`${dateKey} の記録を ${cnt}回 に更新しました`, 'ok');
+            }
+          }
+        ]);
+        const dec = document.getElementById('m-day-dec');
+        const inc = document.getElementById('m-day-inc');
+        if (dec) dec.onclick = () => { cnt = Math.max(0, cnt - 1); renderCount(); };
+        if (inc) inc.onclick = () => { cnt = Math.min(20, cnt + 1); renderCount(); };
+        document.querySelectorAll('[data-quick-cnt]').forEach(btn => {
+          btn.onclick = () => { cnt = Number(btn.dataset.quickCnt); renderCount(); };
         });
       },
 
-      normalizeLesson(raw) {
+      normalizeLesson(raw, seqIdx) {
         if (!raw || typeof raw !== 'object' || !raw.title) throw new Error('title が見つかりません');
-        const uid = `u-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        const seq = Number(seqIdx || 0);
+        const uid = `u-${Date.now()}-${seq}-${Math.floor(Math.random() * 10000)}`;
         const type = raw.type === 'weekly' ? 'weekly' : 'daily';
         const grade = CONFIG.LEVELS.includes(raw.grade) ? raw.grade : state.settings.targetGrade;
         const quizzes = (raw.quizzes || []).map((q, i) => ({ ...q, id: q.id || `${uid}-q${i}` }));
@@ -1792,12 +1923,28 @@
           id: raw.id || uid,
           grade,
           type,
-          code: raw.code || (type === 'weekly' ? '週間振り返り' : `追加レッスン`),
+          code: raw.code || (type === 'weekly' ? '週間振り返り' : '追加レッスン'),
           completed: Boolean(raw.completed),
           needsReview: Boolean(raw.needsReview),
           quizzes,
           vocab
         };
+      },
+
+      // 追加レッスンの保存・画面遷移を共通化
+      commitAddedLessons(added, message) {
+        state.lessons.push(...added);
+        Store.save(state);
+        ui.tab = 'lessons';
+        if (added.length === 1) {
+          ui.openId = added[0].id;
+        } else {
+          ui.openId = null;
+          ui.lGrade = added[0].grade;
+          ui.lType = 'すべて';
+        }
+        this.render();
+        this.toast(message, 'ok');
       },
 
       importJson() {
@@ -1807,14 +1954,10 @@
         try {
           const parsed = JSON.parse(text);
           const list = Array.isArray(parsed) ? parsed : [parsed];
-          const added = list.map(item => this.normalizeLesson(item));
-          state.lessons.push(...added);
-          Store.save(state);
+          if (!list.length) throw new Error('空の配列です');
+          const added = list.map((item, idx) => this.normalizeLesson(item, idx));
           if (el) el.value = '';
-          ui.tab = 'lessons';
-          ui.openId = added[0].id;
-          this.render();
-          this.toast(`${added.length}件のレッスンを取り込みました！`, 'ok');
+          this.commitAddedLessons(added, `${added.length}件のレッスンを取り込みました！`);
         } catch (e) {
           this.toast(`JSON形式エラー：${e.message}`, 'red');
         }
@@ -1823,26 +1966,45 @@
       async generateLesson() {
         if (ui.busy) return;
         const apiKey = (state.settings.apiKey || '').trim();
+        const isWeeklyOnly = ui.rbType === 'weekly';
+        const plan = Helpers.calcBatchPlan(state, ui.rbGrade, ui.rbDays, ui.rbAutoWeekly);
+
         if (!apiKey) {
-          const tpl = ui.rbType === 'weekly'
-            ? JSON.parse(JSON.stringify(INITIAL_DATA.genWeekly))
-            : JSON.parse(JSON.stringify(INITIAL_DATA.genDaily[state.genCursor % INITIAL_DATA.genDaily.length]));
-          if (ui.rbType !== 'weekly') state.genCursor++;
-          tpl.grade = ui.rbGrade;
-          const added = this.normalizeLesson(tpl);
-          state.lessons.push(added);
-          Store.save(state);
-          ui.tab = 'lessons';
-          ui.openId = added.id;
-          this.render();
-          this.toast(`内蔵サンプル「${added.code}」を追加しました！`, 'ok');
+          const added = [];
+          if (isWeeklyOnly) {
+            const tpl = JSON.parse(JSON.stringify(INITIAL_DATA.genWeekly));
+            tpl.grade = ui.rbGrade;
+            added.push(this.normalizeLesson(tpl, 0));
+          } else {
+            plan.items.forEach((item, idx) => {
+              if (item.type === 'weekly') {
+                const tpl = JSON.parse(JSON.stringify(INITIAL_DATA.genWeekly));
+                tpl.grade = ui.rbGrade;
+                tpl.number = item.number;
+                tpl.code = item.code;
+                tpl.title = `${item.code}＆確認テスト（第${item.range}回）`;
+                tpl.numRange = item.range;
+                added.push(this.normalizeLesson(tpl, idx));
+              } else {
+                const tpl = JSON.parse(JSON.stringify(INITIAL_DATA.genDaily[state.genCursor % INITIAL_DATA.genDaily.length]));
+                state.genCursor++;
+                tpl.grade = ui.rbGrade;
+                tpl.number = item.number;
+                tpl.code = item.code;
+                added.push(this.normalizeLesson(tpl, idx));
+              }
+            });
+          }
+          this.commitAddedLessons(added, `内蔵サンプル ${added.length}件を追加しました！`);
           return;
         }
 
         ui.busy = true;
         this.render();
         try {
-          const prompt = (ui.rbType === 'weekly' ? CONFIG.PROMPT_WEEKLY : CONFIG.PROMPT_DAILY).replace(/対象級：4級/g, `対象級：${ui.rbGrade}`);
+          const prompt = isWeeklyOnly
+            ? CONFIG.PROMPT_WEEKLY.replace(/対象級：4級/g, `対象級：${ui.rbGrade}`)
+            : Helpers.buildBatchPrompt(state, ui.rbGrade, ui.rbDays, ui.rbAutoWeekly);
           const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
           const res = await fetch(url, {
             method: 'POST',
@@ -1852,17 +2014,15 @@
           if (!res.ok) throw new Error(`APIエラー (${res.status})`);
           const data = await res.json();
           const outText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const added = this.normalizeLesson(JSON.parse(Helpers.cleanJsonText(outText)));
-          state.lessons.push(added);
-          Store.save(state);
-          ui.tab = 'lessons';
-          ui.openId = added.id;
-          this.toast(`AI生成「${added.code}」を追加しました！`, 'ok');
+          const parsed = JSON.parse(Helpers.cleanJsonText(outText));
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+          const added = list.map((item, idx) => this.normalizeLesson(item, idx));
+          ui.busy = false;
+          this.commitAddedLessons(added, `AI生成で ${added.length}件を追加しました！`);
         } catch (e) {
-          this.toast(`生成失敗：${e.message}`, 'red');
-        } finally {
           ui.busy = false;
           this.render();
+          this.toast(`生成失敗：${e.message}`, 'red');
         }
       },
 
@@ -2013,11 +2173,12 @@
         case 'complete-lesson': {
           const l = state.lessons.find(x => x.id === el.dataset.id);
           if (l) {
+            const tk = Helpers.todayKey();
             l.completed = true;
-            state.calendar[TODAY_KEY] = (state.calendar[TODAY_KEY] || 0) + 1;
+            state.calendar[tk] = (state.calendar[tk] || 0) + 1;
             Store.save(state);
             Actions.render();
-            Actions.toast(`完了を記録しました！（今日 ${state.calendar[TODAY_KEY]}回目）`, 'ok');
+            Actions.toast(`完了を記録しました！（今日 ${state.calendar[tk]}回目）`, 'ok');
           }
           break;
         }
@@ -2050,12 +2211,7 @@
         }
         case 'flip-card': ui.cFlip = !ui.cFlip; Actions.render(); break;
         case 'card-step': {
-          const allV = Store.allVocab(state).filter(v => {
-            if (!Helpers.matchGrade(v.grade, ui.vGrade)) return false;
-            if (ui.vStatus === '苦手★' && !state.weakVocab.includes(v.id)) return false;
-            if (ui.vStatus === '未習得' && state.learnedVocab.includes(v.id)) return false;
-            return true;
-          });
+          const allV = Store.filteredVocab(state, ui);
           if (allV.length) {
             ui.cIdx = (ui.cIdx + Number(el.dataset.delta) + allV.length) % allV.length;
             ui.cFlip = false;
@@ -2064,7 +2220,9 @@
           break;
         }
         case 'copy-prompt': {
-          const txt = el.dataset.kind === 'weekly' ? CONFIG.PROMPT_WEEKLY : CONFIG.PROMPT_DAILY;
+          const txt = el.dataset.kind === 'weekly'
+            ? CONFIG.PROMPT_WEEKLY.replace(/対象級：4級/g, `対象級：${ui.raGrade}`)
+            : Helpers.buildBatchPrompt(state, ui.raGrade, ui.raDays, ui.raAutoWeekly);
           Actions.toast(Helpers.copyText(txt) ? 'プロンプトをコピーしました！' : 'コピーに失敗しました', 'ok');
           break;
         }
@@ -2127,7 +2285,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `futsuken_backup_${TODAY_KEY}.json`;
+            a.download = `futsuken_backup_${Helpers.todayKey()}.json`;
             a.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             Actions.toast('バックアップJSONを保存しました', 'ok');
@@ -2161,8 +2319,13 @@
       if (!act) return;
       if (act === 'toggle-kana') { ui.showKana = el.checked; Actions.render(); }
       else if (act === 'toggle-ja') { ui.showJa = el.checked; Actions.render(); }
-      else if (act === 'rb-grade') { ui.rbGrade = el.value; }
-      else if (act === 'rb-type') { ui.rbType = el.value; }
+      else if (act === 'ra-grade') { ui.raGrade = el.value; Actions.render(); }
+      else if (act === 'ra-days') { ui.raDays = Number(el.value); Actions.render(); }
+      else if (act === 'ra-auto-weekly') { ui.raAutoWeekly = el.checked; Actions.render(); }
+      else if (act === 'rb-grade') { ui.rbGrade = el.value; Actions.render(); }
+      else if (act === 'rb-type') { ui.rbType = el.value; Actions.render(); }
+      else if (act === 'rb-days') { ui.rbDays = Number(el.value); Actions.render(); }
+      else if (act === 'rb-auto-weekly') { ui.rbAutoWeekly = el.checked; Actions.render(); }
       else if (act === 'set-apikey') { state.settings.apiKey = el.value.trim(); Store.save(state); Actions.render(); }
       else if (act === 'set-custom-color') {
         state.settings.customColor = el.value;
