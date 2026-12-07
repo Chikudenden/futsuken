@@ -33,6 +33,7 @@ html, body {
   background: var(--bg); color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
   line-height: 1.55; font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 input, textarea, select, button { font-family: inherit; }
 input, textarea, select { font-size: 16px; }
@@ -49,11 +50,11 @@ input, textarea, select { font-size: 16px; }
   max-width: 680px; margin: 0 auto; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.app-title { font-size: 16px; font-weight: 700; color: var(--blue); letter-spacing: .01em; }
+.app-title { font-size: 16px; font-weight: 700; color: var(--blue); letter-spacing: .01em; white-space: nowrap; }
 .header-right {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
   background: none; border: none; padding: 6px 2px;
-  color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
 }
 .header-gear { font-size: 18px; color: var(--muted); line-height: 1; }
 
@@ -78,7 +79,7 @@ input, textarea, select { font-size: 16px; }
 .nav-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   background: none; border: none; color: var(--muted);
-  font-size: 11px; font-weight: 600; cursor: pointer;
+  font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
 }
 .nav-btn .ico { font-size: 19px; line-height: 1.1; }
 .nav-btn.active { color: var(--blue); }
@@ -91,7 +92,7 @@ input, textarea, select { font-size: 16px; }
 .card-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .muted { color: var(--muted); font-size: 13px; }
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
@@ -99,43 +100,62 @@ input, textarea, select { font-size: 16px; }
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--card); color: var(--text); font-size: 14px; font-weight: 600;
+  line-height: 1.2; white-space: nowrap; flex-shrink: 0;
   cursor: pointer; text-decoration: none; transition: opacity .15s;
 }
 .btn:active { opacity: .7; }
 .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn-soft { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue-dark); }
-.btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
-.btn-block { width: 100%; }
+.btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn-block { width: 100%; display: flex; }
 
 .pill-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
 .pill-bar::-webkit-scrollbar { display: none; }
 .pill {
   flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--card); color: var(--muted);
-  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
 }
 .pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #e2e8f0; border-radius: 10px; padding: 3px; margin-bottom: 12px; gap: 3px; }
 .seg.seg-2 { grid-template-columns: repeat(2, 1fr); }
-.seg-btn { border: none; background: transparent; padding: 7px 6px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.seg-btn { border: none; background: transparent; padding: 7px 6px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
 .seg-btn.active { background: #fff; color: var(--blue); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
 .badge-blue { background: var(--blue-soft); color: var(--blue-dark); }
 .badge-ok { background: var(--ok-soft); color: var(--ok); }
 .badge-ng { background: var(--ng-soft); color: var(--ng); }
 .badge-warn { background: var(--warn-soft); color: var(--warn); }
 
+/* フォーム入力・iOS Safari 日付入力崩れ対策 */
+.field { margin-bottom: 10px; }
+.field:last-child { margin-bottom: 0; }
+.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .input, .textarea, .select {
-  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  display: block; width: 100%; min-height: 44px;
+  padding: 10px 12px; border: 1px solid var(--border);
   border-radius: 10px; background: #fff; color: var(--text);
+  font-size: 16px; line-height: 1.35;
+  -webkit-appearance: none; appearance: none;
+}
+.select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+input[type="date"].input {
+  display: flex; align-items: center;
+  min-height: 44px; text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 .textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13.5px; }
 
 /* ホーム指標・月単位カレンダー */
-.goal-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-.stat-box { background: var(--bg); border-radius: 10px; padding: 10px 8px; text-align: center; }
+.goal-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.stat-box { background: var(--bg); border-radius: 10px; padding: 10px 6px; text-align: center; }
 .stat-val { font-size: 20px; font-weight: 800; color: var(--blue); line-height: 1.2; }
 .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
@@ -391,7 +411,7 @@ function mergeSafe(raw) {
   if (raw && typeof raw === 'object') {
     if (GRADES.includes(raw.targetGrade)) s.targetGrade = raw.targetGrade;
     if (typeof raw.goalDate === 'string') s.goalDate = raw.goalDate;
-    else if (raw.examDate) s.goalDate = ''; // 旧データ移行時は未設定扱い（勝手に上書きしない）
+    else if (raw.examDate) s.goalDate = '';
     if (typeof raw.examDate === 'string') s.examDate = raw.examDate;
     if (Array.isArray(raw.lessons)) {
       s.lessons = raw.lessons.map((l, i) => normalizeLesson(l, i)).filter(Boolean);
@@ -562,7 +582,14 @@ function buildGrammarHref(grade, query = '') {
   if (query) sp.set('q', query);
   const selfFile = location.pathname.split('/').pop();
   sp.set('from', selfFile && selfFile.endsWith('.html') ? selfFile : './');
-  return `${GRAMMAR_APP}?${sp.toString()}`;
+
+  // 末尾スラッシュなしURL（例: https://user.github.io/repo）でもリポジトリ階層を失わないようディレクトリ基準で解決
+  let baseDir = location.href.split(/[?#]/)[0];
+  if (!baseDir.endsWith('/')) {
+    const lastSeg = baseDir.split('/').pop() || '';
+    baseDir = lastSeg.includes('.') ? baseDir.replace(/[^/]*$/, '') : `${baseDir}/`;
+  }
+  return `${baseDir}${GRAMMAR_APP}?${sp.toString()}`;
 }
 
 function extractGrammarKeyword(ls) {
@@ -583,7 +610,7 @@ function getScheduleInfo() {
   let phaseLabel = '通常期・基礎固め';
   let phasePrompt = '基礎固め・全範囲インプット期';
   let mainText = '目標日・試験日 未設定';
-  let subText = '設定画面から学習完了目標日と試験日を登録できます';
+  let subText = '日程設定から目標日と試験日を登録できます';
 
   if (goalLeft !== null) {
     if (goalLeft > 0) {
@@ -591,7 +618,7 @@ function getScheduleInfo() {
       phasePrompt = `学習完了目標日まで残り${goalLeft}日（目標日までに新出範囲を終えるインプット期）`;
       mainText = `目標日まであと ${goalLeft} 日`;
       if (examLeft !== null) {
-        subText = `試験本番まであと ${examLeft} 日` + (reviewDays !== null && reviewDays > 0 ? `（総復習期間 ${reviewDays} 日確保）` : '');
+        subText = `試験本番まであと ${examLeft} 日` + (reviewDays !== null && reviewDays > 0 ? `（総復習 ${reviewDays} 日確保）` : '');
       } else {
         subText = `目標日：${state.goalDate} ／ 試験日：未設定`;
       }
@@ -1133,7 +1160,7 @@ function viewHome() {
   return `
     <div class="card">
       <div class="between" style="align-items:flex-start;margin-bottom:10px;">
-        <div>
+        <div style="min-width:0;flex:1;">
           <div style="font-size:13px;color:var(--muted);">${esc(sch.phaseLabel)}</div>
           <div style="font-size:22px;font-weight:800;color:var(--blue);line-height:1.25;">${esc(sch.mainText)}</div>
           ${sch.subText ? `<div class="goal-sub">${esc(sch.subText)}</div>` : ''}
@@ -1153,7 +1180,7 @@ function viewHome() {
       <div class="card-title">今日のクイック開始</div>
       <div style="display:grid;gap:8px;">
         ${nextLs
-          ? `<button class="btn btn-primary btn-block" data-act="open-lesson" data-id="${esc(nextLs.id)}">▶ 次のレッスン：${esc(nextLs.grade)} ${esc(nextLs.code)}「${esc(nextLs.title)}」</button>`
+          ? `<button class="btn btn-primary btn-block" style="white-space:normal;text-align:left;justify-content:flex-start;" data-act="open-lesson" data-id="${esc(nextLs.id)}">▶ 次のレッスン：${esc(nextLs.grade)} ${esc(nextLs.code)}「${esc(nextLs.title)}」</button>`
           : `<button class="btn btn-primary btn-block" data-act="go-settings">＋ 新しいレッスンをJSONで追加する</button>`
         }
         <div class="grid-2">
@@ -1177,7 +1204,7 @@ function viewLessons() {
     const wCnt = ls.questions.filter((_, qi) => state.weaknesses[`${ls.id}:${qi}`]).length;
     return `
       <button class="lesson-item" data-act="open-lesson" data-id="${esc(ls.id)}">
-        <div>
+        <div style="min-width:0;flex:1;">
           <div class="row" style="margin-bottom:3px;">
             <span class="badge ${ls.type === 'weekly' ? 'badge-warn' : 'badge-blue'}">${esc(ls.code)}</span>
             ${done ? `<span class="badge badge-ok">完了 ${sc.correct}/${sc.total}</span>` : sc.answered ? `<span class="badge badge-blue">途中 ${sc.answered}/${sc.total}</span>` : ''}
@@ -1185,7 +1212,7 @@ function viewLessons() {
           </div>
           <div style="font-weight:700;font-size:15px;">${esc(ls.title)}</div>
         </div>
-        <span style="color:var(--muted);font-size:18px;">›</span>
+        <span style="color:var(--muted);font-size:18px;flex-shrink:0;">›</span>
       </button>
     `;
   }).join('') : `<div class="card"><div class="muted">${esc(ui.lessonGrade)}のレッスンはまだありません。右上の ⚙ から次週プロンプトをコピーしてJSONを取り込めます。</div></div>`;
@@ -1244,7 +1271,7 @@ function viewLessonDetail() {
         <div class="explain-box">
           <div><strong>あなたの解答：</strong>${esc(ans.userAns)}</div>
           <div class="between" style="margin-top:4px;">
-            <div>
+            <div style="min-width:0;flex:1;">
               <div><strong>模範解答：</strong>${esc(q.answer)}</div>
               ${kanaHtml(q.kana)}
             </div>
@@ -1286,7 +1313,7 @@ function viewLessonDetail() {
     return `
       <div class="q-box">
         <div class="between">
-          <strong>Q${qi + 1}. ${esc(q.prompt)}</strong>
+          <strong style="min-width:0;flex:1;">Q${qi + 1}. ${esc(q.prompt)}</strong>
           ${!ans && q.hint ? `<button class="btn btn-sm" data-act="show-hint" data-key="${esc(key)}">💡 ヒント</button>` : ''}
         </div>
         ${hintOpen && !ans && q.hint ? `<div class="hint-box">ヒント：${esc(q.hint)}</div>` : ''}
@@ -1475,7 +1502,7 @@ function viewVocab() {
           <input class="input" id="vocab-search" type="search" value="${esc(ui.vocabQuery)}" placeholder="単語・カタカナ・意味を検索..." style="flex:1;">
         </div>
         <div class="between" style="margin-bottom:8px;">
-          <select class="select" id="vocab-grade" style="width:auto;padding:6px 10px;">
+          <select class="select" id="vocab-grade" style="width:auto;min-height:36px;padding:6px 30px 6px 10px;font-size:13.5px;">
             <option value="all" ${ui.vocabGrade === 'all' ? 'selected' : ''}>すべての級 (${all.length})</option>
             ${GRADES.map(g => `<option value="${esc(g)}" ${ui.vocabGrade === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
           </select>
@@ -1527,13 +1554,9 @@ function viewVocab() {
   return `
     ${seg}
     <div class="card" style="background:var(--blue-soft);border-color:#bfdbfe;">
-      <div class="between">
-        <div>
-          <div style="font-weight:700;color:var(--blue-dark);">詳細な表・活用辞典で調べる</div>
-          <div class="muted">冠詞・動詞活用・代名詞を表形式＋音声付きで確認</div>
-        </div>
-        <a class="btn btn-primary btn-sm" href="${esc(buildGrammarHref(linkGrade))}">📚 文法図鑑を開く →</a>
-      </div>
+      <div style="font-weight:700;color:var(--blue-dark);margin-bottom:2px;">詳細な表・活用辞典で調べる</div>
+      <div class="muted" style="margin-bottom:10px;">冠詞・動詞活用・代名詞を表形式＋音声付きで確認</div>
+      <a class="btn btn-primary btn-block" href="${esc(buildGrammarHref(linkGrade))}">📚 文法図鑑を開く →</a>
     </div>
     <div class="pill-bar">
       <button class="pill ${ui.grammarGrade === 'all' ? 'active' : ''}" data-act="set-grammar-grade" data-grade="all">全級</button>
@@ -1542,7 +1565,7 @@ function viewVocab() {
     ${gList.length ? gList.map(g => `
       <div class="card">
         <div class="between" style="margin-bottom:4px;">
-          <strong style="font-size:14.5px;">${esc(g.title)}</strong>
+          <strong style="font-size:14.5px;min-width:0;flex:1;">${esc(g.title)}</strong>
           <span class="badge badge-blue">${esc(g.grade)}</span>
         </div>
         <div style="font-size:14px;">${esc(g.body)}</div>
@@ -1556,21 +1579,19 @@ function viewSettings() {
   return `
     <div class="card">
       <div class="card-title">目標級・スケジュール設定</div>
-      <div style="margin-bottom:10px;">
-        <label class="muted" for="set-grade">目標級（全7級対応）</label>
-        <select class="select" id="set-grade" style="margin-top:4px;">
+      <div class="field">
+        <label class="field-label" for="set-grade">目標級（全7級対応）</label>
+        <select class="select" id="set-grade">
           ${GRADES.map(g => `<option value="${esc(g)}" ${state.targetGrade === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
         </select>
       </div>
-      <div class="grid-2">
-        <div>
-          <label class="muted" for="set-goal-date">学習完了目標日（推奨：本番1ヶ月前）</label>
-          <input class="input" id="set-goal-date" type="date" value="${esc(state.goalDate)}" style="margin-top:4px;">
-        </div>
-        <div>
-          <label class="muted" for="set-date">試験本番日</label>
-          <input class="input" id="set-date" type="date" value="${esc(state.examDate)}" style="margin-top:4px;">
-        </div>
+      <div class="field">
+        <label class="field-label" for="set-goal-date">学習完了目標日（推奨：本番の約1ヶ月前）</label>
+        <input class="input" id="set-goal-date" type="date" value="${esc(state.goalDate)}">
+      </div>
+      <div class="field">
+        <label class="field-label" for="set-date">試験本番日</label>
+        <input class="input" id="set-date" type="date" value="${esc(state.examDate)}">
       </div>
       ${sch.reviewDays !== null ? `<div class="muted" style="margin-top:8px;">${sch.reviewDays > 0 ? `✓ 目標日〜試験本番まで <strong>${sch.reviewDays}日間</strong> の総復習期間を確保できます。` : '⚠ 学習完了目標日は試験本番日より前に設定するのがおすすめです。'}</div>` : ''}
     </div>
@@ -1914,7 +1935,6 @@ document.addEventListener('keydown', (ev) => {
   }
 });
 
-// grammar.html 側で速度・カナ設定を変更して戻った際も即座に反映
 window.addEventListener('pageshow', () => {
   const synced = loadSharedPrefs();
   if (synced.rate !== ui.rate || synced.showKana !== ui.showKana) {
