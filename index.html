@@ -34,6 +34,7 @@
       --red: #DC2626;
       --accent: #2563EB;
       --radius: 16px;
+      --header-offset: 0px;
     }
 
     * {
@@ -77,9 +78,9 @@
     .app-header {
       flex-shrink: 0;
       background-color: var(--card);
-      color: #0F172A;
+      color: var(--navy);
       border-bottom: 1px solid var(--border);
-      padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 24px + var(--header-offset, 0px));
       padding-bottom: 14px;
       padding-left: 16px;
       padding-right: 16px;
@@ -88,7 +89,8 @@
 
     @media all and (display-mode: standalone) {
       .app-header {
-        padding-top: max(calc(env(safe-area-inset-top, 0px) + 24px), 76px);
+        padding-top: calc(max(calc(env(safe-area-inset-top, 0px) + 38px), 92px) + var(--header-offset, 0px));
+        padding-bottom: 14px;
       }
     }
 
@@ -158,7 +160,7 @@
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white text-xs font-bold shrink-0">仏検</span>
-          <h1 id="hdr-title" class="text-base font-bold text-[#0F172A] truncate">ホーム・進捗</h1>
+          <h1 id="hdr-title" class="text-base font-bold text-[#1E3A5F] truncate">ホーム・進捗</h1>
         </div>
         <button id="hdr-goal-btn" type="button" class="tap px-3.5 py-1 rounded-full bg-[#F1F5F9] active:bg-[#E2E8F0] border border-[#E2E8F0] text-[#1E3A5F] text-xs font-bold shrink-0">
           目標：4級
@@ -200,7 +202,7 @@
     // 1. CONFIG（アプリ設定・級定義・ロードマップ定義）
     // =========================================================================
     const CONFIG = {
-      APP_VERSION: 'v2.3',
+      APP_VERSION: 'v2.4',
       STORAGE_KEY: 'futsuken_study_app_v1',
       LEGACY_KEYS: ['futsuken_app_v3', 'futsuken_app_v2', 'futsuken_app_v1'],
       LEVELS: ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'],
@@ -717,7 +719,7 @@
       },
       createInitial() {
         return {
-          settings: { targetGrade: '4級', examDate: '', examUndecided: true, missedColor: 'pink', speechRate: 0.9, apiKey: '' },
+          settings: { targetGrade: '4級', examDate: '', examUndecided: true, missedColor: 'pink', speechRate: 0.9, headerOffset: 0, apiKey: '' },
           calendar: this.defaultCalendar(),
           lessons: JSON.parse(JSON.stringify(INITIAL_DATA.lessons)),
           learnedVocab: ['v-g5a-1', 'v-g5a-2', 'v-g41-1'],
@@ -1588,6 +1590,12 @@
                   ${[0.75, 0.9, 1.0].map(r => `<button type="button" data-dr="${r}" class="tap rounded-xl text-xs font-bold border ${s.speechRate === r ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-[#4B5563] border-[#CBD5E1]'}">${r}x${r === 0.75 ? ' 遅め' : r === 1.0 ? ' 標準' : ''}</button>`).join('')}
                 </div>
               </div>
+              <div class="pt-3 border-t border-[#F1F5F9] space-y-1.5">
+                <p class="text-sm font-bold">ヘッダー上部余白の微調整</p>
+                <div class="grid grid-cols-3 gap-2">
+                  ${[[0, '標準'], [10, 'さらに＋10px'], [20, 'さらに＋20px']].map(([px, lb]) => `<button type="button" data-ho="${px}" class="tap rounded-xl text-xs font-bold border ${(s.headerOffset || 0) === px ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-[#4B5563] border-[#CBD5E1]'}">${lb}</button>`).join('')}
+                </div>
+              </div>
             </section>
 
             <section class="card space-y-3">
@@ -1610,7 +1618,7 @@
             </section>
 
             <p class="text-center text-xs font-semibold text-[#6B7280] pt-1 pb-2">
-              アプリバージョン：${CONFIG.APP_VERSION}（上部余白拡張版） / 保存キー：${CONFIG.STORAGE_KEY}
+              アプリバージョン：${CONFIG.APP_VERSION}（ヘッダー余白さらに拡張版） / 保存キー：${CONFIG.STORAGE_KEY}
             </p>
           </div>
         `;
@@ -1972,6 +1980,14 @@
         document.getElementById('set-goal').onclick = () => this.openGoalModal();
         document.querySelectorAll('[data-mc]').forEach(b => { b.onclick = () => { state.settings.missedColor = b.dataset.mc; Store.save(state); this.render(); }; });
         document.querySelectorAll('[data-dr]').forEach(b => { b.onclick = () => { state.settings.speechRate = Number(b.dataset.dr); Store.save(state); this.render(); }; });
+        document.querySelectorAll('[data-ho]').forEach(b => {
+          b.onclick = () => {
+            state.settings.headerOffset = Number(b.dataset.ho);
+            Store.save(state);
+            this.toast(`ヘッダー余白を「${state.settings.headerOffset === 0 ? '標準' : `＋${state.settings.headerOffset}px`}」に変更しました`, 'green');
+            this.render();
+          };
+        });
         document.getElementById('bk-dl').onclick = () => {
           try {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -2001,6 +2017,7 @@
         };
       },
       renderChrome() {
+        document.documentElement.style.setProperty('--header-offset', `${state.settings.headerOffset || 0}px`);
         const cur = CONFIG.NAV.find(x => x.id === ui.tab) || CONFIG.NAV[0];
         document.getElementById('hdr-title').textContent = cur.title;
         const gbtn = document.getElementById('hdr-goal-btn');
