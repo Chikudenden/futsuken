@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="仏検長文">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="./icon.png">
+<title>仏検 長文リーダー</title>
+<style>
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --ok: #16a34a;
+  --ok-soft: #f0fdf4;
+  --ng: #dc2626;
+  --ng-soft: #fef2f2;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --radius: 14px;
+  --header-h: 52px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+  line-height: 1.6; font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+input, textarea, select, button { font-family: inherit; }
+input, textarea, select { font-size: 16px; }
+
+/* 固定ヘッダー */
+.app-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: env(safe-area-inset-top) 14px 0;
+}
+.header-inner {
+  max-width: 720px; margin: 0 auto; height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.back-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--blue); text-decoration: none; font-size: 13.5px; font-weight: 700;
+  padding: 6px 4px; white-space: nowrap; flex-shrink: 0;
+}
+.app-title { font-size: 15.5px; font-weight: 800; color: var(--text); text-align: center; flex: 1; white-space: nowrap; }
+.icon-btn {
+  background: none; border: none; padding: 6px 4px;
+  font-size: 18px; color: var(--muted); cursor: pointer; line-height: 1; flex-shrink: 0;
+}
+
+/* メイン */
+.app-main {
+  max-width: 720px; margin: 0 auto;
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 32px);
+}
+
+/* 共通部品 */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+}
+.card-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.muted { color: var(--muted); font-size: 13px; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); font-size: 14px; font-weight: 600;
+  line-height: 1.2; white-space: nowrap; flex-shrink: 0;
+  cursor: pointer; text-decoration: none; transition: opacity .15s;
+}
+.btn:active { opacity: .7; }
+.btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn-soft { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue-dark); }
+.btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn-block { width: 100%; display: flex; }
+
+.pill-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+.pill-bar::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); background: #e2e8f0; border-radius: 10px; padding: 3px; margin-bottom: 10px; gap: 3px; }
+.seg-btn { border: none; background: transparent; padding: 7px 6px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.seg-btn.active { background: #fff; color: var(--blue); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.badge-blue { background: var(--blue-soft); color: var(--blue-dark); }
+.badge-ok { background: var(--ok-soft); color: var(--ok); }
+.badge-ng { background: var(--ng-soft); color: var(--ng); }
+.badge-warn { background: var(--warn-soft); color: var(--warn); }
+.badge-gray { background: #f1f5f9; color: var(--muted); }
+
+.field { margin-bottom: 10px; }
+.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.input, .textarea, .select {
+  display: block; width: 100%; min-height: 44px;
+  padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: #fff; color: var(--text);
+  font-size: 16px; line-height: 1.35;
+  -webkit-appearance: none; appearance: none;
+}
+.select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.textarea { min-height: 130px; resize: vertical; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; }
+
+/* 長文リスト・本文表示 */
+.passage-item {
+  width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border); background: #fff; margin-bottom: 8px; cursor: pointer;
+}
+.para-block { margin: 0 0 14px; font-size: 16.5px; line-height: 1.9; color: var(--text); }
+.para-block:last-child { margin-bottom: 0; }
+.sent-span {
+  cursor: pointer; border-radius: 5px; padding: 2px 2px;
+  transition: background .15s;
+}
+.sent-span:hover { background: #f1f5f9; }
+.sent-span.selected { background: #dbeafe; }
+.sent-span.speaking { background: #fde68a; }
+
+.inspector {
+  background: var(--blue-soft); border: 1px solid #bfdbfe;
+  border-radius: 12px; padding: 12px; margin-top: 12px;
+}
+.sent-card {
+  padding: 10px 0; border-top: 1px solid var(--border);
+}
+.sent-card:first-child { border-top: none; padding-top: 0; }
+.sent-card.speaking {
+  background: var(--warn-soft); margin: 0 -10px; padding: 10px; border-radius: 10px; border-top-color: transparent;
+}
+.fr-text { font-size: 16px; font-weight: 700; color: var(--text); }
+.kana-text { font-size: 12.5px; color: var(--blue-dark); margin-top: 2px; letter-spacing: .02em; }
+
+/* 語注・読解設問 */
+.vocab-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+.vocab-row:first-child { border-top: none; padding-top: 0; }
+.q-box { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+.q-box:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+.choice-btn {
+  width: 100%; text-align: left; padding: 11px 12px; margin-top: 7px;
+  border-radius: 10px; border: 1px solid var(--border); background: #fff;
+  font-size: 14.5px; font-weight: 500; cursor: pointer;
+}
+.choice-btn.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.choice-btn.ng { background: var(--ng-soft); border-color: var(--ng); color: var(--ng); font-weight: 700; }
+.hint-box { margin-top: 8px; padding: 9px 11px; border-radius: 9px; background: var(--warn-soft); color: #92400e; font-size: 13px; }
+.explain-box { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--bg); font-size: 13.5px; }
+
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 6px; margin: 8px 0 10px; }
+.pack-chip { padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); font-size: 12px; }
+
+/* トースト */
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px);
+  transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+  background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; z-index: 60; transition: all .2s; max-width: 90vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <a id="back-link" class="back-link" href="./">← 学習ノート</a>
+    <div class="app-title">仏検 長文リーダー</div>
+    <button class="icon-btn" data-act="toggle-settings" aria-label="データ管理・設定">⚙</button>
+  </div>
+</header>
+
+<main id="app" class="app-main"></main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   1. CONFIG, PACK MANIFEST & FALLBACK SAMPLE
+   ========================================================= */
+const READING_KEY = 'futsuken_reading_v1';
+const STUDY_KEY = 'futsuken_study_app_v1';
+const PREFS_KEY = 'futsuken_ui_prefs_v1';
+
+const GRADES = ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'];
+const RATES = [1.0, 0.75, 0.5];
+const PACK_FILES = [
+  { grade: '5級', file: 'reading_g5.json' },
+  { grade: '4級', file: 'reading_g4.json' },
+  { grade: '3級', file: 'reading_g3.json' },
+  { grade: '準2級', file: 'reading_g2p.json' },
+  { grade: '2級', file: 'reading_g2.json' },
+  { grade: '準1級', file: 'reading_g1p.json' },
+  { grade: '1級', file: 'reading_g1.json' }
+];
+
+const FALLBACK_SAMPLE = [
+  {
+    id: 'r_g4_sample',
+    grade: '4級',
+    topic: '日常・週末',
+    title: 'リヨンへの小さな日帰り旅行（サンプル）',
+    sentences: [
+      { p: 1, fr: "Samedi dernier, je me suis levé tôt pour prendre le TGV à la gare de Lyon.", kana: "サムディ デルニエ、ジュ ム スュイ ルヴェ ト プール プランドル ル テジェヴェ ア ラ ギャール ドゥ リヨン", ja: "先週の土曜日、リヨン駅でTGVに乗るために早く起きました。", note: "se lever の複合過去（être）＋ pour＋不定詞「〜するために」" },
+      { p: 1, fr: "Je suis allé à Lyon avec mon amie Claire pour visiter un musée.", kana: "ジュ スュイ ザレ ア リヨン アヴェック モン ナミ クレール プール ヴィズィテ アン ミュゼ", ja: "美術館を訪れるために、友人のクレールとリヨンへ行きました。", note: "amie は女性名詞だが母音始まりなので mon amie" },
+      { p: 2, fr: "À midi, nous avons mangé dans un petit restaurant près de la rivière.", kana: "ア ミディ、ヌ ザヴォン マンジェ ダン ザン プティ レストラン プレ ドゥ ラ リヴィエール", ja: "正午に、私たちは川の近くの小さなレストランで食事をしました。", note: "près de「〜の近くに」" },
+      { p: 2, fr: "Le repas était très bon, mais le dessert était meilleur que le plat principal.", kana: "ル ルパ エテ トレ ボン、メ ル デセール エテ メユール ク ル プラ プランシパル", ja: "食事はとてもおいしかったですが、デザートはメイン料理よりもっとおいしかったです。", note: "bon の優等比較級は meilleur" },
+      { p: 2, fr: "Nous sommes rentrés à Paris le soir, très fatigués mais heureux.", kana: "ヌ ソム ラントレ ア パリ ル ソワール、トレ ファティゲ メ ズルー", ja: "私たちは夜にパリへ戻りました。とても疲れましたが幸せでした。", note: "rentrer（戻る）も助動詞は être" }
+    ],
+    vocab: [
+      { fr: "le TGV", kana: "ル テジェヴェ", ja: "フランスの高速鉄道" },
+      { fr: "près de", kana: "プレ ドゥ", ja: "〜の近くに" },
+      { fr: "la rivière", kana: "ラ リヴィエール", ja: "川" },
+      { fr: "le repas", kana: "ル ルパ", ja: "食事" },
+      { fr: "le plat principal", kana: "ル プラ プランシパル", ja: "メイン料理" }
+    ],
+    questions: [
+      {
+        prompt: "語り手はなぜ先週の土曜日に早く起きましたか？",
+        choices: ["TGVに乗るため", "仕事へ行くため", "家で朝食を作るため", "クレールを駅で待つため"],
+        answer: 0,
+        hint: "1文目の pour prendre ... に注目しましょう。",
+        explain: "pour prendre le TGV（TGVに乗るために）とあります。"
+      },
+      {
+        prompt: "昼食について本文の内容と合っているのはどれですか？",
+        choices: [
+          "デザートはメイン料理よりおいしかった。",
+          "美術館の中のカフェで食事をした。",
+          "メイン料理はおいしかったがデザートは残した。",
+          "パリに戻ってから夕食を食べた。"
+        ],
+        answer: 0,
+        hint: "第2段落の meilleur que（〜より良い）を確認しましょう。",
+        explain: "le dessert était meilleur que le plat principal（デザートはメイン料理よりおいしかった）と述べられています。"
+      }
+    ],
+    source: 'sample'
+  }
+];
+
+/* =========================================================
+   2. STORAGE, SHARED PREFS & CALENDAR SYNC
+   ========================================================= */
+function readJSON(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch { return fallback; }
+}
+function writeJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+  catch { return false; }
+}
+
+function normalizePassage(raw, idx = 0, source = 'manual') {
+  if (!raw || typeof raw !== 'object') return null;
+  const grade = GRADES.includes(raw.grade) ? raw.grade : '4級';
+  const title = String(raw.title || `長文 ${idx + 1}`).trim();
+  const id = String(raw.id || `r_${grade}_${idx}_${title}`).trim();
+  const sentences = Array.isArray(raw.sentences) ? raw.sentences.filter(s => s && s.fr).map(s => ({
+    p: Number.isFinite(Number(s.p)) ? Math.max(1, Number(s.p)) : 1,
+    fr: String(s.fr).trim(),
+    kana: String(s.kana || '').trim(),
+    ja: String(s.ja || '').trim(),
+    note: String(s.note || '').trim()
+  })) : [];
+  if (!sentences.length) return null;
+  const vocab = Array.isArray(raw.vocab) ? raw.vocab.filter(v => v && v.fr).map(v => ({
+    fr: String(v.fr).trim(), kana: String(v.kana || '').trim(), ja: String(v.ja || '').trim()
+  })) : [];
+  const questions = Array.isArray(raw.questions) ? raw.questions.filter(q => q && q.prompt).map(q => ({
+    prompt: String(q.prompt),
+    choices: Array.isArray(q.choices) ? q.choices.map(String) : [],
+    answer: Number.isInteger(q.answer) ? q.answer : 0,
+    hint: String(q.hint || ''),
+    explain: String(q.explain || '')
+  })) : [];
+  return {
+    id, grade,
+    topic: String(raw.topic || '読解').trim(),
+    title, sentences, vocab, questions,
+    source: raw.source || source
+  };
+}
+
+function loadReadingState() {
+  const saved = readJSON(READING_KEY, null);
+  const base = { entries: [], completedIds: [], answers: {}, backHref: './', lastBackup: '', packStatus: {} };
+  if (saved && typeof saved === 'object') {
+    if (Array.isArray(saved.entries)) base.entries = saved.entries.map((e, i) => normalizePassage(e, i, e.source || 'manual')).filter(Boolean);
+    if (Array.isArray(saved.completedIds)) base.completedIds = [...new Set(saved.completedIds.map(String))];
+    if (saved.answers && typeof saved.answers === 'object' && !Array.isArray(saved.answers)) base.answers = { ...saved.answers };
+    if (typeof saved.backHref === 'string' && saved.backHref.trim()) base.backHref = saved.backHref.trim();
+    if (typeof saved.lastBackup === 'string') base.lastBackup = saved.lastBackup;
+  }
+  return base;
+}
+
+function loadSharedPrefs() {
+  const p = readJSON(PREFS_KEY, {});
+  return {
+    rate: RATES.includes(Number(p.rate)) ? Number(p.rate) : 1.0,
+    showKana: typeof p.showKana === 'boolean' ? p.showKana : true
+  };
+}
+
+function getLinkedTargetGrade() {
+  const s = readJSON(STUDY_KEY, null);
+  return (s && GRADES.includes(s.targetGrade)) ? s.targetGrade : '4級';
+}
+
+function syncStudyCalendarToday() {
+  const s = readJSON(STUDY_KEY, null);
+  if (!s || typeof s !== 'object') return;
+  const td = todayStr();
+  const dates = Array.isArray(s.studyDates) ? [...new Set(s.studyDates.map(String))] : [];
+  if (!dates.includes(td)) {
+    dates.push(td);
+    s.studyDates = dates;
+    writeJSON(STUDY_KEY, s);
+  }
+}
+
+let state = loadReadingState();
+const prefs = loadSharedPrefs();
+
+function saveReadingState() {
+  if (!writeJSON(READING_KEY, {
+    entries: state.entries,
+    completedIds: state.completedIds,
+    answers: state.answers,
+    backHref: state.backHref,
+    lastBackup: state.lastBackup
+  })) showToast('保存容量エラー：バックアップを推奨します');
+}
+
+function savePrefs() {
+  writeJSON(PREFS_KEY, { rate: prefs.rate, showKana: prefs.showKana });
+}
+
+/* =========================================================
+   3. RUNTIME UI STATE & HELPERS
+   ========================================================= */
+const params = new URLSearchParams(location.search);
+const paramGrade = params.get('grade');
+const paramFrom = params.get('from');
+
+const ui = {
+  view: 'list',          // list | read | settings
+  grade: (paramGrade === 'all' || GRADES.includes(paramGrade)) ? paramGrade : getLinkedTargetGrade(),
+  activeId: null,
+  readMode: 'flow',      // flow（段落表示） | line（1文対訳）
+  selectedSent: 0,       // 段落表示で選択中の文インデックス
+  speakingSent: -1,      // 通し読み中の文インデックス
+  playingAll: false,
+  hintOpened: {},
+  promptGrade: GRADES.includes(paramGrade) ? paramGrade : getLinkedTargetGrade(),
+  promptTheme: '',
+  importMsg: '',
+  fetching: false
+};
+
+let audioBank = [];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const addAudio = (text, lang = 'fr-FR') => { audioBank.push({ text: String(text || ''), lang }); return audioBank.length - 1; };
+const fmtRate = (r) => `${r.toFixed(r === 0.75 ? 2 : 1)}x`;
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* =========================================================
+   4. SPEECH ENGINE & CONTINUOUS PASSAGE READER
+   ========================================================= */
+let playToken = 0;
+let cachedVoices = { fr: null };
+
+function pickVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const frList = speechSynthesis.getVoices().filter(v => /^fr(-|_)?/i.test(v.lang));
+  cachedVoices.fr =
+    frList.find(v => /premium|enhanced/i.test(v.name) && /fr-FR/i.test(v.lang)) ||
+    frList.find(v => /thomas|audrey|am[eé]lie|aurelie/i.test(v.name)) ||
+    frList.find(v => /fr-FR/i.test(v.lang)) || frList[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+
+const waitMs = (ms) => new Promise(r => setTimeout(r, ms));
+function stopAllSpeech() {
+  playToken++;
+  ui.playingAll = false;
+  ui.speakingSent = -1;
+  if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch {} }
+}
+
+async function speakOnce(text, rate = prefs.rate, token = playToken) {
+  if (!text || !('speechSynthesis' in window) || token !== playToken) return;
+  pickVoices();
+  try { speechSynthesis.cancel(); } catch {}
+  await waitMs(60);
+  if (token !== playToken) return;
+
+  await new Promise(resolve => {
+    let settled = false;
+    const done = () => { if (!settled) { settled = true; clearTimeout(watchdog); resolve(); } };
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR'; u.rate = rate;
+    if (cachedVoices.fr) u.voice = cachedVoices.fr;
+    u.onend = done; u.onerror = done;
+    const maxMs = Math.max(5000, Math.min(35000, Math.round((text.length * 170) / Math.max(0.45, rate)) + 3000));
+    const watchdog = setTimeout(() => { try { speechSynthesis.cancel(); } catch {} done(); }, maxMs);
+    try { speechSynthesis.speak(u); } catch { done(); }
+  });
+}
+
+async function speakSingle(text) {
+  stopAllSpeech();
+  render();
+  await speakOnce(text, prefs.rate, playToken);
+}
+
+function updateSpeakingHighlight() {
+  const btn = document.getElementById('btn-play-all');
+  if (btn) btn.textContent = ui.playingAll ? '⏹ 停止' : `▶ 全文通し読み (${fmtRate(prefs.rate)})`;
+  document.querySelectorAll('[data-sent-idx]').forEach(el => {
+    el.classList.toggle('speaking', Number(el.dataset.sentIdx) === ui.speakingSent);
+  });
+}
+
+async function playAllSentences(passage) {
+  stopAllSpeech();
+  ui.playingAll = true;
+  const tok = playToken;
+  for (let i = 0; i < passage.sentences.length; i++) {
+    if (!ui.playingAll || tok !== playToken) break;
+    ui.speakingSent = i;
+    updateSpeakingHighlight();
+    await speakOnce(passage.sentences[i].fr, prefs.rate, tok);
+    if (!ui.playingAll || tok !== playToken) break;
+    await waitMs(320);
+  }
+  if (tok === playToken) {
+    ui.playingAll = false;
+    ui.speakingSent = -1;
+    updateSpeakingHighlight();
+  }
+}
+
+/* =========================================================
+   5. AUTO FETCH PACKS & MANUAL JSON IMPORT
+   ========================================================= */
+function mergePassages(incoming, source = 'manual', overwriteManual = false) {
+  let added = 0, updated = 0, skipped = 0;
+  if (source !== 'sample' && incoming.length) {
+    state.entries = state.entries.filter(e => e.source !== 'sample');
+  }
+  incoming.forEach(item => {
+    const idx = state.entries.findIndex(e => e.id === item.id);
+    if (idx === -1) { state.entries.push(item); added++; }
+    else if (source === 'pack' && state.entries[idx].source === 'manual' && !overwriteManual) { skipped++; }
+    else { state.entries[idx] = item; updated++; }
+  });
+  return { added, updated, skipped };
+}
+
+async function autoFetchPacks(forceOverwrite = false) {
+  ui.fetching = true;
+  let loadedPacks = 0, totalAdded = 0, totalUpdated = 0;
+  if (location.protocol !== 'file:') {
+    const results = await Promise.allSettled(
+      PACK_FILES.map(async pf => {
+        const res = await fetch(`./${pf.file}`, { cache: 'no-cache' });
+        if (!res.ok) return { pf, ok: false };
+        const data = await res.json();
+        const arr = Array.isArray(data) ? data : [data];
+        const valid = arr.map((item, i) => normalizePassage({ ...item, grade: item.grade || pf.grade }, i, 'pack')).filter(Boolean);
+        return { pf, ok: true, valid };
+      })
+    );
+    results.forEach(r => {
+      if (r.status === 'fulfilled' && r.value.ok) {
+        const { pf, valid } = r.value;
+        state.packStatus[pf.grade] = { loaded: true, count: valid.length, file: pf.file };
+        if (valid.length) {
+          loadedPacks++;
+          const m = mergePassages(valid, 'pack', forceOverwrite);
+          totalAdded += m.added; totalUpdated += m.updated;
+        }
+      } else if (r.status === 'fulfilled') {
+        state.packStatus[r.value.pf.grade] = { loaded: false, count: 0, file: r.value.pf.file };
+      }
+    });
+  }
+  if (!state.entries.length) {
+    state.entries = FALLBACK_SAMPLE.map((e, i) => normalizePassage(e, i, 'sample'));
+  } else if (totalAdded || totalUpdated) {
+    saveReadingState();
+  }
+  ui.fetching = false;
+  return { loadedPacks, totalAdded, totalUpdated };
+}
+
+function importReadingText(rawText) {
+  const txt = String(rawText || '').trim();
+  if (!txt) return { ok: false, msg: 'JSONテキストを貼り付けてください。' };
+  const sArr = txt.indexOf('['), eArr = txt.lastIndexOf(']');
+  const sObj = txt.indexOf('{'), eObj = txt.lastIndexOf('}');
+  let jsonStr = '';
+  if (sArr !== -1 && eArr > sArr) jsonStr = txt.slice(sArr, eArr + 1);
+  else if (sObj !== -1 && eObj > sObj) jsonStr = `[${txt.slice(sObj, eObj + 1)}]`;
+  else return { ok: false, msg: 'JSON配列またはオブジェクトが見つかりません。' };
+
+  let parsed;
+  try { parsed = JSON.parse(jsonStr); }
+  catch (e) { return { ok: false, msg: `JSON解析エラー: ${e.message}` }; }
+  const arr = Array.isArray(parsed) ? parsed : [parsed];
+  const valid = arr.map((item, i) => normalizePassage(item, i, 'manual')).filter(Boolean);
+  if (!valid.length) return { ok: false, msg: '有効な長文データが含まれていません。' };
+
+  const { added, updated } = mergePassages(valid, 'manual', true);
+  saveReadingState();
+  return { ok: true, msg: `取り込み完了：新規 ${added}本 ／ 上書き更新 ${updated}本` };
+}
+
+function buildReadingPrompt() {
+  const g = ui.promptGrade;
+  const theme = ui.promptTheme.trim() ? `テーマ希望：「${ui.promptTheme.trim()}」` : 'テーマ：仏検頻出の日常会話・旅行・文化・お知らせ・手紙からバランスよく選定';
+  return `あなたは仏検（実用フランス語技能検定）の長文問題作成者です。
+仏検 長文リーダー（reading.html）に取り込める長文読解データ【3本分】を、有効なJSON配列 [...] のみで出力してください（前後の説明文は不要）。
+
+【作成条件】
+- 対象級: ${g}
+- ${theme}
+- 1本あたり 6〜10文程度（2〜3段落に分け、各文の "p" に段落番号 1, 2, 3 を付ける）。
+- すべての文と語注に自然な発音カタカナ（"kana"）、日本語訳（"ja"）、文法メモ（"note"）を必ず付ける。
+- 各長文につき、仏検本番形式の内容一致・読解問題（4択）を 3〜4問 付ける。
+
+【JSONスキーマ】
+[
+  {
+    "id": "r_g4_01",
+    "grade": "${g}",
+    "topic": "旅行・日常",
+    "title": "長文タイトル",
+    "sentences": [
+      { "p": 1, "fr": "1文目のフランス語。", "kana": "カタカナ読み", "ja": "日本語訳", "note": "文法・熟語ポイント" }
+    ],
+    "vocab": [
+      { "fr": "un mot", "kana": "アン モ", "ja": "単語" }
+    ],
+    "questions": [
+      {
+        "prompt": "本文の内容と合っているものはどれですか？",
+        "choices": ["選択肢A", "選択肢B", "選択肢C", "選択肢D"],
+        "answer": 0,
+        "hint": "注目すべき段落や表現",
+        "explain": "根拠となる文と解説"
+      }
+    ]
+  }
+]`;
+}
+
+/* =========================================================
+   6. VIEWS (一覧 / 長文精読・演習 / 設定)
+   ========================================================= */
+function getScore(p) {
+  let answered = 0, correct = 0;
+  p.questions.forEach((_, qi) => {
+    const a = state.answers[`${p.id}:${qi}`];
+    if (a) { answered++; if (a.correct) correct++; }
+  });
+  return { answered, correct, total: p.questions.length };
+}
+
+function viewList() {
+  const counts = {};
+  state.entries.forEach(e => { counts[e.grade] = (counts[e.grade] || 0) + 1; });
+  const list = state.entries.filter(e => ui.grade === 'all' || e.grade === ui.grade);
+
+  const pills = [
+    `<button class="pill ${ui.grade === 'all' ? 'active' : ''}" data-act="set-grade" data-grade="all">全級 (${state.entries.length})</button>`,
+    ...GRADES.map(g => `<button class="pill ${ui.grade === g ? 'active' : ''}" data-act="set-grade" data-grade="${esc(g)}">${esc(g)}${counts[g] ? ` (${counts[g]})` : ''}</button>`)
+  ].join('');
+
+  const items = list.length ? list.map(p => {
+    const done = state.completedIds.includes(p.id), sc = getScore(p);
+    return `
+      <button class="passage-item" data-act="open-passage" data-id="${esc(p.id)}">
+        <div style="min-width:0;flex:1;">
+          <div class="row" style="margin-bottom:4px;">
+            <span class="badge badge-blue">${esc(p.grade)}</span>
+            <span class="badge badge-gray">${esc(p.topic)}</span>
+            <span class="badge badge-gray">${p.sentences.length}文 / ${sc.total}問</span>
+            ${done ? `<span class="badge badge-ok">読破 ${sc.correct}/${sc.total}</span>` : sc.answered ? `<span class="badge badge-warn">途中 ${sc.answered}/${sc.total}</span>` : ''}
+            ${p.source === 'sample' ? '<span class="badge badge-warn">サンプル</span>' : ''}
+          </div>
+          <div style="font-weight:700;font-size:15.5px;">${esc(p.title)}</div>
+        </div>
+        <span style="color:var(--muted);font-size:18px;flex-shrink:0;">›</span>
+      </button>
+    `;
+  }).join('') : `
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:4px;">${esc(ui.grade)}の長文はまだありません</div>
+      <div class="muted" style="margin-bottom:10px;">同フォルダに <code>reading_g4.json</code> 等を置くか、右上の ⚙ から長文JSONを取り込めます。</div>
+      <button class="btn btn-primary btn-sm" data-act="toggle-settings">⚙ 長文データを追加する</button>
+    </div>
+  `;
+
+  return `
+    <div class="pill-bar">${pills}</div>
+    ${ui.fetching ? '<div class="muted" style="margin-bottom:8px;">長文パックを読込中...</div>' : ''}
+    ${items}
+  `;
+}
+
+function viewRead() {
+  const p = state.entries.find(e => e.id === ui.activeId);
+  if (!p) { ui.view = 'list'; return viewList(); }
+  const sc = getScore(p);
+  const selIdx = Math.min(Math.max(0, ui.selectedSent), p.sentences.length - 1);
+  const sel = p.sentences[selIdx];
+
+  // 段落グループ化（flowモード用）
+  const paras = new Map();
+  p.sentences.forEach((s, i) => {
+    if (!paras.has(s.p)) paras.set(s.p, []);
+    paras.get(s.p).push({ s, i });
+  });
+
+  const textBody = ui.readMode === 'flow' ? `
+    <div class="muted" style="margin-bottom:8px;">※ 分からない文をタップすると下に訳・カタカナ・音声が出ます</div>
+    ${[...paras.values()].map(arr => `
+      <p class="para-block">${arr.map(({ s, i }) =>
+        `<span class="sent-span ${i === selIdx ? 'selected' : ''} ${i === ui.speakingSent ? 'speaking' : ''}" data-act="tap-sent" data-sent-idx="${i}">${esc(s.fr)}</span>`
+      ).join(' ')}</p>
+    `).join('')}
+    ${sel ? (() => {
+      const aIdx = addAudio(sel.fr);
+      return `
+        <div class="inspector">
+          <div class="between" style="margin-bottom:4px;">
+            <span class="badge badge-blue">選択中：第${selIdx + 1}文 / ${p.sentences.length}</span>
+            <button class="btn btn-sm btn-primary" data-act="say" data-say-idx="${aIdx}">🔊 この文を聞く</button>
+          </div>
+          <div class="fr-text" style="font-size:15px;">${esc(sel.fr)}</div>
+          ${prefs.showKana && sel.kana ? `<div class="kana-text">${esc(sel.kana)}</div>` : ''}
+          <div style="font-size:14px;margin-top:4px;">${esc(sel.ja)}</div>
+          ${sel.note ? `<div class="muted" style="margin-top:4px;">💡 ${esc(sel.note)}</div>` : ''}
+        </div>
+      `;
+    })() : ''}
+  ` : `
+    ${p.sentences.map((s, i) => {
+      const aIdx = addAudio(s.fr);
+      return `
+        <div class="sent-card ${i === ui.speakingSent ? 'speaking' : ''}" data-sent-idx="${i}">
+          <div class="between" style="align-items:flex-start;">
+            <div style="min-width:0;flex:1;">
+              <div class="fr-text" style="font-size:15.5px;">${esc(s.fr)}</div>
+              ${prefs.showKana && s.kana ? `<div class="kana-text">${esc(s.kana)}</div>` : ''}
+              <div style="font-size:14px;margin-top:3px;">${esc(s.ja)}</div>
+              ${s.note ? `<div class="muted" style="margin-top:2px;">💡 ${esc(s.note)}</div>` : ''}
+            </div>
+            <button class="btn btn-sm btn-soft" data-act="say" data-say-idx="${aIdx}">🔊</button>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+
+  const vocabHtml = p.vocab.length ? `
+    <div class="card">
+      <div class="card-title">重要語注（${p.vocab.length}語）</div>
+      ${p.vocab.map(v => {
+        const aIdx = addAudio(v.fr);
+        return `
+          <div class="vocab-row">
+            <div style="min-width:0;flex:1;">
+              <div class="fr-text" style="font-size:14.5px;">${esc(v.fr)}</div>
+              ${prefs.showKana && v.kana ? `<div class="kana-text">${esc(v.kana)}</div>` : ''}
+              <div class="muted">${esc(v.ja)}</div>
+            </div>
+            <button class="btn btn-sm btn-soft" data-act="say" data-say-idx="${aIdx}">🔊</button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  const qHtml = p.questions.length ? `
+    <div class="card">
+      <div class="card-title"><span>内容一致・読解問題</span><span class="badge ${sc.answered === sc.total ? 'badge-ok' : 'badge-warn'}">${sc.correct}/${sc.total}</span></div>
+      ${p.questions.map((q, qi) => {
+        const key = `${p.id}:${qi}`, ans = state.answers[key], hintOpen = Boolean(ui.hintOpened[key]);
+        return `
+          <div class="q-box">
+            <div class="between">
+              <strong style="min-width:0;flex:1;">Q${qi + 1}. ${esc(q.prompt)}</strong>
+              ${!ans && q.hint ? `<button class="btn btn-sm" data-act="show-hint" data-key="${esc(key)}">💡 ヒント</button>` : ''}
+            </div>
+            ${hintOpen && !ans && q.hint ? `<div class="hint-box">ヒント：${esc(q.hint)}</div>` : ''}
+            ${q.choices.map((ch, ci) => {
+              let cls = '';
+              if (ans) {
+                if (ci === q.answer) cls = 'ok';
+                else if (ci === ans.userAns && !ans.correct) cls = 'ng';
+              }
+              return `<button class="choice-btn ${cls}" ${ans ? 'disabled' : ''} data-act="ans-q" data-pid="${esc(p.id)}" data-qi="${qi}" data-ci="${ci}">${esc(ch)}</button>`;
+            }).join('')}
+            ${ans ? `<div class="explain-box"><strong>${ans.correct ? '正解！' : '不正解'}</strong> ${esc(q.explain)}</div>` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  return `
+    <div class="between" style="margin-bottom:10px;">
+      <button class="btn btn-sm" data-act="close-passage">← 長文一覧へ</button>
+      <button class="btn btn-sm" data-act="reset-passage" data-pid="${esc(p.id)}">やり直す</button>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:4px;">
+        <span class="badge badge-blue">${esc(p.grade)}</span>
+        <span class="badge badge-gray">${esc(p.topic)}</span>
+        ${state.completedIds.includes(p.id) ? '<span class="badge badge-ok">読破済み</span>' : ''}
+      </div>
+      <h2 style="margin:2px 0 10px;font-size:18px;">${esc(p.title)}</h2>
+      <div class="row" style="margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" id="btn-play-all" data-act="play-all">${ui.playingAll ? '⏹ 停止' : `▶ 全文通し読み (${fmtRate(prefs.rate)})`}</button>
+        <button class="btn btn-sm" data-act="toggle-rate">速度 ${fmtRate(prefs.rate)}</button>
+        <button class="btn btn-sm ${prefs.showKana ? 'btn-soft' : ''}" data-act="toggle-kana">カナ ${prefs.showKana ? 'ON' : 'OFF'}</button>
+      </div>
+      <div class="seg">
+        <button class="seg-btn ${ui.readMode === 'flow' ? 'active' : ''}" data-act="set-read-mode" data-mode="flow">本番風（段落表示）</button>
+        <button class="seg-btn ${ui.readMode === 'line' ? 'active' : ''}" data-act="set-read-mode" data-mode="line">精読（1文対訳）</button>
+      </div>
+      ${textBody}
+    </div>
+
+    ${vocabHtml}
+    ${qHtml}
+  `;
+}
+
+function viewSettings() {
+  const counts = {};
+  state.entries.filter(e => e.source !== 'sample').forEach(e => { counts[e.grade] = (counts[e.grade] || 0) + 1; });
+
+  return `
+    <div class="between" style="margin-bottom:10px;">
+      <strong style="font-size:16px;">長文データ管理・設定</strong>
+      <button class="btn btn-sm btn-primary" data-act="toggle-settings">リーダーへ戻る</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>同フォルダJSONパック自動読込</span><button class="btn btn-sm btn-soft" data-act="reload-packs">🔄 再読込</button></div>
+      <p class="muted" style="margin:0 0 8px;"><code>reading.html</code> と同じフォルダに以下のファイル名で置くと自動読込します。</p>
+      <div class="pack-grid">
+        ${PACK_FILES.map(pf => {
+          const st = state.packStatus[pf.grade], stored = counts[pf.grade] || 0;
+          return `
+            <div class="pack-chip">
+              <div class="between"><strong>${esc(pf.grade)}</strong><span class="badge ${stored ? 'badge-ok' : 'badge-gray'}">${stored}本</span></div>
+              <div class="muted" style="font-size:11px;margin-top:2px;">${esc(pf.file)}</div>
+              <div style="font-size:11px;color:${st && st.loaded ? 'var(--ok)' : 'var(--muted)'};">${st ? (st.loaded ? '✓ 自動検出済' : '未配置') : (location.protocol === 'file:' ? 'ローカル直開き' : '未確認')}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">手動JSON貼り付け取込</div>
+      <textarea id="import-json" class="textarea" placeholder="ここに長文データのJSON配列 [...] を貼り付け..."></textarea>
+      <button class="btn btn-primary btn-block" data-act="run-import" style="margin-top:8px;">📥 長文JSONを取り込む</button>
+      ${ui.importMsg ? `<div class="explain-box" style="margin-top:8px;">${esc(ui.importMsg)}</div>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="card-title">長文パック作成プロンプト（5級〜1級対応）</div>
+      <div class="field">
+        <label class="field-label" for="pr-grade">対象級</label>
+        <select id="pr-grade" class="select">
+          ${GRADES.map(g => `<option value="${esc(g)}" ${ui.promptGrade === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="pr-theme">テーマ希望（任意）</label>
+        <input id="pr-theme" class="input" type="text" value="${esc(ui.promptTheme)}" placeholder="例：フランスのカフェ・美術館・旅行日記">
+      </div>
+      <button class="btn btn-soft btn-block" data-act="copy-prompt">📋 長文3本分の作成プロンプトをコピー</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">学習ノート連携・バックアップ</div>
+      <div class="field">
+        <label class="field-label" for="set-back">「← 学習ノート」の戻り先（標準：<code>./</code>）</label>
+        <input id="set-back" class="input" type="text" value="${esc(state.backHref)}" placeholder="./">
+      </div>
+      <div class="muted" style="margin-bottom:8px;">長文データ最終保存日：${esc(state.lastBackup || '未保存')}</div>
+      <div class="grid-2">
+        <button class="btn" data-act="export-file">⬇ 書き出し</button>
+        <button class="btn" data-act="trigger-restore">⬆ 読み込み</button>
+      </div>
+      <input type="file" id="restore-file" accept=".json,application/json" style="display:none;">
+    </div>
+  `;
+}
+
+function render() {
+  audioBank = [];
+  const back = document.getElementById('back-link');
+  if (back) back.href = paramFrom || state.backHref || './';
+  const main = document.getElementById('app');
+  if (ui.view === 'list') main.innerHTML = viewList();
+  else if (ui.view === 'read') main.innerHTML = viewRead();
+  else main.innerHTML = viewSettings();
+}
+
+/* =========================================================
+   7. SINGLE EVENT DELEGATION & INIT
+   ========================================================= */
+document.addEventListener('click', async (ev) => {
+  const el = ev.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+
+  if (act === 'toggle-settings') {
+    stopAllSpeech();
+    ui.view = ui.view === 'settings' ? (ui.activeId ? 'read' : 'list') : 'settings';
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'set-grade') { ui.grade = el.dataset.grade; render(); return; }
+  if (act === 'open-passage') {
+    stopAllSpeech(); ui.activeId = el.dataset.id; ui.selectedSent = 0; ui.view = 'read';
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'close-passage') { stopAllSpeech(); ui.activeId = null; ui.view = 'list'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'reset-passage') {
+    const prefix = `${el.dataset.pid}:`;
+    Object.keys(state.answers).forEach(k => { if (k.startsWith(prefix)) delete state.answers[k]; });
+    Object.keys(ui.hintOpened).forEach(k => { if (k.startsWith(prefix)) delete ui.hintOpened[k]; });
+    saveReadingState(); render(); showToast('解答をリセットしました'); return;
+  }
+  if (act === 'set-read-mode') { ui.readMode = el.dataset.mode; render(); return; }
+  if (act === 'tap-sent') { ui.selectedSent = Number(el.dataset.sentIdx); render(); return; }
+  if (act === 'say') { const item = audioBank[Number(el.dataset.sayIdx)]; if (item) speakSingle(item.text); return; }
+  if (act === 'play-all') {
+    const p = state.entries.find(e => e.id === ui.activeId);
+    if (!p) return;
+    if (ui.playingAll) { stopAllSpeech(); updateSpeakingHighlight(); }
+    else playAllSentences(p);
+    return;
+  }
+  if (act === 'toggle-rate') {
+    prefs.rate = RATES[(RATES.indexOf(prefs.rate) + 1) % RATES.length];
+    savePrefs(); render(); showToast(`読み上げ速度：${fmtRate(prefs.rate)}`); return;
+  }
+  if (act === 'toggle-kana') { prefs.showKana = !prefs.showKana; savePrefs(); render(); return; }
+  if (act === 'show-hint') { ui.hintOpened[el.dataset.key] = true; render(); return; }
+  if (act === 'ans-q') {
+    const pid = el.dataset.pid, qi = Number(el.dataset.qi), ci = Number(el.dataset.ci);
+    const p = state.entries.find(e => e.id === pid);
+    if (!p || !p.questions[qi]) return;
+    state.answers[`${pid}:${qi}`] = { userAns: ci, correct: ci === p.questions[qi].answer };
+    const sc = getScore(p);
+    if (sc.total > 0 && sc.answered === sc.total) {
+      if (!state.completedIds.includes(p.id)) state.completedIds.push(p.id);
+      syncStudyCalendarToday();
+      showToast('読破完了！学習カレンダーにも記録しました');
+    }
+    saveReadingState(); render(); return;
+  }
+  if (act === 'reload-packs') {
+    showToast('同フォルダの長文パックを確認中...');
+    const res = await autoFetchPacks(true);
+    render();
+    showToast(res.loadedPacks ? `${res.loadedPacks}パック読込（新規${res.totalAdded}・更新${res.totalUpdated}）` : '配置済みの長文JSONが見つかりませんでした');
+    return;
+  }
+  if (act === 'run-import') {
+    const ta = document.getElementById('import-json');
+    const res = importReadingText(ta ? ta.value : '');
+    ui.importMsg = res.msg;
+    if (res.ok && ta) ta.value = '';
+    render(); showToast(res.ok ? '長文を取り込みました' : '取り込みに失敗しました'); return;
+  }
+  if (act === 'copy-prompt') {
+    const prompt = buildReadingPrompt();
+    try { await navigator.clipboard.writeText(prompt); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = prompt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    showToast('長文作成プロンプトをコピーしました'); return;
+  }
+  if (act === 'export-file') {
+    state.lastBackup = todayStr(); saveReadingState();
+    const blob = new Blob([JSON.stringify({
+      entries: state.entries.filter(e => e.source !== 'sample'),
+      completedIds: state.completedIds, answers: state.answers,
+      backHref: state.backHref, lastBackup: state.lastBackup
+    }, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = `futsuken_reading_backup_${state.lastBackup}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    render(); showToast('長文データを保存しました'); return;
+  }
+  if (act === 'trigger-restore') { const inp = document.getElementById('restore-file'); if (inp) inp.click(); return; }
+});
+
+document.addEventListener('input', (ev) => {
+  const t = ev.target;
+  if (t.id === 'pr-theme') ui.promptTheme = t.value;
+  else if (t.id === 'set-back') { state.backHref = t.value.trim() || './'; saveReadingState(); }
+});
+
+document.addEventListener('change', (ev) => {
+  const t = ev.target;
+  if (t.id === 'pr-grade') ui.promptGrade = t.value;
+  else if (t.id === 'restore-file' && t.files && t.files[0]) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (Array.isArray(parsed)) {
+          mergePassages(parsed.map((e, i) => normalizePassage(e, i, 'manual')).filter(Boolean), 'manual', true);
+        } else if (parsed && Array.isArray(parsed.entries)) {
+          state.entries = parsed.entries.map((e, i) => normalizePassage(e, i, e.source || 'manual')).filter(Boolean);
+          if (Array.isArray(parsed.completedIds)) state.completedIds = [...new Set(parsed.completedIds.map(String))];
+          if (parsed.answers && typeof parsed.answers === 'object') state.answers = { ...parsed.answers };
+          if (typeof parsed.backHref === 'string') state.backHref = parsed.backHref;
+          if (typeof parsed.lastBackup === 'string') state.lastBackup = parsed.lastBackup;
+        } else throw new Error('format');
+        saveReadingState(); render(); showToast('長文データを復元しました');
+      } catch { showToast('無効なファイル形式です'); }
+    };
+    reader.readAsText(t.files[0]);
+  }
+});
+
+window.addEventListener('pageshow', () => {
+  const synced = loadSharedPrefs();
+  if (synced.rate !== prefs.rate || synced.showKana !== prefs.showKana) {
+    prefs.rate = synced.rate; prefs.showKana = synced.showKana; render();
+  }
+});
+
+(async () => {
+  render();
+  const res = await autoFetchPacks(false);
+  render();
+  if (res.totalAdded) showToast(`長文パックを自動読込しました（+${res.totalAdded}本）`);
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+[
+  {
+    "id": "r_g4_01",
+    "grade": "4級",
+    "topic": "日常・習慣",
+    "title": "朝のランニングとパン屋さん",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Depuis six mois, je me lève à six heures pour courir dans le parc.",
+        "kana": "ドゥピュイ スィ モワ、ジュ ム レーヴ ア スィ ズール プール クリール ダン ル パルク",
+        "ja": "6ヶ月前からずっと、公園で走るために6時に起きています。",
+        "note": "depuis + 現在形（〜前からずっと継続）、代名動詞 se lever、pour + 不定詞（〜するために）"
+      },
+      {
+        "p": 1,
+        "fr": "Je cours souvent pendant trente ou quarante minutes, même quand il fait un peu froid.",
+        "kana": "ジュ クール スーヴァン パンダン トラント ウ キャラント ミニュット、メーム カン ティル フェ アン プ フロワ",
+        "ja": "少し寒いときでも、よく30分か40分の間走ります。",
+        "note": "courir の現在形（je cours）、pendant（〜の間）、天気の非人称 il fait froid"
+      },
+      {
+        "p": 1,
+        "fr": "Après la course, j'ai très faim et je vais toujours à la boulangerie près de chez moi.",
+        "kana": "アプレ ラ クルス、ジェ トレ ファン エ ジュ ヴェ トゥジュール ア ラ ブランジュリー プレ ドゥ シェ モワ",
+        "ja": "ランニングの後、とてもお腹が空くので、いつも家の近くのパン屋へ行きます。",
+        "note": "avoir faim（お腹が空く）、chez moi（私の家）"
+      },
+      {
+        "p": 1,
+        "fr": "La boulangère est très gentille ; je la connais bien et je lui parle chaque matin.",
+        "kana": "ラ ブランジェール エ トレ ジャンティーユ；ジュ ラ コネ ビアン エ ジュ リュイ パルル シャック マタン",
+        "ja": "パン屋の女性はとても親切で、私は彼女をよく知っていて毎朝話します。",
+        "note": "直接目的補語 la（connaître qn）と間接目的補語 lui（parler à qn）の使い分け"
+      },
+      {
+        "p": 2,
+        "fr": "Hier matin, il a plu beaucoup, donc je ne suis pas sorti pour courir.",
+        "kana": "イエール マタン、イ ラ プリュ ボク、ドンク ジュ ヌ スュイ パ ソルティ プール クリール",
+        "ja": "昨日の朝、たくさん雨が降ったので、走りに出かけませんでした。",
+        "note": "pleuvoir の不規則過去分詞 plu、sortir の複合過去（助動詞 être）"
+      },
+      {
+        "p": 2,
+        "fr": "Je suis resté à la maison et j'ai préparé un bon petit déjeuner avec du café et des œufs.",
+        "kana": "ジュ スュイ レステ ア ラ メゾン エ ジェ プレパレ アン ボン プティ デジュネ アヴェック デュ カフェ エ デ ズ",
+        "ja": "家にとどまって、コーヒーと卵でおいしい朝食を作りました。",
+        "note": "rester も助動詞 être。des œufs は複数形で f を発音せず「デ ズ」"
+      },
+      {
+        "p": 2,
+        "fr": "Demain, il va faire beau selon la météo.",
+        "kana": "ドゥマン、イル ヴァ フェール ボ スロン ラ メテオ",
+        "ja": "天気予報によると、明日は晴れる予定です。",
+        "note": "近接未来 il va faire beau、selon（〜によると）"
+      },
+      {
+        "p": 2,
+        "fr": "Je vais donc acheter deux croissants chauds et je vais en manger un tout de suite.",
+        "kana": "ジュ ヴェ ドンク アシュテ ドゥ クロワッサン ショ エ ジュ ヴェ ザン マンジェ アン トゥ ドゥ スュイット",
+        "ja": "だから温かいクロワッサンを2つ買って、そのうち1つをすぐ食べるつもりです。",
+        "note": "中性代名詞 en でクロワッサンを受け、数量 un を文末に残す"
+      }
+    ],
+    "vocab": [
+      { "fr": "courir", "kana": "クリール", "ja": "走る" },
+      { "fr": "la boulangerie", "kana": "ラ ブランジュリー", "ja": "パン屋" },
+      { "fr": "le petit déjeuner", "kana": "ル プティ デジュネ", "ja": "朝食" },
+      { "fr": "la météo", "kana": "ラ メテオ", "ja": "天気予報" },
+      { "fr": "tout de suite", "kana": "トゥ ドゥ スュイット", "ja": "すぐに" }
+    ],
+    "questions": [
+      {
+        "prompt": "語り手は普段、朝どれくらいの時間走っていますか？",
+        "choices": [
+          "1時間以上",
+          "30分から40分ほど",
+          "15分ほど",
+          "暖かい日だけ10分ほど"
+        ],
+        "answer": 1,
+        "hint": "第1段落の2文目にある pendant ... minutes を確認しましょう。",
+        "explain": "pendant trente ou quarante minutes（30分か40分の間）とあります。"
+      },
+      {
+        "prompt": "昨日の朝、語り手は何をしましたか？",
+        "choices": [
+          "雨の中、公園で走った。",
+          "パン屋でクロワッサンを2つ買った。",
+          "家でコーヒーと卵の朝食を作った。",
+          "パン屋の女性とカフェで話した。"
+        ],
+        "answer": 2,
+        "hint": "第2段落の Hier matin から続く2文を確認しましょう。",
+        "explain": "大雨で外出せず、家にとどまってコーヒーと卵で朝食を作った（j'ai préparé un bon petit déjeuner avec du café et des œufs）とあります。"
+      },
+      {
+        "prompt": "本文の内容と合っているのはどれですか？",
+        "choices": [
+          "6ヶ月前から朝のランニングを続けている。",
+          "寒い日は一度も走ったことがない。",
+          "パン屋の女性とはまだ話したことがない。",
+          "明日は雨の予報なので家で休むつもりだ。"
+        ],
+        "answer": 0,
+        "hint": "1文目の Depuis six mois に注目しましょう。",
+        "explain": "Depuis six mois, je me lève à six heures pour courir（6ヶ月前からずっと走るために6時に起きている）と一致します。"
+      }
+    ]
+  },
+  {
+    "id": "r_g4_02",
+    "grade": "4級",
+    "topic": "文化・お知らせ",
+    "title": "美術館からのご利用案内",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Le musée des Beaux-Arts est ouvert du mardi au dimanche, de neuf heures trente à dix-huit heures.",
+        "kana": "ル ミュゼ デ ボザール エ トゥヴェール デュ マルディ オ ディマンシュ、ドゥ ヌ ヴール トラント ア ディズユイ トゥール",
+        "ja": "美術館は火曜から日曜まで、9時30分から18時まで開いています。",
+        "note": "ouvert（ouvrir の過去分詞）、du ... au ...（〜から〜まで）"
+      },
+      {
+        "p": 1,
+        "fr": "Attention : le musée est fermé tous les lundis et les jours fériés.",
+        "kana": "アタンシオン：ル ミュゼ エ フェルメ トゥ レ ランディ エ レ ジュール フェリエ",
+        "ja": "ご注意：美術館は毎週月曜日と祝日は休館です。",
+        "note": "tous les lundis（毎週月曜日）、un jour férié（祝日）"
+      },
+      {
+        "p": 1,
+        "fr": "Le billet coûte douze euros pour les adultes, mais l'entrée est gratuite pour les étudiants.",
+        "kana": "ル ビエ クット ドゥーズ ウーロ プール レ ザデュルト、メ ラントレ エ グラテュイット プール レ ゼテュディアン",
+        "ja": "チケットは大人12ユーロですが、学生は入場無料です。",
+        "note": "coûter（値段がかかる）、gratuit(e)（無料の）"
+      },
+      {
+        "p": 2,
+        "fr": "Ce mois-ci, nous présentons une nouvelle exposition de peintures françaises du XIXe siècle.",
+        "kana": "ス モワ スィ、ヌ プレザントン ユヌ ヌヴェル エクスポズィスィオン ドゥ パンテュール フランセーズ デュ ディズヌヴィエム スィエクル",
+        "ja": "今月、私たちは19世紀のフランス絵画の新しい展覧会を開催しています。",
+        "note": "ce mois-ci（今月）、nouvelle（nouveau の女性単数形）"
+      },
+      {
+        "p": 2,
+        "fr": "Vous pouvez aussi écouter un audioguide en français, en anglais ou en japonais.",
+        "kana": "ヴ プヴェ オスィ エクテ アン ノディオギッド アン フランセ、アン ナングレ ウ アン ジャポネ",
+        "ja": "フランス語、英語、または日本語の音声ガイドを聞くこともできます。",
+        "note": "pouvoir + 不定詞、言語の前の前置詞は en（無冠詞）"
+      },
+      {
+        "p": 2,
+        "fr": "Dans les salles, il est interdit de prendre des photos avec flash.",
+        "kana": "ダン レ サル、イ レ タンテルディ ドゥ プランドル デ フォト アヴェック フラッシュ",
+        "ja": "展示室内では、フラッシュを使って写真を撮ることは禁止されています。",
+        "note": "非人称構文 il est + 形容詞 + de + 不定詞（〜することは…だ）"
+      },
+      {
+        "p": 3,
+        "fr": "Au premier étage, il y a un café calme où vous pouvez boire du thé ou manger un gâteau.",
+        "kana": "オ プルミエ エタージュ、イ リ ア アン カフェ カルム ウ ヴ プヴェ ボワール デュ テ ウ マンジェ アン ガトー",
+        "ja": "2階（フランス式1階）には静かなカフェがあり、お茶を飲んだりケーキを食べたりできます。",
+        "note": "フランスの premier étage は日本式の2階（1階は rez-de-chaussée）"
+      },
+      {
+        "p": 3,
+        "fr": "Pour venir en métro, descendez à la station « Opéra » : le musée se trouve à cinq minutes à pied.",
+        "kana": "プール ヴニール アン メトロ、デサンデ ア ラ スタスィオン オペラ：ル ミュゼ ス トルーヴ ア サンク ミニュット ア ピエ",
+        "ja": "地下鉄でお越しの際は「オペラ」駅で降りてください。美術館は徒歩5分の場所にあります。",
+        "note": "命令法 descendez、乗り物は en métro／徒歩は à pied、se trouver（位置する）"
+      }
+    ],
+    "vocab": [
+      { "fr": "un jour férié", "kana": "アン ジュール フェリエ", "ja": "祝日" },
+      { "fr": "gratuit / gratuite", "kana": "グラテュイ / グラテュイット", "ja": "無料の" },
+      { "fr": "une exposition", "kana": "ユヌ エクスポズィスィオン", "ja": "展覧会" },
+      { "fr": "une peinture", "kana": "ユヌ パンテュール", "ja": "絵画" },
+      { "fr": "interdit", "kana": "アンテルディ", "ja": "禁止された" }
+    ],
+    "questions": [
+      {
+        "prompt": "この美術館の休館日はいつですか？",
+        "choices": [
+          "毎週月曜日と祝日",
+          "毎週火曜日と日曜日",
+          "年中無休（毎日開館）",
+          "毎週土曜日と祝日"
+        ],
+        "answer": 0,
+        "hint": "第1段落の Attention（ご注意）の文を見ましょう。",
+        "explain": "fermé tous les lundis et les jours fériés（毎週月曜と祝日は休館）と明記されています。"
+      },
+      {
+        "prompt": "館内のサービスやルールについて正しいのはどれですか？",
+        "choices": [
+          "学生は大人料金の半額で入場できる。",
+          "日本語の音声ガイドを利用できる。",
+          "展示室内でのフラッシュ撮影が許可されている。",
+          "美術館の中にカフェはない。"
+        ],
+        "answer": 1,
+        "hint": "第2段落の audioguide の文を確認しましょう。",
+        "explain": "un audioguide en français, en anglais ou en japonais（仏・英・日本語の音声ガイドを聞ける）とあります。学生は無料（gratuite）、フラッシュ撮影は禁止（interdit）です。"
+      },
+      {
+        "prompt": "地下鉄「オペラ」駅から美術館まではどのくらいかかりますか？",
+        "choices": [
+          "バスで12分",
+          "歩いて10分",
+          "歩いて5分",
+          "駅に直結していて0分"
+        ],
+        "answer": 2,
+        "hint": "最後の文の à ... à pied を読みましょう。",
+        "explain": "à cinq minutes à pied（徒歩5分）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g4_03",
+    "grade": "4級",
+    "topic": "手紙・旅行",
+    "title": "ソフィーからの手紙：ニースの休暇",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Chère Yumi, je t'écris cette lettre de Nice, où je passe une semaine de vacances avec ma famille.",
+        "kana": "シェール ユミ、ジュ テクリ セット レットル ドゥ ニス、ウ ジュ パス ユヌ スメーヌ ドゥ ヴァカンス アヴェック マ ファミーユ",
+        "ja": "親愛なるユミへ、家族と1週間の休暇を過ごしているニースからこの手紙を書いています。",
+        "note": "手紙の呼びかけ Chère（女性宛）、t'écris（君に書く）、passer（過ごす）"
+      },
+      {
+        "p": 1,
+        "fr": "Nous sommes arrivés ici dimanche dernier en avion depuis Paris.",
+        "kana": "ヌ ソム ザリヴェ イスィ ディマンシュ デルニエ アン ナヴィオン ドゥピュイ パリ",
+        "ja": "私たちは先週の日曜日、パリから飛行機でここに到着しました。",
+        "note": "arriver の複合過去（助動詞 être＋複数 -s）、en avion（飛行機で）"
+      },
+      {
+        "p": 1,
+        "fr": "Le voyage n'a pas été long, mais il y avait beaucoup de monde à l'aéroport.",
+        "kana": "ル ヴォワイヤージュ ナ パ ゼテ ロン、メ イ リ アヴェ ボク ドゥ モンド ア ラエロポール",
+        "ja": "移動は長くありませんでしたが、空港にはたくさんの人がいました。",
+        "note": "être の複合過去 a été、beaucoup de + 無冠詞名詞（il y avait は「〜がいた」の過去）"
+      },
+      {
+        "p": 2,
+        "fr": "Ici, il fait beaucoup plus chaud qu'à Paris et la mer est magnifique.",
+        "kana": "イスィ、イル フェ ボク プリュ ショ カ パリ エ ラ メール エ マニフィック",
+        "ja": "ここはパリよりずっと暖かく、海が素晴らしいです。",
+        "note": "比較級の強調 beaucoup plus + 形容詞 + que（〜よりずっと…）"
+      },
+      {
+        "p": 2,
+        "fr": "Hier, nous avons visité la vieille ville et nous avons acheté des fruits au marché.",
+        "kana": "イエール、ヌ ザヴォン ヴィズィテ ラ ヴィエイユ ヴィル エ ヌ ザヴォン ザシュテ デ フリュイ オ マルシェ",
+        "ja": "昨日、私たちは旧市街を訪れ、市場で果物を買いました。",
+        "note": "vieille（vieux の女性単数形）、au marché（市場で）"
+      },
+      {
+        "p": 2,
+        "fr": "Le soir, mon frère a joué de la guitare sur la plage pendant que mes parents regardaient le coucher du soleil.",
+        "kana": "ル ソワール、モン フレール ア ジュエ ドゥ ラ ギタール スュール ラ プラージュ パンダン ク メ パラン ルガルデ ル クシェ デュ ソレイユ",
+        "ja": "夜、両親が夕日を眺めている間、兄（弟）は浜辺でギターを弾きました。",
+        "note": "楽器を弾くは jouer de（スポーツは jouer à）、pendant que（〜している間）"
+      },
+      {
+        "p": 3,
+        "fr": "Je n'ai pas encore acheté de souvenirs, mais je vais en chercher demain après-midi.",
+        "kana": "ジュ ネ パ ザンコール アシュテ ドゥ スヴニール、メ ジュ ヴェ ザン シェルシェ ドゥマン ナプレミディ",
+        "ja": "お土産はまだ買っていませんが、明日の午後それを探すつもりです。",
+        "note": "ne ... pas encore（まだ〜ない）、否定の de、中性代名詞 en（des souvenirs）"
+      },
+      {
+        "p": 3,
+        "fr": "Nous rentrons à Paris dans trois jours, et je vais vite te montrer nos photos.",
+        "kana": "ヌ ラントロン ア パリ ダン トロワ ジュール、エ ジュ ヴェ ヴィット トゥ モントレ ノ フォト",
+        "ja": "私たちは3日後にパリへ戻ります。すぐに君に私たちの写真を見せるつもりだよ。",
+        "note": "dans + 時間（今から〜後に）、te montrer（君に見せる）"
+      },
+      {
+        "p": 3,
+        "fr": "À très bientôt ! Je t'embrasse, Sophie.",
+        "kana": "ア トレ ビアント！ ジュ タンブラス、ソフィ",
+        "ja": "またすぐにね！ 親愛を込めて、ソフィー。",
+        "note": "親しい友人への手紙の定番の結び Je t'embrasse"
+      }
+    ],
+    "vocab": [
+      { "fr": "les vacances", "kana": "レ ヴァカンス", "ja": "休暇（常に複数形）" },
+      { "fr": "beaucoup de monde", "kana": "ボク ドゥ モンド", "ja": "大勢の人" },
+      { "fr": "la plage", "kana": "ラ プラージュ", "ja": "浜辺・ビーチ" },
+      { "fr": "le coucher du soleil", "kana": "ル クシェ デュ ソレイユ", "ja": "日没・夕日" },
+      { "fr": "un souvenir", "kana": "アン スヴニール", "ja": "お土産・思い出" }
+    ],
+    "questions": [
+      {
+        "prompt": "ソフィーはどうやってニースへ行きましたか？",
+        "choices": [
+          "電車（TGV）で",
+          "家族の車で",
+          "飛行機で",
+          "船で"
+        ],
+        "answer": 2,
+        "hint": "第1段落の2文目にある交通手段の前置詞 en ... に注目しましょう。",
+        "explain": "Nous sommes arrivés ici dimanche dernier en avion（飛行機で到着した）とあります。"
+      },
+      {
+        "prompt": "昨日の出来事として本文に書かれているのはどれですか？",
+        "choices": [
+          "空港がとても空いていた。",
+          "旧市街を訪れ、市場で果物を買った。",
+          "ユミへのお土産をたくさん買った。",
+          "雨が降ったのでホテルで休んだ。"
+        ],
+        "answer": 1,
+        "hint": "第2段落の Hier（昨日）で始まる文を確認しましょう。",
+        "explain": "Hier, nous avons visité la vieille ville et nous avons acheté des fruits au marché とあります。お土産はまだ買っておらず（pas encore）、明日探す予定です。"
+      },
+      {
+        "prompt": "昨日の夜、ソフィーの兄（または弟）は何をしましたか？",
+        "choices": [
+          "浜辺でギターを弾いた。",
+          "市場で果物を買った。",
+          "先にパリへ戻った。",
+          "夕日の写真をたくさん撮った。"
+        ],
+        "answer": 0,
+        "hint": "第2段落の Le soir, mon frère ... を読みましょう。",
+        "explain": "mon frère a joué de la guitare sur la plage（浜辺でギターを弾いた）とあります。"
+      },
+      {
+        "prompt": "ソフィーたちはいつパリへ戻りますか？",
+        "choices": [
+          "明日",
+          "1週間後",
+          "3日前",
+          "3日後"
+        ],
+        "answer": 3,
+        "hint": "第3段落の dans trois jours の前置詞 dans の意味に注意しましょう。",
+        "explain": "dans + 時間は「今から〜後に」を表すため、Nous rentrons à Paris dans trois jours は「3日後にパリへ戻る」となります。"
+      }
+    ]
+  }
+]

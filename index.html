@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff">
-<!-- アイコンとホーム画面表示名の設定 -->
 <meta name="apple-mobile-web-app-title" content="仏検ノート">
-<link rel="apple-touch-icon" href="./icon.jpg">
-<title>仏検 学習ノート v4.2</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="./icon.png">
+<title>仏検ノート v5.0</title>
 <style>
 :root {
   --blue: #2563eb;
@@ -123,7 +122,7 @@ input, textarea, select { font-size: 16px; }
 
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #e2e8f0; border-radius: 10px; padding: 3px; margin-bottom: 12px; gap: 3px; }
 .seg.seg-2 { grid-template-columns: repeat(2, 1fr); }
-.seg-btn { border: none; background: transparent; padding: 7px 6px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.seg-btn { border: none; background: transparent; padding: 8px 6px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
 .seg-btn.active { background: #fff; color: var(--blue); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
@@ -149,11 +148,7 @@ input, textarea, select { font-size: 16px; }
   background-repeat: no-repeat;
   background-position: right 12px center;
 }
-input[type="date"].input {
-  display: flex; align-items: center;
-  min-height: 44px; text-align: left;
-  font-variant-numeric: tabular-nums;
-}
+input[type="date"].input { display: flex; align-items: center; min-height: 44px; text-align: left; }
 .textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13.5px; }
 
 /* ホーム指標・月単位カレンダー */
@@ -178,11 +173,27 @@ input[type="date"].input {
 .cal-cell.today { outline: 2px solid var(--blue-dark); outline-offset: 1px; color: var(--text); }
 .cal-cell.done.today { color: #fff; }
 
-/* レッスン・設問・カタカナ */
+/* 講義・レッスン・設問 */
 .lesson-item {
   width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff; margin-bottom: 8px; cursor: pointer;
 }
+.lec-core {
+  background: var(--blue-soft); border-left: 4px solid var(--blue);
+  border-radius: 0 10px 10px 0; padding: 10px 12px; font-size: 14px; margin-bottom: 10px;
+}
+.lec-steps { margin: 8px 0 10px; padding-left: 20px; font-size: 14px; }
+.lec-steps li { margin-bottom: 5px; }
+.lec-pitfall {
+  background: var(--warn-soft); border: 1px solid #fde68a; color: #92400e;
+  border-radius: 10px; padding: 9px 11px; font-size: 13.5px; margin-top: 10px;
+}
+.mini-tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 10px 0; }
+.mini-tbl { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+.mini-tbl th, .mini-tbl td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.mini-tbl tr:last-child td { border-bottom: none; }
+.mini-tbl th { background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 700; }
+
 .ex-item { padding: 10px 0; border-top: 1px solid var(--border); }
 .ex-item:first-child { border-top: none; padding-top: 0; }
 .fr-text { font-size: 16px; font-weight: 700; color: var(--text); }
@@ -255,11 +266,12 @@ input[type="date"].input {
 'use strict';
 
 /* =========================================================
-   1. CONFIG & MINIMAL STARTER (4-5級初期データ＋カタカナ付き)
+   1. CONFIG & MINIMAL STARTER (v5.0 講義⇒演習モデル対応)
    ========================================================= */
 const STORAGE_KEY = 'futsuken_study_app_v1';
 const PREFS_KEY = 'futsuken_ui_prefs_v1';
 const GRAMMAR_APP = 'grammar.html';
+const READING_APP = 'reading.html';
 const GRADES = ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'];
 const RATES = [1.0, 0.75, 0.5];
 const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'ô'];
@@ -284,28 +296,28 @@ const BASE_GRAMMAR = [
 
 const STARTER_LESSONS = [
   {
-    id: 'starter_g5_01', grade: '5級', code: '基礎1', title: 'あいさつと être / avoir', type: 'daily',
-    grammar: '自己紹介の基本は Je suis ...（〜です）と J\'ai ...（〜を持っている／〜歳です）。年齢には avoir を使う点が英語との大きな違いです。',
-    examples: [
-      { fr: 'Bonjour, je suis étudiant.', kana: 'ボンジュール、ジュ スュイ ゼテュディアン', ja: 'こんにちは、私は学生です。', note: '職業や身分には冠詞を付けない' },
-      { fr: 'J\'ai vingt ans.', kana: 'ジェ ヴァン タン', ja: '私は20歳です。', note: '年齢は avoir + 数字 + ans' }
-    ],
-    words: [
-      { fr: 'un étudiant', kana: 'アン ネテュディアン', ja: '男子学生', gender: 'm' },
-      { fr: 'une maison', kana: 'ユヌ メゾン', ja: '家', gender: 'f' },
-      { fr: 'un ami', kana: 'アン ナミ', ja: '男友達', gender: 'm' }
-    ],
-    column: 'フランスではお店に入るときも必ず「Bonjour !」と挨拶するのがマナーです。',
-    questions: [
-      { type: 'choice', hideText: false, prompt: '「私は20歳です」の空欄に入る動詞は？', fr: 'J\'___ vingt ans.', kana: 'ジェ ヴァン タン（空欄：エ）', choices: ['ai', 'suis', 'as', 'est'], answer: 0, hint: '年齢は avoir を使います。', explain: 'je に対する avoir の現在形は ai（母音前なので J\'ai）です。' },
-      { type: 'choice', hideText: true, prompt: '音声を聞いて正しい日本語訳を選んでください。', fr: 'Bonjour, je suis étudiant.', kana: 'ボンジュール、ジュ スュイ ゼテュディアン', choices: ['こんにちは、私は学生です。', 'こんばんは、私は先生です。', 'こんにちは、私は東京出身です。', 'さようなら、また明日。'], answer: 0, hint: 'étudiant は「学生」です。', explain: 'Bonjour（こんにちは）+ je suis étudiant（私は学生です）。' }
-    ]
-  },
-  {
     id: 'starter_g4_01', grade: '4級', code: '第1回', title: '近接未来（aller + 不定詞）', type: 'daily',
-    grammar: 'aller の現在形（vais / vas / va / allons / allez / vont）＋動詞の原形で「〜するつもりだ・もうすぐ〜する」を表します。',
+    grammar: 'aller の現在形＋動詞の原形で「これから〜するつもりだ・もうすぐ〜する」を表します。',
+    lecture: {
+      core: '英語の be going to と同じく、「今まさにその行動へ向かっている」という近い未来・確実な予定を表します。',
+      steps: [
+        '主語に合わせて aller を現在形に活用する（vais / vas / va / allons / allez / vont）。',
+        '後ろに「したい動作」の原形（不定詞）をそのまま置く（前置詞は不要）。',
+        '否定文では最初の aller だけを ne ... pas で挟む（Je ne vais pas sortir.）。'
+      ],
+      table: {
+        headers: ['主語', 'aller 現在形', '例文イメージ'],
+        rows: [
+          ['je / tu', 'vais / vas', 'Je vais partir.（出発するつもり）'],
+          ['il / elle', 'va', 'Il va pleuvoir.（雨が降りそうだ）'],
+          ['nous / vous', 'allons / allez', 'Nous allons manger.（食べるつもり）'],
+          ['ils / elles', 'vont', 'Ils vont arriver.（もうすぐ着く）']
+        ]
+      },
+      pitfall: '後ろの動詞は活用させず必ず「原形」のままにします（× Je vais prends → ○ Je vais prendre）。'
+    },
     examples: [
-      { fr: 'Je vais prendre un café.', kana: 'ジュ ヴェ プランドル アン カフェ', ja: 'コーヒーを飲むつもりです。', note: '飲食を注文・摂取するときは prendre が自然' },
+      { fr: 'Je vais prendre un café.', kana: 'ジュ ヴェ プランドル アン カフェ', ja: 'コーヒーを飲むつもりです。', note: '飲食には prendre が自然' },
       { fr: 'Nous allons voir un film ce soir.', kana: 'ヌ ザロン ヴォワール アン フィルム ス ソワール', ja: '今夜、映画を見るつもりです。', note: 'nous + allons + 原形' }
     ],
     words: [
@@ -313,43 +325,11 @@ const STARTER_LESSONS = [
       { fr: 'un film', kana: 'アン フィルム', ja: '映画', gender: 'm' },
       { fr: 'la gare', kana: 'ラ ギャール', ja: '駅', gender: 'f' }
     ],
-    column: 'パリのカフェでは、立ち飲みカウンター（au comptoir）のほうがテラス席より安い店が多くあります。',
+    column: 'パリのカフェでは立ち飲みカウンター（au comptoir）のほうがテラス席より安い店が多くあります。',
     questions: [
       { type: 'choice', hideText: false, prompt: '「明日、駅へ行くつもりです」の空欄は？', fr: 'Demain, je ___ aller à la gare.', kana: 'ドゥマン、ジュ（ ）アレ ア ラ ギャール', choices: ['vais', 'vas', 'va', 'allons'], answer: 0, hint: '主語は je です。', explain: 'je に対する aller の活用は vais。aller を重ねても使えます。' },
+      { type: 'choice', hideText: false, prompt: '「彼女は今夜出かけません（出かけるつもりはない）」の正しい語順は？', fr: 'Ce soir, elle ___.', kana: 'ス ソワール、エル（ ）', choices: ['ne va pas sortir', 'va ne pas sortir', 'ne va sortir pas', 'ne pas va sortir'], answer: 0, hint: 'ne ... pas は活用動詞（va）だけを挟みます。', explain: '近接未来の否定は「ne + aller + pas + 不定詞」です。' },
       { type: 'choice', hideText: true, prompt: '音声を聞いて正しい内容を選んでください。', fr: 'Nous allons voir un film ce soir.', kana: 'ヌ ザロン ヴォワール アン フィルム ス ソワール', choices: ['今夜、映画を見るつもりです。', '昨日、映画を見ました。', '明日、駅へ行くつもりです。', '今夜、コーヒーを飲みます。'], answer: 0, hint: 'ce soir は「今夜」、voir un film は「映画を見る」。', explain: 'Nous allons voir（見るつもりだ）+ un film（映画）+ ce soir（今夜）。' }
-    ]
-  },
-  {
-    id: 'starter_g4_02', grade: '4級', code: '第2回', title: '部分冠詞と飲食の表現', type: 'daily',
-    grammar: 'パンや水など数えられないものには部分冠詞 du(男) / de la(女) / de l\'(母音前) を使います。否定文ではすべて de (d\') に変わります。',
-    examples: [
-      { fr: 'Je bois de l\'eau.', kana: 'ジュ ボワ ドゥ ロー', ja: '私は水を飲みます。', note: 'eau は母音始まりの女性名詞なので de l\'' },
-      { fr: 'Je ne mange pas de pain.', kana: 'ジュ ヌ マンジュ パ ドゥ パン', ja: '私はパンを食べません。', note: '否定文なので du pain → de pain' }
-    ],
-    words: [
-      { fr: 'le pain', kana: 'ル パン', ja: 'パン', gender: 'm' },
-      { fr: 'une pomme', kana: 'ユヌ ポム', ja: 'りんご', gender: 'f' },
-      { fr: 'le fromage', kana: 'ル フロマージュ', ja: 'チーズ', gender: 'm' }
-    ],
-    column: 'レストランで無料の水道水を頼むときは「Une carafe d\'eau, s\'il vous plaît.」と言います。',
-    questions: [
-      { type: 'choice', hideText: false, prompt: '「私はパンを食べません」の空欄は？', fr: 'Je ne mange pas ___ pain.', kana: 'ジュ ヌ マンジュ パ（ ）パン', choices: ['de', 'du', 'le', 'un'], answer: 0, hint: '否定文の直接目的語に注目します。', explain: '否定文では部分冠詞 du が de に変化します。' }
-    ]
-  },
-  {
-    id: 'starter_g4_w1', grade: '4級', code: '週間テスト1', title: '第1〜2回 まとめ＆仏作文', type: 'weekly',
-    grammar: '近接未来（aller + 不定詞）と部分冠詞・否定の de を定着させます。仏作文ではアクサン記号（é など）も正確に打ちましょう。',
-    examples: [
-      { fr: 'Elle va acheter du fromage.', kana: 'エル ヴァ アシュテ デュ フロマージュ', ja: '彼女はチーズを買うつもりです。', note: '近接未来＋部分冠詞の組み合わせ' }
-    ],
-    words: [
-      { fr: 'un billet', kana: 'アン ビエ', ja: '切符・チケット', gender: 'm' },
-      { fr: 'une baguette', kana: 'ユヌ バゲット', ja: 'バゲット', gender: 'f' }
-    ],
-    column: '週間テストを終えたら、下のボタンから次週用プロンプトをコピーして新しいレッスンを追加できます。',
-    questions: [
-      { type: 'choice', hideText: false, prompt: '「彼女はチーズを買うつもりです」の空欄は？', fr: 'Elle ___ acheter du fromage.', kana: 'エル（ ）アシュテ デュ フロマージュ', choices: ['va', 'vais', 'vont', 'allez'], answer: 0, hint: '主語は三人称単数 elle です。', explain: 'elle に対する aller の現在形は va です。' },
-      { type: 'writing', prompt: '「私はコーヒーを飲むつもりです」をフランス語で入力してください。', answer: 'Je vais prendre un café.', kana: 'ジュ ヴェ プランドル アン カフェ', hint: 'Je vais + prendre + un café', explain: 'café の é（アクサン・テギュ）を忘れずに。' }
     ]
   }
 ];
@@ -359,7 +339,7 @@ const STARTER_LESSONS = [
    ========================================================= */
 const defaultState = () => ({
   targetGrade: '4級',
-  goalDate: '2027-05-15',
+  goalDate: '2027-03-31',
   examDate: '2027-06-13',
   lessons: [],
   completedIds: [],
@@ -372,6 +352,22 @@ const defaultState = () => ({
   seeded: false
 });
 
+function normalizeLecture(rawLec) {
+  if (!rawLec || typeof rawLec !== 'object') return null;
+  const core = String(rawLec.core || '').trim();
+  const steps = Array.isArray(rawLec.steps) ? rawLec.steps.map(String).filter(Boolean) : [];
+  const pitfall = String(rawLec.pitfall || '').trim();
+  let table = null;
+  if (rawLec.table && Array.isArray(rawLec.table.rows) && rawLec.table.rows.length) {
+    table = {
+      headers: Array.isArray(rawLec.table.headers) ? rawLec.table.headers.map(String) : [],
+      rows: rawLec.table.rows.filter(Array.isArray).map(r => r.map(String))
+    };
+  }
+  if (!core && !steps.length && !table && !pitfall) return null;
+  return { core, steps, table, pitfall };
+}
+
 function normalizeLesson(raw, idx = 0) {
   if (!raw || typeof raw !== 'object') return null;
   const grade = GRADES.includes(raw.grade) ? raw.grade : '4級';
@@ -379,6 +375,8 @@ function normalizeLesson(raw, idx = 0) {
   const title = String(raw.title || '無題のレッスン').trim();
   const id = String(raw.id || `${grade}_${code}_${Date.now()}_${idx}`).trim();
   const type = raw.type === 'weekly' ? 'weekly' : 'daily';
+  const lecture = normalizeLecture(raw.lecture);
+  const grammar = String(raw.grammar || (lecture && lecture.core) || '').trim();
   const examples = Array.isArray(raw.examples) ? raw.examples.filter(e => e && e.fr).map(e => ({
     fr: String(e.fr), kana: String(e.kana || ''), ja: String(e.ja || ''), note: String(e.note || '')
   })) : [];
@@ -401,11 +399,8 @@ function normalizeLesson(raw, idx = 0) {
     };
   }) : [];
   return {
-    id, grade, code, title, type,
-    grammar: String(raw.grammar || ''),
-    examples, words,
-    column: String(raw.column || ''),
-    questions
+    id, grade, code, title, type, grammar, lecture,
+    examples, words, column: String(raw.column || ''), questions
   };
 }
 
@@ -450,24 +445,18 @@ function loadSharedPrefs() {
       rate: RATES.includes(Number(p.rate)) ? Number(p.rate) : 1.0,
       showKana: typeof p.showKana === 'boolean' ? p.showKana : true
     };
-  } catch {
-    return { rate: 1.0, showKana: true };
-  }
+  } catch { return { rate: 1.0, showKana: true }; }
 }
 
 function saveSharedPrefs() {
-  try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ rate: ui.rate, showKana: ui.showKana }));
-  } catch {}
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ rate: ui.rate, showKana: ui.showKana })); } catch {}
 }
 
 let state = (() => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return mergeSafe(raw ? JSON.parse(raw) : null);
-  } catch {
-    return mergeSafe(null);
-  }
+  } catch { return mergeSafe(null); }
 })();
 
 let cacheVer = 0;
@@ -475,11 +464,8 @@ const derivedCache = { ver: -1, words: [], grammar: [] };
 
 function saveState(bumpCache = false) {
   if (bumpCache) cacheVer++;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    showToast('保存容量エラー：バックアップをお勧めします');
-  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch { showToast('保存容量エラー：バックアップをお勧めします'); }
 }
 
 function inferGender(w) {
@@ -519,7 +505,7 @@ function getDerived() {
 }
 
 /* =========================================================
-   3. HELPERS, GRAMMAR DEEP LINK & UI RUNTIME STATE
+   3. HELPERS, DEEP LINKS & UI RUNTIME STATE
    ========================================================= */
 const nowInit = new Date();
 const initPrefs = loadSharedPrefs();
@@ -529,13 +515,14 @@ const ui = {
   calMonth: nowInit.getMonth(),
   lessonGrade: state.targetGrade,
   activeLessonId: null,
+  lessonStep: 'lecture',  // lecture | practice
   weakOnlyMode: false,
   hintOpened: {},
   showKana: initPrefs.showKana,
-  rate: initPrefs.rate,   // 1.0 | 0.75 | 0.5
+  rate: initPrefs.rate,
   earMode: 'radio',       // radio | drill
   radioSource: 'latest',  // latest | weak
-  radioSlowRate: 0.5,     // 0.5 | 0.75
+  radioSlowRate: 0.5,
   radioExplain: true,
   radioPlaying: false,
   radioIdx: 0,
@@ -551,7 +538,7 @@ const ui = {
   vocabGrade: 'all',
   vocabQuery: '',
   redSheet: false,
-  weakFilter: 'all',      // all | wrong | hint
+  weakFilter: 'all',
   grammarGrade: 'all',
   importMsg: ''
 };
@@ -560,14 +547,8 @@ let audioBank = [];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const addAudio = (text, lang = 'fr-FR') => { audioBank.push({ text: String(text || ''), lang }); return audioBank.length - 1; };
 const fmtYMD = (y, mZero, d) => `${y}-${String(mZero + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-const todayStr = () => {
-  const d = new Date();
-  return fmtYMD(d.getFullYear(), d.getMonth(), d.getDate());
-};
-const diffDays = (fromYMD, toYMD) => {
-  if (!fromYMD || !toYMD) return null;
-  return Math.ceil((new Date(`${toYMD}T00:00:00`) - new Date(`${fromYMD}T00:00:00`)) / 86400000);
-};
+const todayStr = () => { const d = new Date(); return fmtYMD(d.getFullYear(), d.getMonth(), d.getDate()); };
+const diffDays = (fromYMD, toYMD) => (!fromYMD || !toYMD) ? null : Math.ceil((new Date(`${toYMD}T00:00:00`) - new Date(`${fromYMD}T00:00:00`)) / 86400000);
 const fmtRate = (r) => `${r.toFixed(r === 0.75 ? 2 : 1)}x`;
 const shuffle = (arr) => {
   const a = [...arr];
@@ -579,28 +560,23 @@ const shuffle = (arr) => {
 };
 const kanaHtml = (kana) => (ui.showKana && kana) ? `<div class="kana-text">${esc(kana)}</div>` : '';
 
-function buildGrammarHref(grade, query = '') {
+function buildAppHref(appFile, grade = '', query = '') {
   const sp = new URLSearchParams();
   if (grade && grade !== 'all') sp.set('grade', grade);
   if (query) sp.set('q', query);
   const selfFile = location.pathname.split('/').pop();
   sp.set('from', selfFile && selfFile.endsWith('.html') ? selfFile : './');
-
-  // 末尾スラッシュなしURL（例: https://user.github.io/repo）でもリポジトリ階層を失わないようディレクトリ基準で解決
   let baseDir = location.href.split(/[?#]/)[0];
   if (!baseDir.endsWith('/')) {
     const lastSeg = baseDir.split('/').pop() || '';
     baseDir = lastSeg.includes('.') ? baseDir.replace(/[^/]*$/, '') : `${baseDir}/`;
   }
-  return `${baseDir}${GRAMMAR_APP}?${sp.toString()}`;
+  return `${baseDir}${appFile}?${sp.toString()}`;
 }
 
 function extractGrammarKeyword(ls) {
   if (!ls || ls.type === 'weekly') return '';
-  const cleaned = String(ls.title || '')
-    .split(/[（(：:・／/]/)[0]
-    .replace(/^(基礎|第\d+回)\s*/, '')
-    .trim();
+  const cleaned = String(ls.title || '').split(/[（(：:・／/①②]/)[0].replace(/^(基礎|第\d+回)\s*/, '').trim();
   return cleaned.length >= 2 && cleaned.length <= 12 ? cleaned : '';
 }
 
@@ -610,29 +586,24 @@ function getScheduleInfo() {
   const examLeft = diffDays(td, state.examDate);
   const reviewDays = (state.goalDate && state.examDate) ? diffDays(state.goalDate, state.examDate) : null;
 
-  let phaseLabel = '通常期・基礎固め';
-  let phasePrompt = '基礎固め・全範囲インプット期';
-  let mainText = '目標日・試験日 未設定';
-  let subText = '日程設定から目標日と試験日を登録できます';
+  let phaseLabel = '通常期・基礎固め', phasePrompt = '基礎固め・全範囲インプット期';
+  let mainText = '目標日・試験日 未設定', subText = '日程設定から目標日と試験日を登録できます';
 
   if (goalLeft !== null) {
     if (goalLeft > 0) {
       phaseLabel = goalLeft <= 14 ? '目標日直前・インプット追い込み期' : '全範囲インプット期（目標日逆算）';
       phasePrompt = `学習完了目標日まで残り${goalLeft}日（目標日までに新出範囲を終えるインプット期）`;
       mainText = `目標日まであと ${goalLeft} 日`;
-      if (examLeft !== null) {
-        subText = `試験本番まであと ${examLeft} 日` + (reviewDays !== null && reviewDays > 0 ? `（総復習 ${reviewDays} 日確保）` : '');
-      } else {
-        subText = `目標日：${state.goalDate} ／ 試験日：未設定`;
-      }
+      subText = examLeft !== null
+        ? `試験本番まであと ${examLeft} 日` + (reviewDays !== null && reviewDays > 0 ? `（総復習 ${reviewDays} 日確保）` : '')
+        : `目標日：${state.goalDate} ／ 試験日：未設定`;
     } else if (examLeft !== null && examLeft > 0) {
       phaseLabel = '総復習・弱点克服・本番仕上げ期';
-      phasePrompt = `学習完了目標日を通過済み・試験本番まで残り${examLeft}日（総復習・弱点徹底克服・本番形式仕上げ期）`;
+      phasePrompt = `目標日通過済み・試験本番まで残り${examLeft}日（総復習・弱点徹底克服・本番形式仕上げ期）`;
       mainText = `本番まであと ${examLeft} 日`;
       subText = `目標日（${state.goalDate}）クリア・総復習フェーズ`;
     } else if (examLeft === 0) {
-      phaseLabel = '試験当日';
-      phasePrompt = '試験当日';
+      phaseLabel = phasePrompt = '試験当日';
       mainText = '本日が試験本番！';
       subText = 'これまでの積み上げを信じて落ち着いて解きましょう';
     } else {
@@ -648,18 +619,11 @@ function getScheduleInfo() {
       mainText = `試験まであと ${examLeft} 日`;
       subText = '「学習完了目標日」を設定すると復習期間を逆算できます';
     } else if (examLeft === 0) {
-      phaseLabel = '試験当日';
-      phasePrompt = '試験当日';
-      mainText = '本日が試験本番！';
-      subText = '';
+      phaseLabel = phasePrompt = '試験当日'; mainText = '本日が試験本番！'; subText = '';
     } else {
-      phaseLabel = '試験完了';
-      phasePrompt = '試験完了後（次の級へ準備期）';
-      mainText = '試験完了';
-      subText = '次の目標級と日程を設定できます';
+      phaseLabel = '試験完了'; phasePrompt = '試験完了後'; mainText = '試験完了'; subText = '次の目標級と日程を設定できます';
     }
   }
-
   return { goalLeft, examLeft, reviewDays, phaseLabel, phasePrompt, mainText, subText };
 }
 
@@ -693,19 +657,13 @@ function pickVoices() {
     jaList.find(v => /premium|enhanced/i.test(v.name)) ||
     jaList.find(v => /kyoko|o-ren|hattori/i.test(v.name)) || jaList[0] || null;
 }
-if ('speechSynthesis' in window) {
-  pickVoices();
-  speechSynthesis.onvoiceschanged = pickVoices;
-}
+if ('speechSynthesis' in window) { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
 
 const waitMs = (ms) => new Promise(r => setTimeout(r, ms));
-
 function stopAllSpeech() {
   playToken++;
   ui.radioPlaying = false;
-  if ('speechSynthesis' in window) {
-    try { speechSynthesis.cancel(); } catch {}
-  }
+  if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch {} }
 }
 
 async function speakOnce(text, lang = 'fr-FR', rate = 1.0, token = playToken) {
@@ -717,42 +675,28 @@ async function speakOnce(text, lang = 'fr-FR', rate = 1.0, token = playToken) {
 
   await new Promise(resolve => {
     let settled = false;
-    const done = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(watchdog);
-      resolve();
-    };
+    const done = () => { if (!settled) { settled = true; clearTimeout(watchdog); resolve(); } };
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    u.rate = rate;
+    u.lang = lang; u.rate = rate;
     const v = lang.startsWith('fr') ? cachedVoices.fr : cachedVoices.ja;
     if (v) u.voice = v;
-    u.onend = done;
-    u.onerror = done;
-    const safeRate = Math.max(0.45, rate);
-    const maxMs = Math.max(5000, Math.min(35000, Math.round((text.length * 170) / safeRate) + 3000));
-    const watchdog = setTimeout(() => {
-      try { speechSynthesis.cancel(); } catch {}
-      done();
-    }, maxMs);
+    u.onend = done; u.onerror = done;
+    const maxMs = Math.max(5000, Math.min(35000, Math.round((text.length * 170) / Math.max(0.45, rate)) + 3000));
+    const watchdog = setTimeout(() => { try { speechSynthesis.cancel(); } catch {} done(); }, maxMs);
     try { speechSynthesis.speak(u); } catch { done(); }
   });
 }
 
 async function speakSingle(text, lang = 'fr-FR', rate = ui.rate) {
   stopAllSpeech();
-  const tok = playToken;
-  await speakOnce(text, lang, rate, tok);
+  await speakOnce(text, lang, rate, playToken);
 }
 
 function buildRadioTracks() {
   if (ui.radioSource === 'weak') {
     return getWeakEntries().map(w => ({
       fr: w.q.fr || (w.q.type === 'writing' ? w.q.answer : ''),
-      kana: w.q.kana || '',
-      ja: w.q.prompt,
-      note: w.q.explain || w.q.hint
+      kana: w.q.kana || '', ja: w.q.prompt, note: w.q.explain || w.q.hint
     })).filter(t => t.fr);
   }
   const filtered = state.lessons.filter(l => l.grade === state.targetGrade);
@@ -771,7 +715,7 @@ function updateRadioDOM() {
   if (!stage) return;
   const t = ui.radioTracks[ui.radioIdx];
   if (!t) {
-    stage.innerHTML = `<div class="radio-step">トラックなし</div><div class="muted">対象データがありません。レッスンを追加するか対象を切り替えてください。</div>`;
+    stage.innerHTML = `<div class="radio-step">トラックなし</div><div class="muted">対象データがありません。</div>`;
     return;
   }
   stage.innerHTML = `
@@ -786,12 +730,7 @@ function updateRadioDOM() {
 async function startRadio(fromIdx = ui.radioIdx) {
   stopAllSpeech();
   ui.radioTracks = buildRadioTracks();
-  if (!ui.radioTracks.length) {
-    ui.radioPlaying = false;
-    updateRadioDOM();
-    showToast('再生できる項目がありません');
-    return;
-  }
+  if (!ui.radioTracks.length) { ui.radioPlaying = false; updateRadioDOM(); showToast('再生できる項目がありません'); return; }
   ui.radioIdx = ((fromIdx % ui.radioTracks.length) + ui.radioTracks.length) % ui.radioTracks.length;
   ui.radioPlaying = true;
   const tok = playToken;
@@ -803,15 +742,12 @@ async function startRadio(fromIdx = ui.radioIdx) {
       { label: `① ゆっくり仏語 (${fmtRate(slow)})`, text: tr.fr, lang: 'fr-FR', rate: slow },
       { label: '② 日本語訳', text: tr.ja, lang: 'ja-JP', rate: 1.0 }
     ];
-    if (ui.radioExplain && tr.note) {
-      steps.push({ label: '③ ポイント解説', text: tr.note, lang: 'ja-JP', rate: 1.0 });
-    }
+    if (ui.radioExplain && tr.note) steps.push({ label: '③ ポイント解説', text: tr.note, lang: 'ja-JP', rate: 1.0 });
     steps.push({ label: '④ 標準仏語 (1.0x)', text: tr.fr, lang: 'fr-FR', rate: 1.0 });
 
     for (const st of steps) {
       if (!ui.radioPlaying || tok !== playToken) break;
-      ui.radioStepText = st.label;
-      updateRadioDOM();
+      ui.radioStepText = st.label; updateRadioDOM();
       await speakOnce(st.text, st.lang, st.rate, tok);
       if (!ui.radioPlaying || tok !== playToken) break;
       await waitMs(280);
@@ -820,23 +756,15 @@ async function startRadio(fromIdx = ui.radioIdx) {
     ui.radioIdx = (ui.radioIdx + 1) % ui.radioTracks.length;
     await waitMs(350);
   }
-  if (tok === playToken) {
-    ui.radioPlaying = false;
-    updateRadioDOM();
-  }
+  if (tok === playToken) { ui.radioPlaying = false; updateRadioDOM(); }
 }
 
 /* =========================================================
    5. QUIZ, WRITING GRADING & WEAKNESS PIPELINE
    ========================================================= */
 const normWriting = (s) => String(s || '')
-  .normalize('NFC')
-  .replace(/[’‘`´]/g, "'")
-  .replace(/\s+/g, ' ')
-  .trim()
-  .replace(/\s*[.?!。！？]+$/g, '')
-  .trim()
-  .toLowerCase();
+  .normalize('NFC').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim()
+  .replace(/\s*[.?!。！？]+$/g, '').trim().toLowerCase();
 
 function getWeakEntries() {
   const list = [];
@@ -851,16 +779,12 @@ function getWeakEntries() {
 }
 
 function getLessonScore(ls) {
-  const total = ls.questions.length;
   let answered = 0, correct = 0;
   ls.questions.forEach((_, qi) => {
     const a = state.answers[`${ls.id}:${qi}`];
-    if (a) {
-      answered++;
-      if (a.correct) correct++;
-    }
+    if (a) { answered++; if (a.correct) correct++; }
   });
-  return { answered, correct, total };
+  return { answered, correct, total: ls.questions.length };
 }
 
 function recordAnswer(lessonId, qi, userAns, isCorrect) {
@@ -868,11 +792,9 @@ function recordAnswer(lessonId, qi, userAns, isCorrect) {
   const usedHint = Boolean(ui.hintOpened[key]);
   state.answers[key] = { userAns, correct: isCorrect, usedHint };
 
-  if (!isCorrect) {
-    state.weaknesses[key] = 'wrong';
-  } else if (usedHint) {
-    state.weaknesses[key] = 'hint';
-  } else if (state.weaknesses[key]) {
+  if (!isCorrect) state.weaknesses[key] = 'wrong';
+  else if (usedHint) state.weaknesses[key] = 'hint';
+  else if (state.weaknesses[key]) {
     delete state.weaknesses[key];
     state.overcomeCount++;
     showToast('弱点を1つ克服しました！');
@@ -891,7 +813,7 @@ function recordAnswer(lessonId, qi, userAns, isCorrect) {
 }
 
 /* =========================================================
-   6. MINI DRILL ENGINE (数詞3種・音だけ3択・名詞の性2択・弱点)
+   6. MINI DRILL ENGINE
    ========================================================= */
 function numToFr(n) {
   const u16 = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
@@ -901,8 +823,7 @@ function numToFr(n) {
   if (n < 70) {
     const tens = { 2:'vingt', 3:'trente', 4:'quarante', 5:'cinquante', 6:'soixante' };
     const t = Math.floor(n / 10), u = n % 10;
-    if (u === 0) return tens[t];
-    return u === 1 ? `${tens[t]} et un` : `${tens[t]}-${u16[u]}`;
+    return u === 0 ? tens[t] : u === 1 ? `${tens[t]} et un` : `${tens[t]}-${u16[u]}`;
   }
   if (n < 80) return n === 71 ? 'soixante et onze' : `soixante-${numToFr(n - 60)}`;
   if (n === 80) return 'quatre-vingts';
@@ -914,58 +835,34 @@ function makeNumQuestion() {
   if (sub === 'num') {
     const target = Math.floor(Math.random() * 101);
     const pool = new Set([target]);
-    while (pool.size < 4) {
-      pool.add(Math.max(0, Math.min(100, target + (Math.floor(Math.random() * 25) - 12))));
-    }
+    while (pool.size < 4) pool.add(Math.max(0, Math.min(100, target + (Math.floor(Math.random() * 25) - 12))));
     const choices = shuffle([...pool]).map(String);
-    return {
-      say: numToFr(target),
-      prompt: '聞こえた「数字」を選んでください',
-      choices, answer: choices.indexOf(String(target)),
-      note: `${target} = ${numToFr(target)}`
-    };
+    return { say: numToFr(target), prompt: '聞こえた「数字」を選んでください', choices, answer: choices.indexOf(String(target)), note: `${target} = ${numToFr(target)}` };
   }
   if (sub === 'time') {
-    const h = Math.floor(Math.random() * 24);
-    const mins = [0, 15, 30, 45];
-    const m = mins[Math.floor(Math.random() * 4)];
+    const h = Math.floor(Math.random() * 24), mins = [0, 15, 30, 45], m = mins[Math.floor(Math.random() * 4)];
     const hFr = h === 0 ? 'minuit' : h === 12 ? 'midi' : h === 1 ? 'une heure' : h === 21 ? 'vingt et une heures' : `${numToFr(h)} heures`;
     const mFr = m === 0 ? '' : m === 15 ? ' et quart' : m === 30 ? ((h === 0 || h === 12) ? ' et demi' : ' et demie') : ' quarante-cinq';
-    const say = `Il est ${hFr}${mFr}.`;
-    const fmt = (hh, mm) => `${hh}:${String(mm).padStart(2, '0')}`;
-    const ansStr = fmt(h, m);
+    const say = `Il est ${hFr}${mFr}.`, fmt = (hh, mm) => `${hh}:${String(mm).padStart(2, '0')}`, ansStr = fmt(h, m);
     const pool = new Set([ansStr]);
-    while (pool.size < 4) {
-      pool.add(fmt((h + Math.floor(Math.random() * 5) + 22) % 24, mins[Math.floor(Math.random() * 4)]));
-    }
+    while (pool.size < 4) pool.add(fmt((h + Math.floor(Math.random() * 5) + 22) % 24, mins[Math.floor(Math.random() * 4)]));
     const choices = shuffle([...pool]);
     return { say, prompt: '聞こえた「時刻」を選んでください', choices, answer: choices.indexOf(ansStr), note: `${ansStr} = ${say}` };
   }
   const price = Math.floor(Math.random() * 100) + 1;
-  const say = price === 1 ? "C'est un euro." : `C'est ${numToFr(price)} euros.`;
-  const ansStr = `${price} €`;
+  const say = price === 1 ? "C'est un euro." : `C'est ${numToFr(price)} euros.`, ansStr = `${price} €`;
   const pool = new Set([ansStr]);
-  while (pool.size < 4) {
-    pool.add(`${Math.max(1, Math.min(100, price + (Math.floor(Math.random() * 21) - 10)))} €`);
-  }
+  while (pool.size < 4) pool.add(`${Math.max(1, Math.min(100, price + (Math.floor(Math.random() * 21) - 10)))} €`);
   const choices = shuffle([...pool]);
   return { say, prompt: '聞こえた「値段」を選んでください', choices, answer: choices.indexOf(ansStr), note: `${ansStr} = ${say}` };
 }
 
 function makeAudioWordQuestion() {
-  const all = getDerived().words;
-  const scoped = all.filter(w => w.grade === state.targetGrade);
+  const all = getDerived().words, scoped = all.filter(w => w.grade === state.targetGrade);
   const src = scoped.length >= 3 ? scoped : all;
   if (src.length < 3) return null;
-  const picked = shuffle(src).slice(0, 3);
-  const target = picked[0];
-  const choices = shuffle(picked).map(w => w.ja);
-  return {
-    say: target.fr,
-    prompt: '音声を聞いて正しい意味を選んでください',
-    choices, answer: choices.indexOf(target.ja),
-    note: `${target.fr}${target.kana ? `（${target.kana}）` : ''} = ${target.ja}`
-  };
+  const picked = shuffle(src).slice(0, 3), target = picked[0], choices = shuffle(picked).map(w => w.ja);
+  return { say: target.fr, prompt: '音声を聞いて正しい意味を選んでください', choices, answer: choices.indexOf(target.ja), note: `${target.fr}${target.kana ? `（${target.kana}）` : ''} = ${target.ja}` };
 }
 
 function makeGenderQuestion() {
@@ -975,13 +872,7 @@ function makeGenderQuestion() {
   if (!src.length) return null;
   const w = src[Math.floor(Math.random() * src.length)];
   const bare = w.fr.replace(/^(un|une|le|la|l')\s*/i, '');
-  return {
-    say: w.fr,
-    prompt: `名詞「${bare}（${w.ja}）」の性は？`,
-    choices: ['男性名詞 (le / un)', '女性名詞 (la / une)'],
-    answer: w.gender === 'm' ? 0 : 1,
-    note: `${w.fr}${w.kana ? `（${w.kana}）` : ''} — ${w.gender === 'm' ? '男性' : '女性'}`
-  };
+  return { say: w.fr, prompt: `名詞「${bare}（${w.ja}）」の性は？`, choices: ['男性名詞 (le / un)', '女性名詞 (la / une)'], answer: w.gender === 'm' ? 0 : 1, note: `${w.fr}${w.kana ? `（${w.kana}）` : ''} — ${w.gender === 'm' ? '男性' : '女性'}` };
 }
 
 function makeWeakDrillQuestion() {
@@ -991,8 +882,7 @@ function makeWeakDrillQuestion() {
   return {
     say: w.q.fr || '',
     prompt: w.q.prompt + (w.q.fr && !w.q.hideText ? ` — ${w.q.fr}` : ''),
-    choices: w.q.choices,
-    answer: w.q.answer,
+    choices: w.q.choices, answer: w.q.answer,
     note: (w.q.kana ? `【読み】${w.q.kana} ／ ` : '') + (w.q.explain || w.q.hint || `${w.lesson.code} の弱点問題`),
     weakKey: w.key
   };
@@ -1000,54 +890,64 @@ function makeWeakDrillQuestion() {
 
 function nextDrill(autoSpeak = true) {
   ui.drillAnswered = false;
-  let q = null;
-  if (ui.drillKind === 'num') q = makeNumQuestion();
-  else if (ui.drillKind === 'audio') q = makeAudioWordQuestion();
-  else if (ui.drillKind === 'gender') q = makeGenderQuestion();
-  else q = makeWeakDrillQuestion();
-  ui.drillCurrent = q;
+  ui.drillCurrent = ui.drillKind === 'num' ? makeNumQuestion()
+    : ui.drillKind === 'audio' ? makeAudioWordQuestion()
+    : ui.drillKind === 'gender' ? makeGenderQuestion()
+    : makeWeakDrillQuestion();
   render();
-  if (autoSpeak && q && q.say) speakSingle(q.say, 'fr-FR', ui.rate);
+  if (autoSpeak && ui.drillCurrent && ui.drillCurrent.say) speakSingle(ui.drillCurrent.say, 'fr-FR', ui.rate);
 }
 
 /* =========================================================
-   7. SMART PROMPT (目標日＋試験日連動) & JSON IMPORT
+   7. SMART PROMPT (2分割生成＋講義⇒演習5問仕様) & JSON IMPORT
    ========================================================= */
-function buildSmartPrompt() {
+function buildSmartPrompt(part = 'first') {
   const sch = getScheduleInfo();
   const gradeLessons = state.lessons.filter(l => l.grade === state.targetGrade);
   const doneCodes = gradeLessons.filter(l => state.completedIds.includes(l.id)).map(l => l.code);
   const pendingCodes = gradeLessons.filter(l => !state.completedIds.includes(l.id)).map(l => l.code);
   const lastWeekly = [...gradeLessons].reverse().find(l => l.type === 'weekly');
-  const weeklyInfo = lastWeekly ? (() => {
-    const sc = getLessonScore(lastWeekly);
-    return `${lastWeekly.code}（${sc.correct}/${sc.total}点）`;
-  })() : '未実施';
+  const weeklyInfo = lastWeekly ? (() => { const sc = getLessonScore(lastWeekly); return `${lastWeekly.code}（${sc.correct}/${sc.total}点）`; })() : '未実施';
   const weaks = getWeakEntries().filter(w => w.lesson.grade === state.targetGrade).slice(0, 8)
     .map(w => `- [${w.reason === 'hint' ? 'ヒント使用' : '不正解'}] ${w.lesson.code}: ${w.q.prompt} (${w.q.fr || w.q.answer})`).join('\n') || '- 特になし';
 
+  const batchSpec = part === 'first'
+    ? '【作成する分量】1週間分の「前半：日次レッスン3回分（計3件）」のみをJSON配列で出力してください（JSON途中切れ防止のため分割生成）。'
+    : '【作成する分量】1週間分の「後半：日次レッスン3回＋週間テスト1回（計4件）」をJSON配列で出力してください。最後の1件は type: "weekly"（5問以上・仏作文1〜2問必須）にしてください。';
+
   return `あなたは仏検（実用フランス語技能検定）の専属コーチです。
-私の最新状況に合わせて、次週1週間分（日次レッスン6回＋週間テスト1回＝計7件）の学習データをJSON配列のみで出力してください。
+私の最新状況に合わせて、学習ノートv5.0（講義⇒演習5問形式）用の教材データを、有効なJSON配列 [...] のみで出力してください（前後の説明文は不要）。
+
+${batchSpec}
 
 【学習状況】
 - 目標級: ${state.targetGrade}
-- 学習完了目標日（全範囲を一通り終える日）: ${state.goalDate || '未設定'}${sch.goalLeft !== null ? `（残り${sch.goalLeft}日）` : ''}
+- 学習完了目標日: ${state.goalDate || '未設定'}${sch.goalLeft !== null ? `（残り${sch.goalLeft}日）` : ''}
 - 試験本番日: ${state.examDate || '未設定'}${sch.examLeft !== null ? `（残り${sch.examLeft}日）` : ''}
-- 確保している総復習期間: ${sch.reviewDays !== null && sch.reviewDays > 0 ? `${sch.reviewDays}日間` : '未設定'}
 - 現在フェーズ: ${sch.phasePrompt}
 - 完了済み回: ${doneCodes.join(', ') || 'なし'}
-- 未完了の先取り回（同一grade+codeで出せば自動上書き）: ${pendingCodes.join(', ') || 'なし'}
+- 未完了の先取り回（同一grade+codeなら自動上書き）: ${pendingCodes.join(', ') || 'なし'}
 - 直近の週間テスト結果: ${weeklyInfo}
 - 現在のマイ弱点:
 ${weaks}
 
 【出力ルール】
-1. 出力は有効なJSON配列 [...] のみ（前後の説明文は不要）。
-2. 各日次レッスンは10分で終わる量（例文2〜3、単語3〜5、設問2〜3、うち1問は hideText: true のリスニング問題を含める）。
+1. 講義パート（"lecture"）を充実させる：
+   - "core": なぜそうなるかのコアイメージ（2〜3文で丁寧に）
+   - "steps": 理解のステップ（3〜4項目）
+   - "table": 必要に応じたコンパクトな早見表（headers + rows、3〜5行程度）
+   - "pitfall": 受験者がやりがちなミス・引っ掛け注意点
+2. 演習パート（"questions"）は各回必ず【5問】構成にする：
+   - Q1: 基本確認（4択）
+   - Q2: 活用・語順の引っ掛け（4択）
+   - Q3: 否定・疑問・応用（4択）
+   - Q4: リスニング問題（hideText: true、音声を聞いて選ぶ4択）
+   - Q5: 短文仏作文（type: "writing"）または会話応答（4択）
 3. 音読練習のため、すべての例文・単語・設問（frまたはanswer）に自然な発音カタカナ（"kana"）を必ず付ける。
-4. 7件目は type: "weekly" とし、必ず1問は type: "writing"（仏作文）を含める。
-5. スキーマ:
-[{"id":"g4_w2_d1","grade":"${state.targetGrade}","code":"第○回","title":"テーマ","type":"daily","grammar":"解説","examples":[{"fr":"...","kana":"...","ja":"...","note":"..."}],"words":[{"fr":"un ...","kana":"...","ja":"...","gender":"m"}],"column":"文化コラム","questions":[{"type":"choice","hideText":false,"prompt":"...","fr":"...","kana":"...","choices":["A","B","C","D"],"answer":0,"hint":"...","explain":"..."},{"type":"writing","prompt":"...","answer":"...","kana":"...","hint":"...","explain":"..."}]}]`;
+4. "grammar" には講義の1行要約を入れる。
+
+【スキーマ例】
+[{"id":"g4_w3_d1","grade":"${state.targetGrade}","code":"第○回","title":"テーマ","type":"daily","grammar":"1行要約","lecture":{"core":"コアイメージ解説","steps":["ルール1","ルール2","ルール3"],"table":{"headers":["項目","形","例"],"rows":[["...","...","..."]]},"pitfall":"間違いやすい注意点"},"examples":[{"fr":"...","kana":"...","ja":"...","note":"..."}],"words":[{"fr":"un ...","kana":"...","ja":"...","gender":"m"}],"column":"文化コラム","questions":[{"type":"choice","hideText":false,"prompt":"...","fr":"...","kana":"...","choices":["A","B","C","D"],"answer":0,"hint":"...","explain":"..."},{"type":"writing","prompt":"...","answer":"...","kana":"...","hint":"...","explain":"..."}]}]`;
 }
 
 function importLessonsFromText(rawText) {
@@ -1061,11 +961,8 @@ function importLessonsFromText(rawText) {
   else return { ok: false, msg: 'JSON配列またはオブジェクトが見つかりません。' };
 
   let parsed;
-  try {
-    parsed = JSON.parse(jsonStr);
-  } catch (e) {
-    return { ok: false, msg: `JSON解析エラー: ${e.message}` };
-  }
+  try { parsed = JSON.parse(jsonStr); }
+  catch (e) { return { ok: false, msg: `JSON解析エラー: ${e.message}` }; }
   const arr = Array.isArray(parsed) ? parsed : [parsed];
   const valid = arr.map((item, i) => normalizeLesson(item, i)).filter(Boolean);
   if (!valid.length) return { ok: false, msg: '有効なレッスンデータが含まれていません。' };
@@ -1074,8 +971,7 @@ function importLessonsFromText(rawText) {
   valid.forEach(nl => {
     const matchIdx = state.lessons.findIndex(old => old.grade === nl.grade && old.code === nl.code);
     if (matchIdx === -1) {
-      state.lessons.push(nl);
-      added++;
+      state.lessons.push(nl); added++;
     } else {
       const old = state.lessons[matchIdx];
       if (state.completedIds.includes(old.id)) {
@@ -1095,7 +991,7 @@ function importLessonsFromText(rawText) {
 }
 
 /* =========================================================
-   8. VIEWS (4タブ + 設定画面 / 目標日＋文法図鑑連携)
+   8. VIEWS (ホーム / 講義⇒演習 / 耳トレ / 単語・文法 / 設定)
    ========================================================= */
 function calcStreak() {
   const set = new Set(state.studyDates);
@@ -1103,10 +999,8 @@ function calcStreak() {
   const d = new Date(`${todayStr()}T00:00:00`);
   if (!set.has(todayStr())) d.setDate(d.getDate() - 1);
   while (true) {
-    const key = fmtYMD(d.getFullYear(), d.getMonth(), d.getDate());
-    if (!set.has(key)) break;
-    streak++;
-    d.setDate(d.getDate() - 1);
+    if (!set.has(fmtYMD(d.getFullYear(), d.getMonth(), d.getDate()))) break;
+    streak++; d.setDate(d.getDate() - 1);
   }
   return streak;
 }
@@ -1122,21 +1016,16 @@ function renderMonthCalendar() {
   const y = ui.calYear, m = ui.calMonth;
   const firstDow = new Date(y, m, 1).getDay();
   const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const dateSet = new Set(state.studyDates);
-  const td = todayStr();
+  const dateSet = new Set(state.studyDates), td = todayStr();
   let monthDone = 0;
 
-  const cells = DOW_LABELS.map((lbl, i) =>
-    `<div class="cal-dow ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${lbl}</div>`
-  );
+  const cells = DOW_LABELS.map((lbl, i) => `<div class="cal-dow ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${lbl}</div>`);
   for (let i = 0; i < firstDow; i++) cells.push('<div class="cal-cell empty"></div>');
   for (let day = 1; day <= daysInMonth; day++) {
-    const key = fmtYMD(y, m, day);
-    const done = dateSet.has(key);
+    const key = fmtYMD(y, m, day), done = dateSet.has(key);
     if (done) monthDone++;
     cells.push(`<div class="cal-cell ${done ? 'done' : ''} ${key === td ? 'today' : ''}">${day}</div>`);
   }
-
   return `
     <div class="card">
       <div class="cal-head">
@@ -1154,8 +1043,6 @@ function renderMonthCalendar() {
 
 function viewHome() {
   const sch = getScheduleInfo();
-  const streak = calcStreak();
-  const totalDays = state.studyDates.length;
   const weaks = getWeakEntries();
   const nextLs = state.lessons.find(l => l.grade === state.targetGrade && !state.completedIds.includes(l.id))
     || state.lessons.find(l => !state.completedIds.includes(l.id));
@@ -1171,8 +1058,8 @@ function viewHome() {
         <button class="btn btn-sm" data-act="go-settings">日程設定</button>
       </div>
       <div class="grid-4">
-        <div class="stat-box"><div class="stat-val">${totalDays}</div><div class="stat-lbl">累計日数</div></div>
-        <div class="stat-box"><div class="stat-val">${streak}</div><div class="stat-lbl">連続日数</div></div>
+        <div class="stat-box"><div class="stat-val">${state.studyDates.length}</div><div class="stat-lbl">累計日数</div></div>
+        <div class="stat-box"><div class="stat-val">${calcStreak()}</div><div class="stat-lbl">連続日数</div></div>
         <div class="stat-box"><div class="stat-val">${state.overcomeCount}</div><div class="stat-lbl">弱点克服</div></div>
         <div class="stat-box"><div class="stat-val">${weaks.length}</div><div class="stat-lbl">残り弱点</div></div>
       </div>
@@ -1190,6 +1077,10 @@ function viewHome() {
           <button class="btn btn-soft" data-act="quick-3">⚡ 3問クイック復習</button>
           <button class="btn btn-soft" data-act="quick-radio">🎧 電車聞き流し</button>
         </div>
+        <div class="grid-2">
+          <a class="btn" href="${esc(buildAppHref(READING_APP, state.targetGrade))}">📰 長文リーダー</a>
+          <a class="btn" href="${esc(buildAppHref(GRAMMAR_APP, state.targetGrade))}">📚 文法図鑑</a>
+        </div>
       </div>
     </div>
 
@@ -1202,14 +1093,14 @@ function viewLessons() {
   const list = state.lessons.filter(l => l.grade === ui.lessonGrade);
   const pills = GRADES.map(g => `<button class="pill ${ui.lessonGrade === g ? 'active' : ''}" data-act="set-lesson-grade" data-grade="${esc(g)}">${esc(g)}</button>`).join('');
   const items = list.length ? list.map(ls => {
-    const done = state.completedIds.includes(ls.id);
-    const sc = getLessonScore(ls);
+    const done = state.completedIds.includes(ls.id), sc = getLessonScore(ls);
     const wCnt = ls.questions.filter((_, qi) => state.weaknesses[`${ls.id}:${qi}`]).length;
     return `
       <button class="lesson-item" data-act="open-lesson" data-id="${esc(ls.id)}">
         <div style="min-width:0;flex:1;">
           <div class="row" style="margin-bottom:3px;">
             <span class="badge ${ls.type === 'weekly' ? 'badge-warn' : 'badge-blue'}">${esc(ls.code)}</span>
+            <span class="badge badge-gray" style="background:#f1f5f9;color:var(--muted);">${sc.total}問</span>
             ${done ? `<span class="badge badge-ok">完了 ${sc.correct}/${sc.total}</span>` : sc.answered ? `<span class="badge badge-blue">途中 ${sc.answered}/${sc.total}</span>` : ''}
             ${wCnt ? `<span class="badge badge-ng">弱点 ${wCnt}</span>` : ''}
           </div>
@@ -1218,23 +1109,26 @@ function viewLessons() {
         <span style="color:var(--muted);font-size:18px;flex-shrink:0;">›</span>
       </button>
     `;
-  }).join('') : `<div class="card"><div class="muted">${esc(ui.lessonGrade)}のレッスンはまだありません。右上の ⚙ から次週プロンプトをコピーしてJSONを取り込めます。</div></div>`;
+  }).join('') : `<div class="card"><div class="muted">${esc(ui.lessonGrade)}のレッスンはまだありません。右上の ⚙ からプロンプトをコピーしてJSONを取り込めます。</div></div>`;
 
   return `<div class="pill-bar">${pills}</div>${items}`;
 }
 
-function viewLessonDetail() {
-  const ls = state.lessons.find(l => l.id === ui.activeLessonId);
-  if (!ls) { ui.activeLessonId = null; return viewLessons(); }
-  const sc = getLessonScore(ls);
-  const weakIndices = ls.questions.map((_, i) => i).filter(i => state.weaknesses[`${ls.id}:${i}`]);
-  const targetIndices = ui.weakOnlyMode ? weakIndices : ls.questions.map((_, i) => i);
-  const grammarLink = buildGrammarHref(ls.grade, extractGrammarKeyword(ls));
+function renderLectureStep(ls, grammarLink) {
+  const lec = ls.lecture;
+  const tableHtml = lec && lec.table ? `
+    <div class="mini-tbl-wrap">
+      <table class="mini-tbl">
+        ${lec.table.headers.length ? `<thead><tr>${lec.table.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}
+        <tbody>${lec.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+  ` : '';
 
-  const exHtml = !ui.weakOnlyMode && ls.examples.length ? `
+  const exHtml = ls.examples.length ? `
     <div class="card">
       <div class="card-title">
-        <span>例文・音読</span>
+        <span>例文・音読トレーニング</span>
         <div class="row">
           <button class="btn btn-sm ${ui.showKana ? 'btn-soft' : ''}" data-act="toggle-kana">カナ ${ui.showKana ? 'ON' : 'OFF'}</button>
           <button class="btn btn-sm" data-act="toggle-rate">速度 ${fmtRate(ui.rate)}</button>
@@ -1257,12 +1151,53 @@ function viewLessonDetail() {
     </div>
   ` : '';
 
+  const wordsHtml = ls.words.length ? `
+    <div class="card">
+      <div class="card-title">この回の重要単語（${ls.words.length}語）</div>
+      ${ls.words.map(w => {
+        const idx = addAudio(w.fr, 'fr-FR');
+        return `
+          <div class="word-row">
+            <div style="min-width:0;flex:1;">
+              <div class="fr-text" style="font-size:15px;">${esc(w.fr)}</div>
+              ${kanaHtml(w.kana)}
+              <div class="muted">${esc(w.ja)}</div>
+            </div>
+            <button class="btn btn-sm btn-soft" data-act="say" data-say-idx="${idx}">🔊</button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  return `
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong style="font-size:15px;">📘 文法講義</strong>
+        <a class="btn btn-sm btn-soft" href="${esc(grammarLink)}">📚 表で確認 ↗</a>
+      </div>
+      ${lec ? `
+        ${lec.core ? `<div class="lec-core"><strong>コアイメージ：</strong>${esc(lec.core)}</div>` : ''}
+        ${lec.steps.length ? `<ol class="lec-steps">${lec.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+        ${tableHtml}
+        ${lec.pitfall ? `<div class="lec-pitfall">⚠ <strong>注意点：</strong>${esc(lec.pitfall)}</div>` : ''}
+      ` : `<div style="font-size:14px;">${esc(ls.grammar || '例文と音声を確認してから演習に進みましょう。')}</div>`}
+    </div>
+
+    ${exHtml}
+    ${wordsHtml}
+    ${ls.column ? `<div class="card"><div class="card-title">🇫🇷 文化コラム</div><div style="font-size:14px;">${esc(ls.column)}</div></div>` : ''}
+
+    <button class="btn btn-primary btn-block" style="padding:13px;" data-act="set-lesson-step" data-step="practice">
+      理解した！演習（${ls.questions.length}問）へ進む →
+    </button>
+  `;
+}
+
+function renderPracticeStep(ls, targetIndices) {
   const qHtml = targetIndices.length ? targetIndices.map(qi => {
-    const q = ls.questions[qi];
-    const key = `${ls.id}:${qi}`;
-    const ans = state.answers[key];
-    const hintOpen = Boolean(ui.hintOpened[key]);
-    const sayIdx = q.fr ? addAudio(q.fr, 'fr-FR') : -1;
+    const q = ls.questions[qi], key = `${ls.id}:${qi}`, ans = state.answers[key];
+    const hintOpen = Boolean(ui.hintOpened[key]), sayIdx = q.fr ? addAudio(q.fr, 'fr-FR') : -1;
 
     let body = '';
     if (q.type === 'writing') {
@@ -1326,6 +1261,38 @@ function viewLessonDetail() {
   }).join('') : `<div class="muted">このレッスンの弱点問題はすべて克服済みです！</div>`;
 
   return `
+    <div class="card">
+      <div class="card-title">
+        <span>${ui.weakOnlyMode ? '弱点ピンポイント再挑戦' : `演習問題（${targetIndices.length}問）`}</span>
+        <div class="row">
+          <button class="btn btn-sm ${ui.showKana ? 'btn-soft' : ''}" data-act="toggle-kana">カナ</button>
+          <button class="btn btn-sm" data-act="toggle-rate">${fmtRate(ui.rate)}</button>
+        </div>
+      </div>
+      ${qHtml}
+    </div>
+
+    ${ls.type === 'weekly' ? `
+      <div class="card">
+        <div class="card-title">次週のメニューを作成（2分割で安全生成）</div>
+        <div class="grid-2">
+          <button class="btn btn-primary btn-sm" data-act="copy-prompt" data-part="first">📋 前半3日分</button>
+          <button class="btn btn-soft btn-sm" data-act="copy-prompt" data-part="second">📋 後半3日＋テスト</button>
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+function viewLessonDetail() {
+  const ls = state.lessons.find(l => l.id === ui.activeLessonId);
+  if (!ls) { ui.activeLessonId = null; return viewLessons(); }
+  const sc = getLessonScore(ls);
+  const weakIndices = ls.questions.map((_, i) => i).filter(i => state.weaknesses[`${ls.id}:${i}`]);
+  const targetIndices = ui.weakOnlyMode ? weakIndices : ls.questions.map((_, i) => i);
+  const grammarLink = buildAppHref(GRAMMAR_APP, ls.grade, extractGrammarKeyword(ls));
+
+  return `
     <div class="between" style="margin-bottom:10px;">
       <button class="btn btn-sm" data-act="close-lesson">← 一覧へ</button>
       <div class="row">
@@ -1334,36 +1301,20 @@ function viewLessonDetail() {
       </div>
     </div>
 
-    <div class="card">
-      <div class="between" style="margin-bottom:4px;">
-        <div class="row">
-          <span class="badge badge-blue">${esc(ls.grade)} ${esc(ls.code)}</span>
-          <span class="badge ${sc.answered === sc.total && sc.total > 0 ? 'badge-ok' : 'badge-warn'}">スコア ${sc.correct}/${sc.total}</span>
-        </div>
-        <a class="btn btn-sm btn-soft" href="${esc(grammarLink)}">📚 表で確認 ↗</a>
+    <div class="card" style="padding:12px 14px;">
+      <div class="row" style="margin-bottom:4px;">
+        <span class="badge badge-blue">${esc(ls.grade)} ${esc(ls.code)}</span>
+        <span class="badge ${sc.answered === sc.total && sc.total > 0 ? 'badge-ok' : 'badge-warn'}">スコア ${sc.correct}/${sc.total}</span>
       </div>
-      <h2 style="margin:4px 0 8px;font-size:18px;">${esc(ls.title)}</h2>
-      ${!ui.weakOnlyMode && ls.grammar ? `<div style="font-size:14px;">${esc(ls.grammar)}</div>` : ''}
+      <h2 style="margin:2px 0 0;font-size:17.5px;">${esc(ls.title)}</h2>
     </div>
 
-    ${exHtml}
-
-    <div class="card">
-      <div class="card-title">
-        <span>${ui.weakOnlyMode ? '弱点ピンポイント再挑戦' : '確認テスト'}</span>
-        ${ui.weakOnlyMode ? `<button class="btn btn-sm" data-act="toggle-rate">速度 ${fmtRate(ui.rate)}</button>` : ''}
-      </div>
-      ${qHtml}
+    <div class="seg seg-2">
+      <button class="seg-btn ${ui.lessonStep === 'lecture' ? 'active' : ''}" data-act="set-lesson-step" data-step="lecture">Step 1：講義・音読</button>
+      <button class="seg-btn ${ui.lessonStep === 'practice' ? 'active' : ''}" data-act="set-lesson-step" data-step="practice">Step 2：演習 (${sc.answered}/${sc.total})</button>
     </div>
 
-    ${!ui.weakOnlyMode && ls.column ? `<div class="card"><div class="card-title">🇫🇷 文化コラム</div><div style="font-size:14px;">${esc(ls.column)}</div></div>` : ''}
-
-    ${ls.type === 'weekly' ? `
-      <div class="card">
-        <div class="card-title">次週のメニューを作成</div>
-        <button class="btn btn-primary btn-block" data-act="copy-prompt">📋 次週1週間分のプロンプトをコピー</button>
-      </div>
-    ` : ''}
+    ${ui.lessonStep === 'lecture' ? renderLectureStep(ls, grammarLink) : renderPracticeStep(ls, targetIndices)}
   `;
 }
 
@@ -1381,10 +1332,7 @@ function viewEar() {
     return `
       ${seg}
       <div class="card">
-        <div class="card-title">
-          <span>サンドイッチ連続再生</span>
-          <span class="muted">遅${fmtRate(ui.radioSlowRate)}→日→解説→標準</span>
-        </div>
+        <div class="card-title"><span>サンドイッチ連続再生</span><span class="muted">遅${fmtRate(ui.radioSlowRate)}→日→解説→標準</span></div>
         <div class="row" style="margin-bottom:8px;">
           <button class="pill ${ui.radioSource === 'latest' ? 'active' : ''}" data-act="radio-src" data-src="latest">最新レッスン</button>
           <button class="pill ${ui.radioSource === 'weak' ? 'active' : ''}" data-act="radio-src" data-src="weak">マイ弱点</button>
@@ -1415,8 +1363,7 @@ function viewEar() {
       : ui.drillKind === 'gender' ? makeGenderQuestion()
       : makeWeakDrillQuestion();
   }
-  const q = ui.drillCurrent;
-  const doneQuick = ui.drillLimit > 0 && ui.drillCount >= ui.drillLimit;
+  const q = ui.drillCurrent, doneQuick = ui.drillLimit > 0 && ui.drillCount >= ui.drillLimit;
   const sayIdx = q && q.say ? addAudio(q.say, 'fr-FR') : -1;
 
   return `
@@ -1439,7 +1386,7 @@ function viewEar() {
           <div style="margin:8px 0 14px;">スコア：${ui.drillCorrect} / ${ui.drillLimit}</div>
           <button class="btn btn-primary" data-act="quick-3">もう一度3問解く</button>
         </div>
-      ` : !q ? `<div class="muted">出題できる単語・問題が不足しています。レッスンを追加してください。</div>` : `
+      ` : !q ? `<div class="muted">出題できる単語・問題が不足しています。</div>` : `
         <div style="font-weight:700;margin-bottom:10px;">${esc(q.prompt)}</div>
         ${sayIdx >= 0 ? `<button class="btn btn-soft btn-block" style="margin-bottom:10px;" data-act="say" data-say-idx="${sayIdx}">🔊 もう一度聞く（${fmtRate(ui.rate)}）</button>` : ''}
         ${q.choices.map((ch, ci) => {
@@ -1460,8 +1407,7 @@ function viewEar() {
 }
 
 function renderVocabItems() {
-  const all = getDerived().words;
-  const q = ui.vocabQuery.trim().toLowerCase();
+  const all = getDerived().words, q = ui.vocabQuery.trim().toLowerCase();
   const list = all.filter(w =>
     (ui.vocabGrade === 'all' || w.grade === ui.vocabGrade) &&
     (!q || w.fr.toLowerCase().includes(q) || w.ja.toLowerCase().includes(q) || (w.kana && w.kana.includes(q)))
@@ -1521,8 +1467,7 @@ function viewVocab() {
   }
 
   if (ui.vocabSub === 'weak') {
-    const all = getWeakEntries();
-    const list = all.filter(w => ui.weakFilter === 'all' || w.reason === ui.weakFilter);
+    const all = getWeakEntries(), list = all.filter(w => ui.weakFilter === 'all' || w.reason === ui.weakFilter);
     return `
       ${seg}
       <div class="card">
@@ -1551,15 +1496,14 @@ function viewVocab() {
     `;
   }
 
-  const gAll = getDerived().grammar;
-  const gList = gAll.filter(g => ui.grammarGrade === 'all' || g.grade === ui.grammarGrade);
+  const gAll = getDerived().grammar, gList = gAll.filter(g => ui.grammarGrade === 'all' || g.grade === ui.grammarGrade);
   const linkGrade = ui.grammarGrade === 'all' ? state.targetGrade : ui.grammarGrade;
   return `
     ${seg}
     <div class="card" style="background:var(--blue-soft);border-color:#bfdbfe;">
       <div style="font-weight:700;color:var(--blue-dark);margin-bottom:2px;">詳細な表・活用辞典で調べる</div>
       <div class="muted" style="margin-bottom:10px;">冠詞・動詞活用・代名詞を表形式＋音声付きで確認</div>
-      <a class="btn btn-primary btn-block" href="${esc(buildGrammarHref(linkGrade))}">📚 文法図鑑を開く →</a>
+      <a class="btn btn-primary btn-block" href="${esc(buildAppHref(GRAMMAR_APP, linkGrade))}">📚 文法図鑑を開く →</a>
     </div>
     <div class="pill-bar">
       <button class="pill ${ui.grammarGrade === 'all' ? 'active' : ''}" data-act="set-grammar-grade" data-grade="all">全級</button>
@@ -1573,7 +1517,7 @@ function viewVocab() {
         </div>
         <div style="font-size:14px;">${esc(g.body)}</div>
       </div>
-    `).join('') : `<div class="card"><div class="muted">${esc(ui.grammarGrade)}の文法解説はまだありません。レッスンを追加すると自動集約されます。</div></div>`}
+    `).join('') : `<div class="card"><div class="muted">${esc(ui.grammarGrade)}の文法解説はまだありません。</div></div>`}
   `;
 }
 
@@ -1589,7 +1533,7 @@ function viewSettings() {
         </select>
       </div>
       <div class="field">
-        <label class="field-label" for="set-goal-date">学習完了目標日（推奨：本番の約1ヶ月前）</label>
+        <label class="field-label" for="set-goal-date">学習完了目標日（推奨：本番の約1〜2ヶ月前）</label>
         <input class="input" id="set-goal-date" type="date" value="${esc(state.goalDate)}">
       </div>
       <div class="field">
@@ -1600,17 +1544,23 @@ function viewSettings() {
     </div>
 
     <div class="card">
-      <div class="card-title">次週レッスン作成・JSON取込</div>
-      <p class="muted" style="margin:0 0 10px;">①プロンプトをコピーしてAIへ貼り付け → ②返ってきたJSONを下の欄に貼って取り込みます（未完了の同一「級＋回」は自動で上書き、完了履歴は保護）。</p>
-      <button class="btn btn-primary btn-block" data-act="copy-prompt" style="margin-bottom:10px;">📋 次週1週間分のプロンプトをコピー</button>
+      <div class="card-title">次週レッスン作成・JSON取込（講義⇒5問形式）</div>
+      <p class="muted" style="margin:0 0 10px;">講義を濃く・5問化してもJSONが途中で切れないよう、1週間分を「前半3日」「後半3日＋テスト」に分けて作成します。</p>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" data-act="copy-prompt" data-part="first">📋 前半3日分をコピー</button>
+        <button class="btn btn-soft btn-sm" data-act="copy-prompt" data-part="second">📋 後半3日＋テスト</button>
+      </div>
       <textarea class="textarea" id="import-json" placeholder="ここにAIが出力したJSON配列を貼り付け..."></textarea>
       <button class="btn btn-soft btn-block" data-act="run-import" style="margin-top:8px;">📥 JSONを一括取り込み</button>
       ${ui.importMsg ? `<div class="explain-box" style="margin-top:8px;">${esc(ui.importMsg)}</div>` : ''}
     </div>
 
     <div class="card">
-      <div class="card-title">文法図鑑アプリ連携・バックアップ</div>
-      <a class="btn btn-soft btn-block" href="${esc(buildGrammarHref(state.targetGrade))}" style="margin-bottom:12px;">📚 文法図鑑（grammar.html）を開く →</a>
+      <div class="card-title">連携アプリ・バックアップ</div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <a class="btn btn-soft btn-sm" href="${esc(buildAppHref(GRAMMAR_APP, state.targetGrade))}">📚 文法図鑑 →</a>
+        <a class="btn btn-soft btn-sm" href="${esc(buildAppHref(READING_APP, state.targetGrade))}">📰 長文リーダー →</a>
+      </div>
       <div class="muted" style="margin-bottom:8px;">学習データ最終保存日：${esc(state.lastBackup || '未保存')}</div>
       <div class="grid-2">
         <button class="btn" data-act="export-file">⬇ ファイル書き出し</button>
@@ -1641,13 +1591,12 @@ function submitWriting(lid, qi) {
   if (!ls || !ls.questions[qi] || !inp) return;
   const val = inp.value.trim();
   if (!val) { showToast('フランス語を入力してください'); return; }
-  const ok = normWriting(val) === normWriting(ls.questions[qi].answer);
-  recordAnswer(lid, qi, val, ok);
+  recordAnswer(lid, qi, val, normWriting(val) === normWriting(ls.questions[qi].answer));
   render();
 }
 
 /* =========================================================
-   9. SINGLE EVENT DELEGATION, PREF SYNC & INIT
+   9. SINGLE EVENT DELEGATION, CROSS-APP SYNC & INIT
    ========================================================= */
 document.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-act]');
@@ -1657,57 +1606,31 @@ document.addEventListener('click', async (ev) => {
   if (act === 'nav') {
     ui.tab = el.dataset.tab;
     if (ui.tab !== 'lessons') { ui.activeLessonId = null; ui.weakOnlyMode = false; }
-    render(); window.scrollTo(0, 0);
-    return;
+    render(); window.scrollTo(0, 0); return;
   }
-  if (act === 'go-settings') {
-    ui.tab = 'settings'; ui.activeLessonId = null;
-    render(); window.scrollTo(0, 0);
-    return;
-  }
+  if (act === 'go-settings') { ui.tab = 'settings'; ui.activeLessonId = null; render(); window.scrollTo(0, 0); return; }
   if (act === 'cal-prev' || act === 'cal-next') {
     const d = new Date(ui.calYear, ui.calMonth + (act === 'cal-next' ? 1 : -1), 1);
-    ui.calYear = d.getFullYear(); ui.calMonth = d.getMonth();
-    render(); return;
+    ui.calYear = d.getFullYear(); ui.calMonth = d.getMonth(); render(); return;
   }
-  if (act === 'say') {
-    const item = audioBank[Number(el.dataset.sayIdx)];
-    if (item) speakSingle(item.text, item.lang, ui.rate);
-    return;
-  }
-  if (act === 'say-word') {
-    const w = getDerived().words[Number(el.dataset.widx)];
-    if (w) speakSingle(w.fr, 'fr-FR', ui.rate);
-    return;
-  }
+  if (act === 'say') { const item = audioBank[Number(el.dataset.sayIdx)]; if (item) speakSingle(item.text, item.lang, ui.rate); return; }
+  if (act === 'say-word') { const w = getDerived().words[Number(el.dataset.widx)]; if (w) speakSingle(w.fr, 'fr-FR', ui.rate); return; }
   if (act === 'toggle-rate') {
-    const idx = RATES.indexOf(ui.rate);
-    ui.rate = RATES[(idx + 1) % RATES.length];
-    saveSharedPrefs();
-    render(); showToast(`読み上げ速度：${fmtRate(ui.rate)}`);
-    return;
+    ui.rate = RATES[(RATES.indexOf(ui.rate) + 1) % RATES.length];
+    saveSharedPrefs(); render(); showToast(`読み上げ速度：${fmtRate(ui.rate)}`); return;
   }
-  if (act === 'toggle-kana') {
-    ui.showKana = !ui.showKana;
-    saveSharedPrefs();
-    render(); return;
-  }
-  if (act === 'set-lesson-grade') {
-    ui.lessonGrade = el.dataset.grade;
-    render(); return;
-  }
+  if (act === 'toggle-kana') { ui.showKana = !ui.showKana; saveSharedPrefs(); render(); return; }
+  if (act === 'set-lesson-grade') { ui.lessonGrade = el.dataset.grade; render(); return; }
   if (act === 'open-lesson') {
-    ui.tab = 'lessons'; ui.activeLessonId = el.dataset.id; ui.weakOnlyMode = false;
-    render(); window.scrollTo(0, 0);
-    return;
+    ui.tab = 'lessons'; ui.activeLessonId = el.dataset.id; ui.lessonStep = 'lecture'; ui.weakOnlyMode = false;
+    render(); window.scrollTo(0, 0); return;
   }
-  if (act === 'close-lesson') {
-    ui.activeLessonId = null; ui.weakOnlyMode = false;
-    render(); return;
-  }
+  if (act === 'close-lesson') { ui.activeLessonId = null; ui.weakOnlyMode = false; render(); return; }
+  if (act === 'set-lesson-step') { ui.lessonStep = el.dataset.step; render(); window.scrollTo(0, 0); return; }
   if (act === 'toggle-weak-mode') {
     ui.weakOnlyMode = !ui.weakOnlyMode;
     if (ui.weakOnlyMode) {
+      ui.lessonStep = 'practice';
       const ls = state.lessons.find(l => l.id === ui.activeLessonId);
       if (ls) ls.questions.forEach((_, qi) => {
         const k = `${ls.id}:${qi}`;
@@ -1717,17 +1640,12 @@ document.addEventListener('click', async (ev) => {
     render(); return;
   }
   if (act === 'reset-lesson') {
-    const lid = el.dataset.lid;
-    const prefix = `${lid}:`;
+    const prefix = `${el.dataset.lid}:`;
     Object.keys(state.answers).forEach(k => { if (k.startsWith(prefix)) delete state.answers[k]; });
     Object.keys(ui.hintOpened).forEach(k => { if (k.startsWith(prefix)) delete ui.hintOpened[k]; });
-    saveState(false); render(); showToast('解答をリセットしました');
-    return;
+    saveState(false); render(); showToast('解答をリセットしました'); return;
   }
-  if (act === 'show-hint') {
-    ui.hintOpened[el.dataset.key] = true;
-    render(); return;
-  }
+  if (act === 'show-hint') { ui.hintOpened[el.dataset.key] = true; render(); return; }
   if (act === 'answer-choice') {
     const lid = el.dataset.lid, qi = Number(el.dataset.qi), ci = Number(el.dataset.ci);
     const ls = state.lessons.find(l => l.id === lid);
@@ -1738,74 +1656,31 @@ document.addEventListener('click', async (ev) => {
   if (act === 'ins-accent') {
     const inp = document.getElementById(`wr-${el.dataset.key}`);
     if (!inp) return;
-    const ch = el.dataset.char;
-    const st = inp.selectionStart ?? inp.value.length;
-    const en = inp.selectionEnd ?? inp.value.length;
+    const ch = el.dataset.char, st = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? inp.value.length;
     inp.value = inp.value.slice(0, st) + ch + inp.value.slice(en);
-    inp.focus();
-    inp.setSelectionRange(st + ch.length, st + ch.length);
-    return;
+    inp.focus(); inp.setSelectionRange(st + ch.length, st + ch.length); return;
   }
-  if (act === 'submit-writing') {
-    submitWriting(el.dataset.lid, Number(el.dataset.qi));
-    return;
-  }
+  if (act === 'submit-writing') { submitWriting(el.dataset.lid, Number(el.dataset.qi)); return; }
   if (act === 'quick-3') {
     ui.tab = 'ear'; ui.earMode = 'drill';
     ui.drillKind = getWeakEntries().some(w => w.q.type === 'choice') ? 'weak' : 'audio';
     ui.drillLimit = 3; ui.drillCount = 0; ui.drillCorrect = 0;
-    nextDrill(true); window.scrollTo(0, 0);
-    return;
+    nextDrill(true); window.scrollTo(0, 0); return;
   }
-  if (act === 'quick-radio') {
-    ui.tab = 'ear'; ui.earMode = 'radio'; ui.radioSource = 'latest';
-    render(); startRadio(0); window.scrollTo(0, 0);
-    return;
-  }
-  if (act === 'weak-radio') {
-    ui.tab = 'ear'; ui.earMode = 'radio'; ui.radioSource = 'weak';
-    render(); startRadio(0); window.scrollTo(0, 0);
-    return;
-  }
-  if (act === 'set-ear-mode') {
-    ui.earMode = el.dataset.mode;
-    if (ui.earMode === 'drill') { ui.drillLimit = 0; ui.drillCurrent = null; }
-    render(); return;
-  }
-  if (act === 'radio-src') {
-    stopAllSpeech(); ui.radioSource = el.dataset.src; ui.radioIdx = 0;
-    ui.radioTracks = buildRadioTracks(); render(); return;
-  }
-  if (act === 'radio-slow') {
-    ui.radioSlowRate = ui.radioSlowRate === 0.5 ? 0.75 : 0.5;
-    if (ui.radioPlaying) startRadio(ui.radioIdx);
-    render(); showToast(`ラジオ低速：${fmtRate(ui.radioSlowRate)}`);
-    return;
-  }
-  if (act === 'radio-explain') {
-    ui.radioExplain = !ui.radioExplain; render(); return;
-  }
-  if (act === 'radio-toggle') {
-    if (ui.radioPlaying) { stopAllSpeech(); updateRadioDOM(); }
-    else startRadio(ui.radioIdx);
-    return;
-  }
-  if (act === 'radio-prev') {
+  if (act === 'quick-radio') { ui.tab = 'ear'; ui.earMode = 'radio'; ui.radioSource = 'latest'; render(); startRadio(0); window.scrollTo(0, 0); return; }
+  if (act === 'weak-radio') { ui.tab = 'ear'; ui.earMode = 'radio'; ui.radioSource = 'weak'; render(); startRadio(0); window.scrollTo(0, 0); return; }
+  if (act === 'set-ear-mode') { ui.earMode = el.dataset.mode; if (ui.earMode === 'drill') { ui.drillLimit = 0; ui.drillCurrent = null; } render(); return; }
+  if (act === 'radio-src') { stopAllSpeech(); ui.radioSource = el.dataset.src; ui.radioIdx = 0; ui.radioTracks = buildRadioTracks(); render(); return; }
+  if (act === 'radio-slow') { ui.radioSlowRate = ui.radioSlowRate === 0.5 ? 0.75 : 0.5; if (ui.radioPlaying) startRadio(ui.radioIdx); render(); showToast(`ラジオ低速：${fmtRate(ui.radioSlowRate)}`); return; }
+  if (act === 'radio-explain') { ui.radioExplain = !ui.radioExplain; render(); return; }
+  if (act === 'radio-toggle') { if (ui.radioPlaying) { stopAllSpeech(); updateRadioDOM(); } else startRadio(ui.radioIdx); return; }
+  if (act === 'radio-prev' || act === 'radio-next') {
     if (!ui.radioTracks.length) return;
-    const prev = (ui.radioIdx - 1 + ui.radioTracks.length) % ui.radioTracks.length;
-    if (ui.radioPlaying) startRadio(prev); else { ui.radioIdx = prev; updateRadioDOM(); }
-    return;
-  }
-  if (act === 'radio-next') {
-    if (!ui.radioTracks.length) return;
-    const nxt = (ui.radioIdx + 1) % ui.radioTracks.length;
+    const nxt = (ui.radioIdx + (act === 'radio-next' ? 1 : -1) + ui.radioTracks.length) % ui.radioTracks.length;
     if (ui.radioPlaying) startRadio(nxt); else { ui.radioIdx = nxt; updateRadioDOM(); }
     return;
   }
-  if (act === 'set-drill') {
-    ui.drillKind = el.dataset.kind; ui.drillLimit = 0; ui.drillCount = 0; ui.drillCorrect = 0;
-    nextDrill(true); return;
-  }
+  if (act === 'set-drill') { ui.drillKind = el.dataset.kind; ui.drillLimit = 0; ui.drillCount = 0; ui.drillCorrect = 0; nextDrill(true); return; }
   if (act === 'drill-ans') {
     if (!ui.drillCurrent || ui.drillAnswered !== false) return;
     const ci = Number(el.dataset.ci);
@@ -1813,34 +1688,27 @@ document.addEventListener('click', async (ev) => {
     if (ci === ui.drillCurrent.answer) {
       ui.drillCorrect++;
       if (ui.drillCurrent.weakKey && state.weaknesses[ui.drillCurrent.weakKey]) {
-        delete state.weaknesses[ui.drillCurrent.weakKey];
-        state.overcomeCount++;
-        saveState(false);
-        showToast('弱点を1つ克服しました！');
+        delete state.weaknesses[ui.drillCurrent.weakKey]; state.overcomeCount++;
+        saveState(false); showToast('弱点を1つ克服しました！');
       }
     }
     render(); return;
   }
-  if (act === 'drill-next') {
-    if (ui.drillLimit > 0 && ui.drillCount >= ui.drillLimit) { render(); return; }
-    nextDrill(true); return;
-  }
+  if (act === 'drill-next') { if (ui.drillLimit > 0 && ui.drillCount >= ui.drillLimit) { render(); return; } nextDrill(true); return; }
   if (act === 'set-vocab-sub') { ui.vocabSub = el.dataset.sub; render(); return; }
   if (act === 'toggle-redsheet') { ui.redSheet = !ui.redSheet; render(); return; }
   if (act === 'toggle-known') {
-    const wid = el.dataset.wid;
-    const i = state.knownWords.indexOf(wid);
+    const wid = el.dataset.wid, i = state.knownWords.indexOf(wid);
     if (i === -1) state.knownWords.push(wid); else state.knownWords.splice(i, 1);
     saveState(false);
     const box = document.getElementById('vocab-list');
-    if (box) box.innerHTML = renderVocabItems();
-    else render();
+    if (box) box.innerHTML = renderVocabItems(); else render();
     return;
   }
   if (act === 'weak-filter') { ui.weakFilter = el.dataset.f; render(); return; }
   if (act === 'retry-weak') {
     const lid = el.dataset.lid;
-    ui.tab = 'lessons'; ui.activeLessonId = lid; ui.weakOnlyMode = true;
+    ui.tab = 'lessons'; ui.activeLessonId = lid; ui.lessonStep = 'practice'; ui.weakOnlyMode = true;
     const ls = state.lessons.find(l => l.id === lid);
     if (ls) ls.questions.forEach((_, qi) => {
       const k = `${lid}:${qi}`;
@@ -1850,16 +1718,15 @@ document.addEventListener('click', async (ev) => {
   }
   if (act === 'set-grammar-grade') { ui.grammarGrade = el.dataset.grade; render(); return; }
   if (act === 'copy-prompt') {
-    const prompt = buildSmartPrompt();
-    try {
-      await navigator.clipboard.writeText(prompt);
-      showToast('次週プロンプトをコピーしました');
-    } catch {
+    const part = el.dataset.part === 'second' ? 'second' : 'first';
+    const prompt = buildSmartPrompt(part);
+    try { await navigator.clipboard.writeText(prompt); }
+    catch {
       const ta = document.createElement('textarea');
       ta.value = prompt; document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); ta.remove();
-      showToast('次週プロンプトをコピーしました');
     }
+    showToast(part === 'first' ? '前半3日分のプロンプトをコピーしました' : '後半3日＋テストのプロンプトをコピーしました');
     return;
   }
   if (act === 'run-import') {
@@ -1867,57 +1734,34 @@ document.addEventListener('click', async (ev) => {
     const res = importLessonsFromText(ta ? ta.value : '');
     ui.importMsg = res.msg;
     if (res.ok && ta) ta.value = '';
-    render(); showToast(res.ok ? 'レッスンを取り込みました' : '取り込みに失敗しました');
-    return;
+    render(); showToast(res.ok ? 'レッスンを取り込みました' : '取り込みに失敗しました'); return;
   }
   if (act === 'export-file') {
-    state.lastBackup = todayStr();
-    saveState(false);
+    state.lastBackup = todayStr(); saveState(false);
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `futsuken_backup_${state.lastBackup}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = `futsuken_backup_${state.lastBackup}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    render(); showToast('バックアップを保存しました');
-    return;
+    render(); showToast('バックアップを保存しました'); return;
   }
-  if (act === 'trigger-restore') {
-    const inp = document.getElementById('restore-file');
-    if (inp) inp.click();
-    return;
-  }
+  if (act === 'trigger-restore') { const inp = document.getElementById('restore-file'); if (inp) inp.click(); return; }
 });
 
 document.addEventListener('change', (ev) => {
   const t = ev.target;
-  if (t.id === 'set-grade') {
-    state.targetGrade = t.value;
-    ui.lessonGrade = t.value;
-    saveState(false); render(); showToast(`目標を${t.value}に変更しました`);
-  } else if (t.id === 'set-goal-date') {
-    state.goalDate = t.value;
-    saveState(false); render(); showToast('学習完了目標日を保存しました');
-  } else if (t.id === 'set-date') {
-    state.examDate = t.value;
-    saveState(false); render(); showToast('試験本番日を保存しました');
-  } else if (t.id === 'vocab-grade') {
+  if (t.id === 'set-grade') { state.targetGrade = ui.lessonGrade = t.value; saveState(false); render(); showToast(`目標を${t.value}に変更しました`); }
+  else if (t.id === 'set-goal-date') { state.goalDate = t.value; saveState(false); render(); showToast('学習完了目標日を保存しました'); }
+  else if (t.id === 'set-date') { state.examDate = t.value; saveState(false); render(); showToast('試験本番日を保存しました'); }
+  else if (t.id === 'vocab-grade') {
     ui.vocabGrade = t.value;
     const box = document.getElementById('vocab-list');
-    if (box) box.innerHTML = renderVocabItems();
-    else render();
+    if (box) box.innerHTML = renderVocabItems(); else render();
   } else if (t.id === 'restore-file' && t.files && t.files[0]) {
     const reader = new FileReader();
     reader.onload = () => {
-      try {
-        state = mergeSafe(JSON.parse(String(reader.result || '')));
-        saveState(true); render(); showToast('バックアップから復元しました');
-      } catch {
-        showToast('無効なバックアップファイルです');
-      }
+      try { state = mergeSafe(JSON.parse(String(reader.result || ''))); saveState(true); render(); showToast('バックアップから復元しました'); }
+      catch { showToast('無効なバックアップファイルです'); }
     };
     reader.readAsText(t.files[0]);
   }
@@ -1933,18 +1777,25 @@ document.addEventListener('input', (ev) => {
 
 document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' && ev.target.dataset && ev.target.dataset.wrLid) {
-    ev.preventDefault();
-    submitWriting(ev.target.dataset.wrLid, Number(ev.target.dataset.wrQi));
+    ev.preventDefault(); submitWriting(ev.target.dataset.wrLid, Number(ev.target.dataset.wrQi));
   }
 });
 
+// grammar.html / reading.html から戻った際に速度・カナ設定とカレンダー学習日を自動再同期
 window.addEventListener('pageshow', () => {
+  let dirty = false;
   const synced = loadSharedPrefs();
   if (synced.rate !== ui.rate || synced.showKana !== ui.showKana) {
-    ui.rate = synced.rate;
-    ui.showKana = synced.showKana;
-    render();
+    ui.rate = synced.rate; ui.showKana = synced.showKana; dirty = true;
   }
+  try {
+    const latest = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (latest && Array.isArray(latest.studyDates)) {
+      const merged = [...new Set([...state.studyDates, ...latest.studyDates.map(String)])];
+      if (merged.length !== state.studyDates.length) { state.studyDates = merged; dirty = true; }
+    }
+  } catch {}
+  if (dirty) render();
 });
 
 render();
