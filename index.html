@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="仏検ノート">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>仏検ノート v5.0</title>
+<title>仏検ノート v5.1</title>
 <style>
 :root {
   --blue: #2563eb;
@@ -266,7 +266,7 @@ input[type="date"].input { display: flex; align-items: center; min-height: 44px;
 'use strict';
 
 /* =========================================================
-   1. CONFIG & MINIMAL STARTER (v5.0 講義⇒演習モデル対応)
+   1. CONFIG & MINIMAL STARTER (v5.1 Audreyプレミアム対応)
    ========================================================= */
 const STORAGE_KEY = 'futsuken_study_app_v1';
 const PREFS_KEY = 'futsuken_ui_prefs_v1';
@@ -443,13 +443,18 @@ function loadSharedPrefs() {
     const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
     return {
       rate: RATES.includes(Number(p.rate)) ? Number(p.rate) : 1.0,
-      showKana: typeof p.showKana === 'boolean' ? p.showKana : true
+      showKana: typeof p.showKana === 'boolean' ? p.showKana : true,
+      voiceURI: typeof p.voiceURI === 'string' ? p.voiceURI : ''
     };
-  } catch { return { rate: 1.0, showKana: true }; }
+  } catch { return { rate: 1.0, showKana: true, voiceURI: '' }; }
 }
 
 function saveSharedPrefs() {
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ rate: ui.rate, showKana: ui.showKana })); } catch {}
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({
+      rate: ui.rate, showKana: ui.showKana, voiceURI: ui.voiceURI
+    }));
+  } catch {}
 }
 
 let state = (() => {
@@ -520,6 +525,7 @@ const ui = {
   hintOpened: {},
   showKana: initPrefs.showKana,
   rate: initPrefs.rate,
+  voiceURI: initPrefs.voiceURI,
   earMode: 'radio',       // radio | drill
   radioSource: 'latest',  // latest | weak
   radioSlowRate: 0.5,
@@ -638,26 +644,48 @@ function showToast(msg) {
 }
 
 /* =========================================================
-   4. SPEECH ENGINE & SANDWICH RADIO (0.5x対応・iOS対策)
+   4. SPEECH ENGINE (Audrey プレミアム最優先 + 手動選択対応)
    ========================================================= */
 let playToken = 0;
-let cachedVoices = { fr: null, ja: null };
+let cachedVoices = { fr: null, ja: null, frList: [] };
+
+const voiceTag = (v) => `${v.name || ''} ${v.voiceURI || ''}`;
 
 function pickVoices() {
   if (!('speechSynthesis' in window)) return;
   const list = speechSynthesis.getVoices();
   if (!list.length) return;
+
   const frList = list.filter(v => /^fr(-|_)?/i.test(v.lang));
+  cachedVoices.frList = frList;
+
+  const manual = ui.voiceURI
+    ? frList.find(v => v.voiceURI === ui.voiceURI || v.name === ui.voiceURI)
+    : null;
+
   cachedVoices.fr =
-    frList.find(v => /premium|enhanced/i.test(v.name) && /fr-FR/i.test(v.lang)) ||
-    frList.find(v => /thomas|audrey|am[eé]lie|aurelie/i.test(v.name)) ||
-    frList.find(v => /fr-FR/i.test(v.lang)) || frList[0] || null;
+    manual ||
+    frList.find(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v))) ||
+    frList.find(v => /audrey/i.test(voiceTag(v)) && /enhanced|拡張/i.test(voiceTag(v))) ||
+    frList.find(v => /audrey/i.test(voiceTag(v))) ||
+    frList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v)) && /fr-FR/i.test(v.lang)) ||
+    frList.find(v => /fr-FR/i.test(v.lang)) ||
+    frList[0] || null;
+
   const jaList = list.filter(v => /^ja/i.test(v.lang));
   cachedVoices.ja =
-    jaList.find(v => /premium|enhanced/i.test(v.name)) ||
-    jaList.find(v => /kyoko|o-ren|hattori/i.test(v.name)) || jaList[0] || null;
+    jaList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v))) ||
+    jaList.find(v => /kyoko|o-ren|hattori/i.test(v.name)) ||
+    jaList[0] || null;
 }
-if ('speechSynthesis' in window) { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+
+if ('speechSynthesis' in window) {
+  pickVoices();
+  speechSynthesis.onvoiceschanged = () => {
+    pickVoices();
+    if (ui.tab === 'settings' && document.activeElement?.id !== 'import-json') render();
+  };
+}
 
 const waitMs = (ms) => new Promise(r => setTimeout(r, ms));
 function stopAllSpeech() {
@@ -679,7 +707,7 @@ async function speakOnce(text, lang = 'fr-FR', rate = 1.0, token = playToken) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang; u.rate = rate;
     const v = lang.startsWith('fr') ? cachedVoices.fr : cachedVoices.ja;
-    if (v) u.voice = v;
+    if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
     u.onend = done; u.onerror = done;
     const maxMs = Math.max(5000, Math.min(35000, Math.round((text.length * 170) / Math.max(0.45, rate)) + 3000));
     const watchdog = setTimeout(() => { try { speechSynthesis.cancel(); } catch {} done(); }, maxMs);
@@ -1100,7 +1128,7 @@ function viewLessons() {
         <div style="min-width:0;flex:1;">
           <div class="row" style="margin-bottom:3px;">
             <span class="badge ${ls.type === 'weekly' ? 'badge-warn' : 'badge-blue'}">${esc(ls.code)}</span>
-            <span class="badge badge-gray" style="background:#f1f5f9;color:var(--muted);">${sc.total}問</span>
+            <span class="badge" style="background:#f1f5f9;color:var(--muted);">${sc.total}問</span>
             ${done ? `<span class="badge badge-ok">完了 ${sc.correct}/${sc.total}</span>` : sc.answered ? `<span class="badge badge-blue">途中 ${sc.answered}/${sc.total}</span>` : ''}
             ${wCnt ? `<span class="badge badge-ng">弱点 ${wCnt}</span>` : ''}
           </div>
@@ -1522,7 +1550,11 @@ function viewVocab() {
 }
 
 function viewSettings() {
+  pickVoices();
   const sch = getScheduleInfo();
+  const curVoice = cachedVoices.fr;
+  const curVoiceLabel = curVoice ? `${curVoice.name} (${curVoice.lang})` : '未取得（テスト再生か再取得を押してください）';
+
   return `
     <div class="card">
       <div class="card-title">目標級・スケジュール設定</div>
@@ -1541,6 +1573,26 @@ function viewSettings() {
         <input class="input" id="set-date" type="date" value="${esc(state.examDate)}">
       </div>
       ${sch.reviewDays !== null ? `<div class="muted" style="margin-top:8px;">${sch.reviewDays > 0 ? `✓ 目標日〜試験本番まで <strong>${sch.reviewDays}日間</strong> の総復習期間を確保できます。` : '⚠ 学習完了目標日は試験本番日より前に設定するのがおすすめです。'}</div>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="card-title">読み上げ音声設定（フランス語）</div>
+      <div class="field">
+        <label class="field-label" for="set-voice">使用する音声（初期値：Audrey プレミアム最優先）</label>
+        <select class="select" id="set-voice">
+          <option value="" ${!ui.voiceURI ? 'selected' : ''}>自動（Audrey プレミアム最優先）</option>
+          ${cachedVoices.frList.map(v => {
+            const val = v.voiceURI || v.name;
+            const sel = ui.voiceURI === val || ui.voiceURI === v.name;
+            return `<option value="${esc(val)}" ${sel ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`;
+          }).join('')}
+        </select>
+      </div>
+      <div class="muted" style="margin-bottom:8px;">現在の適用音声：<strong>${esc(curVoiceLabel)}</strong></div>
+      <div class="grid-2">
+        <button class="btn btn-soft btn-sm" data-act="test-voice">🔊 音声をテスト</button>
+        <button class="btn btn-sm" data-act="refresh-voices">🔄 音声一覧を再取得</button>
+      </div>
     </div>
 
     <div class="card">
@@ -1615,6 +1667,19 @@ document.addEventListener('click', async (ev) => {
   }
   if (act === 'say') { const item = audioBank[Number(el.dataset.sayIdx)]; if (item) speakSingle(item.text, item.lang, ui.rate); return; }
   if (act === 'say-word') { const w = getDerived().words[Number(el.dataset.widx)]; if (w) speakSingle(w.fr, 'fr-FR', ui.rate); return; }
+  if (act === 'test-voice') {
+    pickVoices();
+    const label = cachedVoices.fr ? cachedVoices.fr.name : '既定音声';
+    showToast(`テスト再生：${label}`);
+    await speakSingle("Bonjour ! Je m'appelle Audrey. Bon voyage et bon courage !", 'fr-FR', ui.rate);
+    if (ui.tab === 'settings') render();
+    return;
+  }
+  if (act === 'refresh-voices') {
+    pickVoices(); render();
+    showToast(`フランス語音声を ${cachedVoices.frList.length} 件検出しました`);
+    return;
+  }
   if (act === 'toggle-rate') {
     ui.rate = RATES[(RATES.indexOf(ui.rate) + 1) % RATES.length];
     saveSharedPrefs(); render(); showToast(`読み上げ速度：${fmtRate(ui.rate)}`); return;
@@ -1753,6 +1818,13 @@ document.addEventListener('change', (ev) => {
   if (t.id === 'set-grade') { state.targetGrade = ui.lessonGrade = t.value; saveState(false); render(); showToast(`目標を${t.value}に変更しました`); }
   else if (t.id === 'set-goal-date') { state.goalDate = t.value; saveState(false); render(); showToast('学習完了目標日を保存しました'); }
   else if (t.id === 'set-date') { state.examDate = t.value; saveState(false); render(); showToast('試験本番日を保存しました'); }
+  else if (t.id === 'set-voice') {
+    ui.voiceURI = t.value;
+    saveSharedPrefs();
+    pickVoices();
+    render();
+    showToast(cachedVoices.fr ? `音声を ${cachedVoices.fr.name} に変更しました` : '音声設定を保存しました');
+  }
   else if (t.id === 'vocab-grade') {
     ui.vocabGrade = t.value;
     const box = document.getElementById('vocab-list');
@@ -1781,12 +1853,13 @@ document.addEventListener('keydown', (ev) => {
   }
 });
 
-// grammar.html / reading.html から戻った際に速度・カナ設定とカレンダー学習日を自動再同期
+// grammar.html / reading.html から戻った際に速度・カナ・音声設定とカレンダー学習日を自動再同期
 window.addEventListener('pageshow', () => {
   let dirty = false;
   const synced = loadSharedPrefs();
-  if (synced.rate !== ui.rate || synced.showKana !== ui.showKana) {
-    ui.rate = synced.rate; ui.showKana = synced.showKana; dirty = true;
+  if (synced.rate !== ui.rate || synced.showKana !== ui.showKana || synced.voiceURI !== ui.voiceURI) {
+    ui.rate = synced.rate; ui.showKana = synced.showKana; ui.voiceURI = synced.voiceURI;
+    pickVoices(); dirty = true;
   }
   try {
     const latest = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
