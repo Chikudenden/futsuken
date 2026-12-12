@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="仏検文法図鑑">
 <meta name="theme-color" content="#ffffff">
-<title>仏検 文法図鑑</title>
+<link rel="apple-touch-icon" href="./icon.png">
+<title>仏検 文法図鑑 v2.0</title>
 <style>
 :root {
   --blue: #2563eb;
@@ -19,6 +21,8 @@
   --border: #e2e8f0;
   --ok: #16a34a;
   --ok-soft: #f0fdf4;
+  --ng: #dc2626;
+  --ng-soft: #fef2f2;
   --warn: #d97706;
   --warn-soft: #fffbeb;
   --radius: 14px;
@@ -26,44 +30,29 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
-  margin: 0; padding: 0;
-  background: var(--bg); color: var(--text);
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
-  line-height: 1.55; font-size: 15px;
+  line-height: 1.6; font-size: 15px; font-variant-numeric: tabular-nums;
 }
 input, textarea, select, button { font-family: inherit; }
 input, textarea, select { font-size: 16px; }
 
-/* 固定ヘッダー */
 .app-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  padding: env(safe-area-inset-top) 14px 0;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border); padding: env(safe-area-inset-top) 14px 0;
 }
 .header-inner {
-  max-width: 760px; margin: 0 auto; height: var(--header-h);
+  max-width: 740px; margin: 0 auto; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.back-link {
-  display: inline-flex; align-items: center; gap: 4px;
-  color: var(--blue); text-decoration: none; font-size: 13.5px; font-weight: 700;
-  padding: 6px 4px; white-space: nowrap;
-}
-.app-title { font-size: 15.5px; font-weight: 800; color: var(--text); text-align: center; flex: 1; }
-.icon-btn {
-  background: none; border: none; padding: 6px 4px;
-  font-size: 18px; color: var(--muted); cursor: pointer; line-height: 1;
-}
+.app-title { font-size: 16px; font-weight: 800; color: var(--blue); white-space: nowrap; }
 
-/* メイン */
 .app-main {
-  max-width: 760px; margin: 0 auto;
-  padding: calc(var(--header-h) + env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 32px);
+  max-width: 740px; margin: 0 auto;
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 36px);
 }
 
-/* 共通部品 */
 .card {
   background: var(--card); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
@@ -71,127 +60,95 @@ input, textarea, select { font-size: 16px; }
 .card-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .muted { color: var(--muted); font-size: 13px; }
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--card); color: var(--text); font-size: 14px; font-weight: 600;
-  cursor: pointer; transition: opacity .15s;
+  line-height: 1.2; white-space: nowrap; flex-shrink: 0; cursor: pointer; text-decoration: none;
 }
-.btn:active { opacity: .7; }
+.btn:active { opacity: .72; }
 .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn-soft { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue-dark); }
-.btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
-.btn-block { width: 100%; }
+.btn-danger { background: var(--ng-soft); border-color: #fecaca; color: var(--ng); }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn-block { width: 100%; display: flex; }
 
-.input, .textarea, .select {
-  width: 100%; padding: 9px 12px; border: 1px solid var(--border);
-  border-radius: 10px; background: #fff; color: var(--text);
-}
-.textarea { min-height: 130px; resize: vertical; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; }
-
-.pill-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }
+.pill-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
 .pill-bar::-webkit-scrollbar { display: none; }
 .pill {
-  flex: 0 0 auto; padding: 6px 11px; border-radius: 999px;
+  flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--card); color: var(--muted);
-  font-size: 12.5px; font-weight: 600; cursor: pointer;
+  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
 }
 .pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-.pill.cat.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-dark); }
 
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
 .badge-blue { background: var(--blue-soft); color: var(--blue-dark); }
 .badge-ok { background: var(--ok-soft); color: var(--ok); }
 .badge-warn { background: var(--warn-soft); color: var(--warn); }
-.badge-gray { background: #f1f5f9; color: var(--muted); }
 
-/* 辞書エントリ */
-.entry-card { padding: 0; overflow: hidden; }
-.entry-head {
-  width: 100%; text-align: left; background: #fff; border: none;
-  padding: 13px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-  cursor: pointer;
+.field { margin-bottom: 10px; }
+.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.input, .textarea, .select {
+  display: block; width: 100%; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text);
+  -webkit-appearance: none; appearance: none;
 }
-.entry-title { font-size: 15.5px; font-weight: 700; color: var(--text); margin-top: 3px; }
-.entry-summary { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.entry-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.pin-btn {
-  background: none; border: none; font-size: 18px; padding: 4px; cursor: pointer;
-  color: #cbd5e1; line-height: 1;
+.select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
 }
-.pin-btn.pinned { color: #f59e0b; }
-.chev { color: var(--muted); font-size: 14px; transition: transform .15s; display: inline-block; padding: 4px; }
-.entry-card.open .chev { transform: rotate(180deg); }
-.entry-body { border-top: 1px solid var(--border); padding: 12px 14px 14px; background: #fcfdff; }
+.textarea { min-height: 130px; resize: vertical; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; }
 
-/* 横スクロール＋1列目固定テーブル */
-.tbl-wrap {
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--border); border-radius: 10px;
-  background: #fff; margin: 10px 0 12px;
+/* 一覧カード */
+.g-item {
+  width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px; border-radius: 12px; border: 1px solid var(--border); background: #fff; margin-bottom: 8px; cursor: pointer;
 }
-.tbl-cap {
-  font-size: 12.5px; font-weight: 700; color: var(--blue-dark);
-  background: var(--blue-soft); padding: 6px 10px; border-bottom: 1px solid #dbeafe;
-}
-table.g-table {
-  width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 100%;
-}
-table.g-table th, table.g-table td {
-  padding: 8px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid #f1f5f9;
-  text-align: left; vertical-align: top; white-space: nowrap;
-}
-table.g-table tr:last-child td { border-bottom: none; }
-table.g-table th {
-  background: #f8fafc; font-weight: 700; font-size: 12px; color: var(--muted);
-}
-table.g-table th:first-child, table.g-table td:first-child {
-  position: sticky; left: 0; z-index: 2;
-  background: #f8fafc; font-weight: 700; color: var(--text);
-  border-right: 1px solid var(--border);
-}
-table.g-table th:first-child { z-index: 3; }
+.g-summary { font-size: 13px; color: var(--muted); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* セル内タップ読み上げ */
+/* 詳細ビュー・表・例文 */
+.core-box {
+  background: var(--blue-soft); border-left: 4px solid var(--blue);
+  border-radius: 0 10px 10px 0; padding: 10px 12px; font-size: 14.5px; margin-bottom: 10px;
+}
+.point-list { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; }
+.point-list li { margin-bottom: 6px; }
+.pitfall-box {
+  background: var(--warn-soft); border: 1px solid #fde68a; color: #92400e;
+  border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
+}
+
+.tbl-title { font-size: 13.5px; font-weight: 700; color: var(--blue-dark); margin: 12px 0 6px; }
+.tbl-title:first-child { margin-top: 0; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+.g-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+.g-tbl th, .g-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.g-tbl tr:last-child td { border-bottom: none; }
+.g-tbl th { background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .cell-say {
-  display: inline-flex; flex-direction: column; align-items: flex-start;
-  background: none; border: none; padding: 0; text-align: left; cursor: pointer;
-  color: inherit; font-size: inherit;
+  cursor: pointer; transition: background .12s; border-radius: 6px;
 }
-.cell-say:active { opacity: .6; }
-.cell-fr { font-weight: 700; color: var(--text); }
-.cell-say .cell-fr::after { content: " 🔊"; font-size: 11px; color: var(--blue); opacity: .75; }
-.cell-kana { font-size: 11.5px; color: var(--blue-dark); font-weight: 500; }
-.cell-sub { font-size: 11.5px; color: var(--muted); }
+.cell-say:active { background: var(--blue-soft); }
+.cell-say-ico { font-size: 11px; color: var(--blue); margin-left: 4px; opacity: .7; }
 
-/* 例文・ポイント */
-.sec-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 12px 0 6px; }
-.ex-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 10px; background: #fff; border: 1px solid var(--border);
-  border-radius: 10px; margin-bottom: 6px;
-}
-.fr-text { font-size: 15px; font-weight: 700; color: var(--text); }
-.kana-text { font-size: 12px; color: var(--blue-dark); margin-top: 1px; }
-.pt-list { margin: 0; padding-left: 18px; font-size: 13.5px; }
-.pt-list li { margin-bottom: 4px; }
+.ex-row { padding: 10px 0; border-top: 1px solid var(--border); }
+.ex-row:first-child { border-top: none; padding-top: 0; }
+.fr-text { font-size: 16px; font-weight: 700; color: var(--text); }
+.kana-text { font-size: 12.5px; color: var(--blue-dark); margin-top: 2px; }
 
-/* パック状態 */
-.pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 6px; margin: 8px 0 10px; }
-.pack-chip {
-  padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--bg); font-size: 12px;
-}
+.alert-ok { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--ok-soft); border: 1px solid #bbf7d0; color: var(--ok); font-size: 13.5px; font-weight: 600; }
+.alert-ng { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--ng-soft); border: 1px solid #fecaca; color: var(--ng); font-size: 13.5px; font-weight: 600; }
 
-/* トースト */
 .toast {
   position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px);
   transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
   background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
-  font-size: 13px; font-weight: 600; z-index: 60; transition: all .2s; max-width: 90vw; text-align: center;
+  font-size: 13px; font-weight: 600; z-index: 50; transition: all .2s; max-width: 90vw; text-align: center;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -200,35 +157,15 @@ table.g-table th:first-child { z-index: 3; }
 
 <header class="app-header">
   <div class="header-inner">
-    <a id="back-link" class="back-link" href="./">← 学習ノート</a>
-    <div class="app-title">仏検 文法図鑑</div>
-    <button class="icon-btn" data-act="toggle-settings" aria-label="データ管理・設定">⚙</button>
+    <div class="row" style="gap:6px;">
+      <a id="back-link" class="btn btn-sm" href="./index.html">← ノート</a>
+      <div class="app-title">仏検 文法図鑑</div>
+    </div>
+    <button class="btn btn-sm" data-act="go-settings" aria-label="設定を開く">⚙ 設定</button>
   </div>
 </header>
 
-<main class="app-main">
-  <div id="view-browse">
-    <div class="card" style="padding:12px;">
-      <div class="row" style="margin-bottom:8px;">
-        <input id="search-input" class="input" type="search" placeholder="検索（例：depuis / 否定 / 過去分詞 / 冠詞 / 楽器）" style="flex:1;">
-      </div>
-      <div class="between">
-        <div class="muted" id="hit-count">読込中...</div>
-        <div class="row">
-          <button class="btn btn-sm" id="btn-kana" data-act="toggle-kana">カナ ON</button>
-          <button class="btn btn-sm" id="btn-rate" data-act="toggle-rate">速度 1.0x</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="grade-bar" class="pill-bar"></div>
-    <div id="cat-bar" class="pill-bar"></div>
-    <div id="entry-list"></div>
-  </div>
-
-  <div id="view-settings" style="display:none;"></div>
-</main>
-
+<main id="app" class="app-main"></main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -236,893 +173,658 @@ table.g-table th:first-child { z-index: 3; }
 'use strict';
 
 /* =========================================================
-   1. CONFIG & PACK MANIFEST (全7級・6カテゴリ共通設計)
+   1. CONFIG, SHARED KEYS & STARTER ENTRIES (v2.0)
    ========================================================= */
-const GRAMMAR_KEY = 'futsuken_grammar_v1';
-const STUDY_KEY = 'futsuken_study_app_v1';
+const GRAMMAR_STORAGE_KEY = 'futsuken_grammar_app_v1';
 const PREFS_KEY = 'futsuken_ui_prefs_v1';
-
-const GRADES = ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'];
-const CATEGORIES = [
-  '発音・綴り',
-  '冠詞・名詞・形容詞',
-  '動詞・時制',
-  '代名詞',
-  '前置詞・副詞・接続詞',
-  '文構造・表現'
-];
-const PACK_FILES = [
-  { grade: '5級', file: 'grammar_g5.json' },
-  { grade: '4級', file: 'grammar_g4.json' },
-  { grade: '3級', file: 'grammar_g3.json' },
-  { grade: '準2級', file: 'grammar_g2p.json' },
-  { grade: '2級', file: 'grammar_g2.json' },
-  { grade: '準1級', file: 'grammar_g1p.json' },
-  { grade: '1級', file: 'grammar_g1.json' }
-];
+const GRADES = ['5級', '4級', '3級', '準2級', '2級'];
 const RATES = [1.0, 0.75, 0.5];
+const AUTO_FILES = [
+  { file: 'grammar_g5.json', grade: '5級' },
+  { file: 'grammar_g4.json', grade: '4級' },
+  { file: 'grammar_g3.json', grade: '3級' }
+];
 
-/* パック未配置時でも動作確認できる最小サンプル（g5_articles取込時に自動上書き） */
-const FALLBACK_SAMPLE = [
+const STARTER_ENTRIES = [
   {
-    id: 'g5_articles',
+    id: 'starter_g5_articles',
     grade: '5級',
-    category: '冠詞・名詞・形容詞',
-    title: '冠詞と縮約冠詞（サンプル）',
-    summary: '不定・定・部分冠詞の基本表。同フォルダに grammar_g5.json / grammar_g4.json を置くか、右上⚙から貼り付けて全項目を追加できます。',
-    keywords: ['冠詞', 'un', 'une', 'des', 'le', 'la', 'les', 'du', 'au', '否定', 'de'],
+    category: '冠詞・名詞',
+    title: '冠詞一覧（不定冠詞・定冠詞・縮約・部分冠詞）',
+    summary: 'フランス語の名詞には原則として性・数に応じた冠詞を付けます。前置詞 à / de と定冠詞 le / les が並ぶと縮約が起きます。',
+    points: [
+      '初めて登場する数えられる名詞には不定冠詞（un / une / des）。',
+      '特定のもの・好悪の動詞（aimer等）の後ろの総称には定冠詞（le / la / l\' / les）。',
+      'à + le → au、à + les → aux、de + le → du、de + les → des と必ず縮約する。',
+      '否定文（êtreを除く）の直接目的語では、不定冠詞と部分冠詞はすべて de (d\') に変わる。'
+    ],
     tables: [
       {
-        caption: '基本冠詞の一覧表（セルをタップで読み上げ）',
-        headers: ['種類', '男性単数', '女性単数', '母音前', '複数'],
+        title: '冠詞と縮約の早見表',
+        headers: ['種類', '男性単数', '女性単数', '母音・無音h前', '複数'],
         rows: [
-          ['不定冠詞', 'un / アン', 'une / ユヌ', '—', 'des / デ'],
-          ['定冠詞', 'le / ル', 'la / ラ', "l' / ル", 'les / レ'],
-          ['部分冠詞', 'du / デュ', 'de la / ドゥ ラ', "de l' / ドゥ ル", '—']
+          ['不定冠詞', 'un', 'une', 'un / une', 'des'],
+          ['定冠詞', 'le', 'la', 'l\'', 'les'],
+          ['部分冠詞', 'du', 'de la', 'de l\'', '（des）'],
+          ['à ＋ 定冠詞', 'au', 'à la', 'à l\'', 'aux'],
+          ['de ＋ 定冠詞', 'du', 'de la', 'de l\'', 'des']
         ]
       }
     ],
     examples: [
-      { fr: "Je bois de l'eau.", kana: 'ジュ ボワ ドゥ ロー', ja: '私は水を飲みます。', note: 'eauは母音始まりの女性名詞' },
-      { fr: 'Je ne mange pas de pain.', kana: 'ジュ ヌ マンジュ パ ドゥ パン', ja: '私はパンを食べません。', note: '否定文の直接目的語は de に変化' }
+      { fr: 'Je vais au musée avec des amis.', kana: 'ジュ ヴェ オ ミュゼ アヴェック デ ザミ', ja: '私は友人たちと美術館へ行きます。', note: 'à + le musée → au musée' },
+      { fr: 'Je ne bois pas de café.', kana: 'ジュ ヌ ボワ パ ドゥ カフェ', ja: '私はコーヒーを飲みません。', note: '否定文で部分冠詞 du → de' }
     ],
+    pitfall: 'être の否定（Ce n\'est pas un stylo.）と定冠詞（Je n\'aime pas le café.）は否定文でも de に変わりません。'
+  },
+  {
+    id: 'starter_g5_etre_avoir',
+    grade: '5級',
+    category: '動詞活用',
+    title: '最重要動詞（être / avoir / aller / faire）現在形',
+    summary: '5級〜4級のあらゆる文の土台になる4大不規則動詞です。3人称複数（ils / elles）はすべて -ont で揃います。',
     points: [
-      '否定文（ne ... pas）の直接目的語では、不定冠詞（un/une/des）と部分冠詞（du/de la/de l\'）は原則 de (d\') に変わります（êtreの補語を除く）。'
+      '年齢・空腹・喉の渇き・寒暑（人の体感）は être ではなく avoir を使う。',
+      'faire の vous 形は唯一の超頻出例外「vous faites」（× faisez）。',
+      'ils sont（イル ソン）と ils ont（イ ルゾン）はリエゾンの濁音 [z] の有無で聞き分ける。'
     ],
-    source: 'sample'
+    tables: [
+      {
+        title: '4大基本動詞の直説法現在形',
+        headers: ['主語', 'être', 'avoir', 'aller', 'faire'],
+        rows: [
+          ['je / j\'', 'je suis', 'j\'ai', 'je vais', 'je fais'],
+          ['tu', 'tu es', 'tu as', 'tu vas', 'tu fais'],
+          ['il / elle', 'il est', 'il a', 'il va', 'il fait'],
+          ['nous', 'nous sommes', 'nous avons', 'nous allons', 'nous faisons'],
+          ['vous', 'vous êtes', 'vous avez', 'vous allez', 'vous faites'],
+          ['ils / elles', 'ils sont', 'ils ont', 'ils vont', 'ils font']
+        ]
+      }
+    ],
+    examples: [
+      { fr: "J'ai vingt ans et je suis étudiant.", kana: 'ジェ ヴァン タン エ ジュ スュイ ゼテュディアン', ja: '私は20歳で、学生です。', note: '年齢は avoir、身分は être＋無冠詞' },
+      { fr: "Qu'est-ce que vous faites le dimanche ?", kana: 'ケスク ヴ フェット ル ディマンシュ？', ja: '日曜日に何をしていますか？', note: 'vous faites に注意' }
+    ],
+    pitfall: 'nous faisons の発音は「フェゾン」ではなく「フゾン」と読む点に注意しましょう。'
   }
 ];
 
 /* =========================================================
-   2. STORAGE, LINKED STUDY DATA & SHARED UI PREFS
+   2. STATE, STORAGE & SHARED PREFS
    ========================================================= */
-function readJSON(key, fallback) {
+function loadPrefs() {
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch { return fallback; }
-}
-
-function writeJSON(key, val) {
-  try {
-    localStorage.setItem(key, JSON.stringify(val));
-    return true;
-  } catch { return false; }
-}
-
-function normalizeEntry(raw, idx = 0, source = 'manual') {
-  if (!raw || typeof raw !== 'object') return null;
-  const grade = GRADES.includes(raw.grade) ? raw.grade : '4級';
-  const category = CATEGORIES.includes(raw.category) ? raw.category : '文構造・表現';
-  const title = String(raw.title || '無題の文法項目').trim();
-  const id = String(raw.id || `${grade}_${idx}_${title}`).trim();
-  const tables = Array.isArray(raw.tables) ? raw.tables.filter(t => t && Array.isArray(t.rows)).map(t => ({
-    caption: String(t.caption || ''),
-    headers: Array.isArray(t.headers) ? t.headers.map(String) : [],
-    rows: t.rows.filter(Array.isArray)
-  })) : [];
-  const examples = Array.isArray(raw.examples) ? raw.examples.filter(e => e && e.fr).map(e => ({
-    fr: String(e.fr), kana: String(e.kana || ''), ja: String(e.ja || ''), note: String(e.note || '')
-  })) : [];
-  const points = Array.isArray(raw.points) ? raw.points.map(String).filter(Boolean) : [];
-  const keywords = Array.isArray(raw.keywords) ? raw.keywords.map(String).filter(Boolean) : [];
-  return {
-    id, grade, category, title,
-    summary: String(raw.summary || ''),
-    keywords, tables, examples, points,
-    source: raw.source || source
-  };
-}
-
-function loadGrammarState() {
-  const saved = readJSON(GRAMMAR_KEY, null);
-  const base = {
-    entries: [],
-    pins: [],
-    backHref: './',
-    lastBackup: '',
-    packStatus: {} // { "5級": { loaded: true, count: 11 } }
-  };
-  if (saved && typeof saved === 'object') {
-    if (Array.isArray(saved.entries)) {
-      base.entries = saved.entries.map((e, i) => normalizeEntry(e, i, e.source || 'manual')).filter(Boolean);
-    }
-    if (Array.isArray(saved.pins)) base.pins = [...new Set(saved.pins.map(String))];
-    if (typeof saved.backHref === 'string' && saved.backHref.trim()) base.backHref = saved.backHref.trim();
-    if (typeof saved.lastBackup === 'string') base.lastBackup = saved.lastBackup;
-  }
-  return base;
-}
-
-function loadLinkedStudy() {
-  const s = readJSON(STUDY_KEY, null);
-  if (!s || typeof s !== 'object') return { targetGrade: '4級', lessonNotes: [] };
-  const targetGrade = GRADES.includes(s.targetGrade) ? s.targetGrade : '4級';
-  const lessonNotes = Array.isArray(s.lessons) ? s.lessons.filter(l => l && l.grammar).map(l => ({
-    id: `lesson_${l.id}`,
-    grade: GRADES.includes(l.grade) ? l.grade : '4級',
-    category: 'レッスン解説',
-    title: `${l.code || ''}：${l.title || ''}`,
-    summary: String(l.grammar),
-    keywords: [l.code, l.title, ...(Array.isArray(l.words) ? l.words.map(w => w.fr) : [])].filter(Boolean),
-    tables: [],
-    examples: Array.isArray(l.examples) ? l.examples.filter(e => e && e.fr).map(e => ({
-      fr: String(e.fr), kana: String(e.kana || ''), ja: String(e.ja || ''), note: String(e.note || '')
-    })) : [],
-    points: [],
-    source: 'study'
-  })) : [];
-  return { targetGrade, lessonNotes };
-}
-
-function loadSharedPrefs() {
-  const p = readJSON(PREFS_KEY, {});
-  const rate = RATES.includes(Number(p.rate)) ? Number(p.rate) : 1.0;
-  const showKana = typeof p.showKana === 'boolean' ? p.showKana : true;
-  return { rate, showKana };
-}
-
-let state = loadGrammarState();
-const linkedStudy = loadLinkedStudy();
-const prefs = loadSharedPrefs();
-
-function saveGrammarState() {
-  if (!writeJSON(GRAMMAR_KEY, {
-    entries: state.entries,
-    pins: state.pins,
-    backHref: state.backHref,
-    lastBackup: state.lastBackup
-  })) {
-    showToast('保存容量エラー：バックアップを推奨します');
-  }
+    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+    return {
+      rate: RATES.includes(Number(p.rate)) ? Number(p.rate) : 1.0,
+      showKana: typeof p.showKana === 'boolean' ? p.showKana : true,
+      voiceURI: typeof p.voiceURI === 'string' ? p.voiceURI : ''
+    };
+  } catch { return { rate: 1.0, showKana: true, voiceURI: '' }; }
 }
 
 function savePrefs() {
-  writeJSON(PREFS_KEY, { rate: prefs.rate, showKana: prefs.showKana });
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({
+      rate: ui.rate, showKana: ui.showKana, voiceURI: ui.voiceURI
+    }));
+  } catch {}
 }
 
-/* =========================================================
-   3. RUNTIME UI STATE & URL DEEP LINK PARAMS
-   ========================================================= */
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(GRAMMAR_STORAGE_KEY) || '{}');
+    return {
+      customEntries: Array.isArray(raw.customEntries) ? raw.customEntries : []
+    };
+  } catch { return { customEntries: [] }; }
+}
+
+function saveStore() {
+  try { localStorage.setItem(GRAMMAR_STORAGE_KEY, JSON.stringify(store)); }
+  catch { showToast('保存容量エラー'); }
+}
+
+function normalizeTable(t) {
+  if (!t || typeof t !== 'object' || !Array.isArray(t.rows) || !t.rows.length) return null;
+  const rows = t.rows.filter(Array.isArray).map(r => r.map(c => String(c ?? '')));
+  if (!rows.length) return null;
+  return {
+    title: String(t.title || t.caption || '').trim(),
+    headers: Array.isArray(t.headers) ? t.headers.map(h => String(h ?? '')) : [],
+    rows
+  };
+}
+
+function normalizeEntry(raw, idx = 0) {
+  if (!raw || typeof raw !== 'object' || !raw.title) return null;
+  const tables = [];
+  if (Array.isArray(raw.tables)) {
+    raw.tables.forEach(t => { const nt = normalizeTable(t); if (nt) tables.push(nt); });
+  }
+  if (raw.table) {
+    const nt = normalizeTable(raw.table);
+    if (nt) tables.push(nt);
+  }
+  const rawPts = raw.points || raw.rules || raw.steps || [];
+  const points = Array.isArray(rawPts) ? rawPts.map(String).filter(Boolean) : [];
+  const examples = Array.isArray(raw.examples) ? raw.examples.filter(e => e && e.fr).map(e => ({
+    fr: String(e.fr).trim(),
+    kana: String(e.kana || '').trim(),
+    ja: String(e.ja || '').trim(),
+    note: String(e.note || '').trim()
+  })) : [];
+  const summary = String(raw.summary || raw.core || raw.body || raw.overview || '').trim();
+  const pitfall = String(raw.pitfall || raw.tips || raw.note || raw.caution || '').trim();
+
+  if (!summary && !points.length && !tables.length && !examples.length) return null;
+
+  return {
+    id: String(raw.id || `g_${Date.now()}_${idx}`),
+    grade: GRADES.includes(raw.grade) ? raw.grade : '5級',
+    category: String(raw.category || raw.tag || '基本文法').trim(),
+    title: String(raw.title).trim(),
+    summary, points, tables, examples, pitfall
+  };
+}
+
+let store = loadStore();
+let remoteEntries = [];
+let fileStatus = {};
+const prefs = loadPrefs();
 const params = new URLSearchParams(location.search);
-const paramGrade = params.get('grade');
-const paramQuery = params.get('q') || '';
-const paramFrom = params.get('from');
 
 const ui = {
-  view: 'browse', // browse | settings
-  grade: (paramGrade === 'all' || GRADES.includes(paramGrade)) ? paramGrade : linkedStudy.targetGrade,
+  view: 'list',          // list | detail | settings
+  grade: GRADES.includes(params.get('grade')) ? params.get('grade') : '5級',
   category: 'all',
-  onlyPins: false,
-  query: paramQuery,
-  openIds: new Set(),
-  promptGrade: GRADES.includes(paramGrade) ? paramGrade : linkedStudy.targetGrade,
-  promptTopic: '',
+  query: String(params.get('q') || '').trim(),
+  activeId: null,
+  showKana: prefs.showKana,
+  rate: prefs.rate,
+  voiceURI: prefs.voiceURI,
   importMsg: '',
-  fetching: false
+  importOk: true
 };
 
-let listAudioBank = [];
+if (params.get('from')) {
+  const bl = document.getElementById('back-link');
+  if (bl) bl.href = params.get('from');
+}
+
+function getAllEntries() {
+  const map = new Map();
+  remoteEntries.forEach((e, i) => { const n = normalizeEntry(e, i); if (n) map.set(n.id, n); });
+  store.customEntries.forEach((e, i) => { const n = normalizeEntry(e, i); if (n) map.set(n.id, n); });
+  if (!map.size) {
+    STARTER_ENTRIES.forEach((e, i) => { const n = normalizeEntry(e, i); if (n) map.set(n.id, n); });
+  }
+  return [...map.values()];
+}
+
+let audioBank = [];
+const addAudio = (text) => { audioBank.push(String(text || '')); return audioBank.length - 1; };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const addAudio = (text, lang = 'fr-FR') => { listAudioBank.push({ text: String(text || ''), lang }); return listAudioBank.length - 1; };
 const fmtRate = (r) => `${r.toFixed(r === 0.75 ? 2 : 1)}x`;
-const todayStr = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
+
+function extractSpeakableFrench(cellText) {
+  const raw = String(cellText || '').trim();
+  if (!raw || /^[—\-–/]+$/.test(raw)) return '';
+  // （カタカナ読み）や（日本語補足）を除去してフランス語部分を抽出
+  const cleaned = raw.replace(/[（(][^）)]*[）)]/g, ' ').replace(/[①②③④⑤★⚠]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return '';
+  // 日本語文字が残っている場合はフランス語セルとみなさない
+  if (/[\u3040-\u30FF\u4E00-\u9FFF]/.test(cleaned)) return '';
+  if (!/[a-zA-Zéèêëàâçîïôùûüœæ]/i.test(cleaned)) return '';
+  // "mon / ton / son" のようなスラッシュ区切りは自然な間を置く
+  return cleaned.replace(/\s*\/\s*/g, ', ').replace(/^×\s*/, '');
+}
 
 let toastTimer = null;
 function showToast(msg) {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
+  el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
 /* =========================================================
-   4. SPEECH ENGINE (0.5x / 0.75x / 1.0x + iOS Safari対策)
+   3. SPEECH ENGINE (Audrey プレミアム最優先 + 共通設定同期)
    ========================================================= */
 let playToken = 0;
-let cachedVoices = { fr: null, ja: null };
+let cachedVoices = { fr: null, frList: [] };
+const voiceTag = (v) => `${v.name || ''} ${v.voiceURI || ''}`;
 
 function pickVoices() {
   if (!('speechSynthesis' in window)) return;
   const list = speechSynthesis.getVoices();
   if (!list.length) return;
   const frList = list.filter(v => /^fr(-|_)?/i.test(v.lang));
+  cachedVoices.frList = frList;
+
+  const manual = ui.voiceURI
+    ? frList.find(v => v.voiceURI === ui.voiceURI || v.name === ui.voiceURI)
+    : null;
+
   cachedVoices.fr =
-    frList.find(v => /premium|enhanced/i.test(v.name) && /fr-FR/i.test(v.lang)) ||
-    frList.find(v => /thomas|audrey|am[eé]lie|aurelie/i.test(v.name)) ||
-    frList.find(v => /fr-FR/i.test(v.lang)) || frList[0] || null;
-  const jaList = list.filter(v => /^ja/i.test(v.lang));
-  cachedVoices.ja =
-    jaList.find(v => /premium|enhanced/i.test(v.name)) ||
-    jaList.find(v => /kyoko|o-ren|hattori/i.test(v.name)) || jaList[0] || null;
+    manual ||
+    frList.find(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v))) ||
+    frList.find(v => /audrey/i.test(voiceTag(v)) && /enhanced|拡張/i.test(voiceTag(v))) ||
+    frList.find(v => /audrey/i.test(voiceTag(v))) ||
+    frList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v)) && /fr-FR/i.test(v.lang)) ||
+    frList.find(v => /fr-FR/i.test(v.lang)) ||
+    frList[0] || null;
 }
+
 if ('speechSynthesis' in window) {
   pickVoices();
-  speechSynthesis.onvoiceschanged = pickVoices;
+  speechSynthesis.onvoiceschanged = () => {
+    pickVoices();
+    if (ui.view === 'settings' && document.activeElement?.id !== 'grammar-json') render();
+  };
 }
 
 const waitMs = (ms) => new Promise(r => setTimeout(r, ms));
-
-async function speakSingle(text, lang = 'fr-FR', rate = prefs.rate) {
-  if (!text || !('speechSynthesis' in window)) return;
+function stopSpeech() {
   playToken++;
+  if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch {} }
+}
+
+async function speakText(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  stopSpeech();
   const tok = playToken;
   pickVoices();
-  try { speechSynthesis.cancel(); } catch {}
-  await waitMs(60);
+  await waitMs(50);
   if (tok !== playToken) return;
 
   await new Promise(resolve => {
     let settled = false;
-    const done = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(watchdog);
-      resolve();
-    };
+    const done = () => { if (!settled) { settled = true; clearTimeout(wd); resolve(); } };
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    u.rate = rate;
-    const v = lang.startsWith('fr') ? cachedVoices.fr : cachedVoices.ja;
-    if (v) u.voice = v;
-    u.onend = done;
-    u.onerror = done;
-    const safeRate = Math.max(0.45, rate);
-    const maxMs = Math.max(5000, Math.min(35000, Math.round((text.length * 170) / safeRate) + 3000));
-    const watchdog = setTimeout(() => {
-      try { speechSynthesis.cancel(); } catch {}
-      done();
-    }, maxMs);
+    u.lang = 'fr-FR'; u.rate = ui.rate;
+    if (cachedVoices.fr) { u.voice = cachedVoices.fr; if (cachedVoices.fr.lang) u.lang = cachedVoices.fr.lang; }
+    u.onend = done; u.onerror = done;
+    const wd = setTimeout(() => { try { speechSynthesis.cancel(); } catch {} done(); }, 20000);
     try { speechSynthesis.speak(u); } catch { done(); }
   });
 }
 
 /* =========================================================
-   5. AUTO FETCH PACKS & MANUAL JSON IMPORT
+   4. JSON IMPORT WITH WRONG-APP GUARD
    ========================================================= */
-function mergeEntries(incoming, source = 'manual', overwriteManual = false) {
-  let added = 0, updated = 0, skipped = 0;
-  // サンプル以外のデータが入ったらサンプルは外す
-  if (source !== 'sample' && incoming.length) {
-    state.entries = state.entries.filter(e => e.source !== 'sample');
-  }
-  incoming.forEach(item => {
-    const idx = state.entries.findIndex(e => e.id === item.id);
-    if (idx === -1) {
-      state.entries.push(item);
-      added++;
-    } else {
-      const existing = state.entries[idx];
-      if (source === 'pack' && existing.source === 'manual' && !overwriteManual) {
-        skipped++;
-      } else {
-        state.entries[idx] = item;
-        updated++;
-      }
-    }
-  });
-  return { added, updated, skipped };
-}
-
-async function autoFetchPacks(forceOverwrite = false) {
-  ui.fetching = true;
-  let loadedPacks = 0;
-  let totalAdded = 0, totalUpdated = 0;
-
-  // file:// 直開き時はfetchが必ず失敗するため静かにスキップ
-  if (location.protocol !== 'file:') {
-    const results = await Promise.allSettled(
-      PACK_FILES.map(async pf => {
-        const res = await fetch(`./${pf.file}`, { cache: 'no-cache' });
-        if (!res.ok) return { pf, ok: false };
-        const data = await res.json();
-        const arr = Array.isArray(data) ? data : [data];
-        const valid = arr.map((item, i) => normalizeEntry({ ...item, grade: item.grade || pf.grade }, i, 'pack')).filter(Boolean);
-        return { pf, ok: true, valid };
-      })
-    );
-
-    results.forEach(r => {
-      if (r.status === 'fulfilled' && r.value.ok) {
-        const { pf, valid } = r.value;
-        state.packStatus[pf.grade] = { loaded: true, count: valid.length, file: pf.file };
-        if (valid.length) {
-          loadedPacks++;
-          const m = mergeEntries(valid, 'pack', forceOverwrite);
-          totalAdded += m.added;
-          totalUpdated += m.updated;
-        }
-      } else if (r.status === 'fulfilled') {
-        const { pf } = r.value;
-        state.packStatus[pf.grade] = { loaded: false, count: 0, file: pf.file };
-      }
-    });
-  }
-
-  // 1件もなければ動作確認用サンプルを仮表示（保存はしない）
-  if (!state.entries.length) {
-    state.entries = FALLBACK_SAMPLE.map((e, i) => normalizeEntry(e, i, 'sample'));
-  } else if (totalAdded || totalUpdated) {
-    saveGrammarState();
-  }
-
-  ui.fetching = false;
-  return { loadedPacks, totalAdded, totalUpdated };
-}
-
 function importGrammarText(rawText) {
   const txt = String(rawText || '').trim();
   if (!txt) return { ok: false, msg: 'JSONテキストを貼り付けてください。' };
   const sArr = txt.indexOf('['), eArr = txt.lastIndexOf(']');
   const sObj = txt.indexOf('{'), eObj = txt.lastIndexOf('}');
   let jsonStr = '';
-  if (sArr !== -1 && eArr > sArr) jsonStr = txt.slice(sArr, eArr + 1);
-  else if (sObj !== -1 && eObj > sObj) jsonStr = `[${txt.slice(sObj, eObj + 1)}]`;
-  else return { ok: false, msg: 'JSON配列またはオブジェクトが見つかりません。' };
+  if (sArr !== -1 && (sObj === -1 || sArr < sObj) && eArr > sArr) jsonStr = txt.slice(sArr, eArr + 1);
+  else if (sObj !== -1 && eObj > sObj) jsonStr = txt.slice(sObj, eObj + 1);
+  else return { ok: false, msg: '有効なJSON配列またはオブジェクトが見つかりません。' };
 
   let parsed;
   try { parsed = JSON.parse(jsonStr); }
   catch (e) { return { ok: false, msg: `JSON解析エラー: ${e.message}` }; }
 
-  const arr = Array.isArray(parsed) ? parsed : [parsed];
-  const valid = arr.map((item, i) => normalizeEntry(item, i, 'manual')).filter(Boolean);
-  if (!valid.length) return { ok: false, msg: '有効な文法データが見つかりませんでした。' };
-
-  const { added, updated } = mergeEntries(valid, 'manual', true);
-  saveGrammarState();
-  return { ok: true, msg: `取り込み完了：新規 ${added}件 ／ 上書き更新 ${updated}件` };
-}
-
-function buildGrammarPrompt() {
-  const g = ui.promptGrade;
-  const topicNote = ui.promptTopic.trim()
-    ? `対象トピック：「${ui.promptTopic.trim()}」について詳しく作成してください。`
-    : `対象：仏検${g}の重要文法を辞書代わりに使える網羅性で作成してください。`;
-  return `あなたはフランス語文法辞典の編集者です。
-仏検 文法図鑑アプリ（grammar.html）にそのまま取り込める表形式の文法データを、有効なJSON配列 [...] のみで出力してください（前後の説明文は不要）。
-
-【作成条件】
-- 対象級: ${g}
-- ${topicNote}
-- カテゴリは次の6つから必ず選択: ${CATEGORIES.join(' / ')}
-- 表のセルにフランス語と発音カタカナを入れる場合は「フランス語 / カタカナ」の形式（例: "je vais / ジュ ヴェ"）にすると、タップ読み上げとカナON/OFFが自動対応します。
-- 検索性を高めるため keywords にフランス語表記・日本語の悩み表現（例: "もう〜ない", "楽器"）を豊富に入れてください。
-
-【JSONスキーマ】
-[
-  {
-    "id": "g3_imparfait",
-    "grade": "${g}",
-    "category": "動詞・時制",
-    "title": "トピック名",
-    "summary": "1〜2行の簡潔な要約",
-    "keywords": ["検索用キーワード1", "検索用キーワード2"],
-    "tables": [
-      {
-        "caption": "表のタイトル",
-        "headers": ["列1", "列2", "列3"],
-        "rows": [
-          ["見出し", "fr / カタカナ", "解説"]
-        ]
-      }
-    ],
-    "examples": [
-      { "fr": "フランス語例文", "kana": "カタカナ読み", "ja": "日本語訳", "note": "補足" }
-    ],
-    "points": ["間違いやすい重要ポイント・例外ルール"]
+  // ガード①：学習ノートバックアップ全体
+  if (!Array.isArray(parsed) && parsed && typeof parsed === 'object' && Array.isArray(parsed.lessons)) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは「学習ノート」のバックアップJSONです。学習ノートの ⚙ ＞「⬆ ファイル読み込み」から復元してください。' };
   }
-]`;
+
+  const arr = Array.isArray(parsed) ? parsed : [parsed];
+
+  // ガード②：長文リーダー用JSON（reading.html）
+  if (arr.some(x => x && (Array.isArray(x.sentences) || Array.isArray(x.vocab)))) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは「長文リーダー（reading.html）」用のJSONです。長文リーダーの ⚙ から取り込んでください。' };
+  }
+
+  // ガード③：模擬試験センター用JSON（exam.html）
+  if (arr.some(x => x && (Array.isArray(x.sections) || typeof x.writtenMin === 'number' || typeof x.passScore === 'number'))) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは「模擬試験センター（exam.html）」用のJSONです。模擬試験センターの ⚙ から取り込んでください。' };
+  }
+
+  // ガード④：学習ノート用レッスンJSON（index.html）
+  if (arr.some(x => x && (x.lecture || Array.isArray(x.questions) || (x.code && Array.isArray(x.words))))) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは「仏検 学習ノート（index.html）」用のレッスンJSONです。左上の「← ノート」から戻り、学習ノートの ⚙ で取り込んでください。' };
+  }
+
+  // ガード⑤：文法図鑑の正規化チェック
+  const valid = arr.map((x, i) => normalizeEntry(x, i)).filter(Boolean);
+  if (!valid.length) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：文法図鑑形式（title と tables / summary / points / examples）のデータが見つかりません。' };
+  }
+
+  let added = 0, updated = 0;
+  valid.forEach(ne => {
+    const idx = store.customEntries.findIndex(o => o.id === ne.id);
+    if (idx === -1) { store.customEntries.push(ne); added++; }
+    else { store.customEntries[idx] = ne; updated++; }
+  });
+  saveStore();
+  return { ok: true, msg: `取り込み完了：新規 ${added}項目 ／ 更新 ${updated}項目` };
 }
 
 /* =========================================================
-   6. CELL PARSER & SEARCH ENGINE
+   5. VIEWS
    ========================================================= */
-function parseTableCell(cell, colIdx) {
-  if (cell && typeof cell === 'object') {
-    return {
-      fr: String(cell.fr || ''),
-      kana: String(cell.kana || ''),
-      sub: String(cell.sub || cell.text || ''),
-      speakable: Boolean(cell.fr)
-    };
-  }
-  const s = String(cell ?? '').trim();
-  if (!s || s === '—' || s === '-') return { fr: '', kana: '', sub: s || '—', speakable: false };
-
-  // "fr / カタカナ" 形式（前半にラテン文字が含まれる場合）
-  if (s.includes(' / ')) {
-    const parts = s.split(' / ');
-    const left = parts[0].trim();
-    const right = parts.slice(1).join(' / ').trim();
-    if (/[A-Za-zÀ-ÿ]/.test(left) && !/[ぁ-ん一-龥]/.test(left)) {
-      return { fr: left, kana: right, sub: '', speakable: true };
-    }
-  }
-  // 1列目以外で、純粋なフランス語表記（漢字・ひらがな・カタカナを含まずラテン文字あり）
-  if (colIdx > 0 && /[A-Za-zÀ-ÿ]{2,}/.test(s) && !/[ぁ-んァ-ヶ一-龥]/.test(s)) {
-    return { fr: s, kana: '', sub: '', speakable: true };
-  }
-  return { fr: '', kana: '', sub: s, speakable: false };
-}
-
-function buildSearchBlob(e) {
-  const chunks = [e.title, e.summary, e.category, e.grade, ...e.keywords, ...e.points];
-  e.tables.forEach(t => {
-    chunks.push(t.caption, ...t.headers);
-    t.rows.forEach(r => r.forEach(c => chunks.push(typeof c === 'object' && c ? `${c.fr || ''} ${c.kana || ''} ${c.sub || ''}` : String(c))));
-  });
-  e.examples.forEach(ex => chunks.push(ex.fr, ex.kana, ex.ja, ex.note));
-  return chunks.join(' ').toLowerCase();
-}
-
-function getAllEntries() {
-  return [...state.entries, ...linkedStudy.lessonNotes];
-}
-
-function getFilteredEntries() {
-  const pinSet = new Set(state.pins);
-  const tokens = ui.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let list = getAllEntries().filter(e => {
-    if (ui.onlyPins && !pinSet.has(e.id)) return false;
+function filterEntries(all) {
+  const q = ui.query.trim().toLowerCase();
+  return all.filter(e => {
     if (ui.grade !== 'all' && e.grade !== ui.grade) return false;
     if (ui.category !== 'all' && e.category !== ui.category) return false;
-    if (tokens.length) {
-      const blob = buildSearchBlob(e);
-      if (!tokens.every(t => blob.includes(t))) return false;
-    }
-    return true;
+    if (!q) return true;
+    const hay = [
+      e.title, e.category, e.summary, e.pitfall,
+      ...e.points,
+      ...e.examples.map(ex => `${ex.fr} ${ex.ja} ${ex.kana}`),
+      ...e.tables.flatMap(t => [t.title, ...t.headers, ...t.rows.flat()])
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
   });
-  // ピン留め優先 → 級順
-  list.sort((a, b) => {
-    const pa = pinSet.has(a.id) ? 0 : 1;
-    const pb = pinSet.has(b.id) ? 0 : 1;
-    if (pa !== pb) return pa - pb;
-    const sa = a.source === 'study' ? 1 : 0;
-    const sb = b.source === 'study' ? 1 : 0;
-    if (sa !== sb) return sa - sb;
-    return GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade);
-  });
-  return list;
 }
 
-/* =========================================================
-   7. RENDERING (IMEを壊さない部分描画設計)
-   ========================================================= */
-function renderControls() {
-  const back = document.getElementById('back-link');
-  if (back) back.href = paramFrom || state.backHref || './';
-
-  const bk = document.getElementById('btn-kana');
-  if (bk) {
-    bk.textContent = `カナ ${prefs.showKana ? 'ON' : 'OFF'}`;
-    bk.classList.toggle('btn-soft', prefs.showKana);
-  }
-  const br = document.getElementById('btn-rate');
-  if (br) br.textContent = `速度 ${fmtRate(prefs.rate)}`;
-
+function renderListItems() {
   const all = getAllEntries();
-  const gradeBar = document.getElementById('grade-bar');
-  if (gradeBar) {
-    const counts = {};
-    all.forEach(e => { counts[e.grade] = (counts[e.grade] || 0) + 1; });
-    gradeBar.innerHTML = [
-      `<button class="pill ${ui.onlyPins ? 'active' : ''}" data-act="toggle-pins">★ ピン留め (${state.pins.length})</button>`,
-      `<button class="pill ${!ui.onlyPins && ui.grade === 'all' ? 'active' : ''}" data-act="set-grade" data-grade="all">全級 (${all.length})</button>`,
-      ...GRADES.map(g => `<button class="pill ${!ui.onlyPins && ui.grade === g ? 'active' : ''}" data-act="set-grade" data-grade="${esc(g)}">${esc(g)}${counts[g] ? ` (${counts[g]})` : ''}</button>`)
-    ].join('');
-  }
-
-  const catBar = document.getElementById('cat-bar');
-  if (catBar) {
-    const cats = [...CATEGORIES];
-    if (linkedStudy.lessonNotes.length) cats.push('レッスン解説');
-    catBar.innerHTML = [
-      `<button class="pill cat ${ui.category === 'all' ? 'active' : ''}" data-act="set-cat" data-cat="all">すべて</button>`,
-      ...cats.map(c => `<button class="pill cat ${ui.category === c ? 'active' : ''}" data-act="set-cat" data-cat="${esc(c)}">${esc(c)}</button>`)
-    ].join('');
-  }
-}
-
-function renderEntryDetail(e) {
-  const tablesHtml = e.tables.map(t => `
-    <div class="tbl-wrap">
-      ${t.caption ? `<div class="tbl-cap">${esc(t.caption)}</div>` : ''}
-      <table class="g-table">
-        ${t.headers.length ? `<thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}
-        <tbody>
-          ${t.rows.map(row => `<tr>${row.map((cell, ci) => {
-            const p = parseTableCell(cell, ci);
-            if (p.speakable) {
-              const idx = addAudio(p.fr, 'fr-FR');
-              return `<td><button type="button" class="cell-say" data-act="say" data-say-idx="${idx}">
-                <span class="cell-fr">${esc(p.fr)}</span>
-                ${prefs.showKana && p.kana ? `<span class="cell-kana">${esc(p.kana)}</span>` : ''}
-                ${p.sub ? `<span class="cell-sub">${esc(p.sub)}</span>` : ''}
-              </button></td>`;
-            }
-            return `<td>${esc(p.sub)}</td>`;
-          }).join('')}</tr>`).join('')}
-        </tbody>
-      </table>
-    </div>
-  `).join('');
-
-  const exHtml = e.examples.length ? `
-    <div class="sec-label">例文・音読</div>
-    ${e.examples.map(ex => {
-      const idx = addAudio(ex.fr, 'fr-FR');
-      return `
-        <div class="ex-item">
-          <div style="min-width:0;flex:1;">
-            <div class="fr-text">${esc(ex.fr)}</div>
-            ${prefs.showKana && ex.kana ? `<div class="kana-text">${esc(ex.kana)}</div>` : ''}
-            <div style="font-size:13.5px;margin-top:2px;">${esc(ex.ja)}</div>
-            ${ex.note ? `<div class="muted">${esc(ex.note)}</div>` : ''}
-          </div>
-          <button class="btn btn-sm btn-soft" data-act="say" data-say-idx="${idx}">🔊</button>
-        </div>
-      `;
-    }).join('')}
-  ` : '';
-
-  const ptsHtml = e.points.length ? `
-    <div class="sec-label">重要ポイント・例外</div>
-    <ul class="pt-list">${e.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-  ` : '';
-
-  return `<div class="entry-body">${tablesHtml}${exHtml}${ptsHtml}</div>`;
-}
-
-function renderList() {
-  listAudioBank = [];
-  const list = getFilteredEntries();
-  const pinSet = new Set(state.pins);
-  const hitEl = document.getElementById('hit-count');
-  if (hitEl) {
-    hitEl.textContent = ui.fetching ? 'パック読込中...' : `${list.length}件ヒット（タップで展開・表の仏語は音声再生）`;
-  }
-
-  // 検索結果が1〜2件だけなら自動で展開して辞書としてすぐ読めるようにする
-  if (ui.query.trim() && list.length > 0 && list.length <= 2) {
-    list.forEach(e => ui.openIds.add(e.id));
-  }
-
-  const box = document.getElementById('entry-list');
-  if (!box) return;
+  const list = filterEntries(all);
   if (!list.length) {
-    box.innerHTML = `
+    return `
       <div class="card">
         <div style="font-weight:700;margin-bottom:4px;">該当する文法項目がありません</div>
-        <div class="muted" style="margin-bottom:10px;">
-          この級のJSONパック（例：<code>grammar_g4.json</code>）が未配置か、検索語に一致していません。右上 ⚙ からJSONを貼り付けて追加できます。
-        </div>
-        <div class="row">
-          ${ui.query || ui.category !== 'all' || ui.onlyPins ? `<button class="btn btn-sm" data-act="clear-filter">条件をリセット</button>` : ''}
-          <button class="btn btn-sm btn-primary" data-act="toggle-settings">⚙ JSONを追加・管理</button>
-        </div>
+        <div class="muted" style="margin-bottom:10px;">検索語をクリアするか、⚙ 設定から文法パックJSON（<code>grammar_g5.json</code> 等）を読み込んでください。</div>
+        ${ui.query ? `<button class="btn btn-sm btn-soft" data-act="clear-search">検索をクリア</button>` : `<button class="btn btn-sm btn-primary" data-act="go-settings">⚙ JSONを取り込む</button>`}
       </div>
     `;
-    return;
   }
-
-  box.innerHTML = list.map(e => {
-    const open = ui.openIds.has(e.id);
-    const pinned = pinSet.has(e.id);
-    const badgeCls = e.source === 'study' ? 'badge-warn' : 'badge-blue';
-    return `
-      <div class="card entry-card ${open ? 'open' : ''}">
-        <div class="entry-head" data-act="toggle-entry" data-id="${esc(e.id)}" role="button" tabindex="0">
-          <div style="min-width:0;flex:1;">
-            <div class="row" style="gap:5px;">
-              <span class="badge ${badgeCls}">${esc(e.grade)}</span>
-              <span class="badge badge-gray">${esc(e.category)}</span>
-              ${e.source === 'sample' ? '<span class="badge badge-warn">サンプル</span>' : ''}
-            </div>
-            <div class="entry-title">${esc(e.title)}</div>
-            ${e.summary ? `<div class="entry-summary">${esc(e.summary)}</div>` : ''}
-          </div>
-          <div class="entry-actions">
-            <button type="button" class="pin-btn ${pinned ? 'pinned' : ''}" data-act="toggle-pin" data-id="${esc(e.id)}" aria-label="ピン留め">★</button>
-            <span class="chev">▼</span>
-          </div>
+  return list.map(e => `
+    <button class="g-item" data-act="open-entry" data-id="${esc(e.id)}">
+      <div style="min-width:0;flex:1;">
+        <div class="row" style="margin-bottom:4px;">
+          <span class="badge badge-blue">${esc(e.grade)}</span>
+          <span class="badge badge-warn">${esc(e.category)}</span>
+          ${e.tables.length ? `<span class="badge" style="background:#f1f5f9;color:var(--muted);">表 ${e.tables.length}</span>` : ''}
         </div>
-        ${open ? renderEntryDetail(e) : ''}
+        <div style="font-size:15.5px;font-weight:700;">${esc(e.title)}</div>
+        ${e.summary ? `<div class="g-summary">${esc(e.summary)}</div>` : ''}
       </div>
-    `;
-  }).join('');
+      <span style="color:var(--muted);font-size:18px;flex-shrink:0;">›</span>
+    </button>
+  `).join('');
 }
 
-function renderSettings() {
-  const box = document.getElementById('view-settings');
-  if (!box) return;
-  const countByGrade = {};
-  state.entries.filter(e => e.source !== 'sample').forEach(e => {
-    countByGrade[e.grade] = (countByGrade[e.grade] || 0) + 1;
-  });
+function viewList() {
+  const all = getAllEntries();
+  const byGrade = ui.grade === 'all' ? all : all.filter(e => e.grade === ui.grade);
+  const categories = ['all', ...new Set(byGrade.map(e => e.category))];
+  if (!categories.includes(ui.category)) ui.category = 'all';
 
-  box.innerHTML = `
-    <div class="between" style="margin-bottom:10px;">
-      <strong style="font-size:16px;">文法データ管理・設定</strong>
-      <button class="btn btn-sm btn-primary" data-act="toggle-settings">辞書へ戻る</button>
+  const gradePills = [
+    `<button class="pill ${ui.grade === 'all' ? 'active' : ''}" data-act="set-grade" data-grade="all">全級 (${all.length})</button>`,
+    ...GRADES.map(g => {
+      const cnt = all.filter(e => e.grade === g).length;
+      return `<button class="pill ${ui.grade === g ? 'active' : ''}" data-act="set-grade" data-grade="${esc(g)}">${esc(g)}${cnt ? ` (${cnt})` : ''}</button>`;
+    })
+  ].join('');
+
+  return `
+    <div class="card" style="padding:10px 12px;">
+      <div class="row">
+        <input class="input" id="g-search" type="search" value="${esc(ui.query)}" placeholder="文法名・活用・キーワードを検索..." style="flex:1;min-height:40px;padding:8px 12px;">
+        ${ui.query ? `<button class="btn btn-sm" data-act="clear-search">✕</button>` : ''}
+      </div>
     </div>
 
+    <div class="pill-bar">${gradePills}</div>
+    ${categories.length > 2 ? `
+      <div class="pill-bar">
+        ${categories.map(c => `<button class="pill ${ui.category === c ? 'active' : ''}" data-act="set-cat" data-cat="${esc(c)}">${c === 'all' ? '全カテゴリ' : esc(c)}</button>`).join('')}
+      </div>
+    ` : ''}
+
+    <div id="entry-list">${renderListItems()}</div>
+  `;
+}
+
+function viewDetail() {
+  const e = getAllEntries().find(x => x.id === ui.activeId);
+  if (!e) { ui.view = 'list'; return viewList(); }
+
+  const tablesHtml = e.tables.length ? `
     <div class="card">
-      <div class="card-title"><span>同フォルダJSONパック自動読込</span><button class="btn btn-sm btn-soft" data-act="reload-packs">🔄 再読込</button></div>
-      <p class="muted" style="margin:0 0 8px;"><code>grammar.html</code> と同じフォルダに以下のファイル名で置くと起動時に自動読込します（未配置の級は無視されます）。</p>
-      <div class="pack-grid">
-        ${PACK_FILES.map(pf => {
-          const st = state.packStatus[pf.grade];
-          const stored = countByGrade[pf.grade] || 0;
-          return `
-            <div class="pack-chip">
-              <div class="between"><strong>${esc(pf.grade)}</strong><span class="badge ${stored ? 'badge-ok' : 'badge-gray'}">${stored}件</span></div>
-              <div class="muted" style="font-size:11px;margin-top:2px;">${esc(pf.file)}</div>
-              <div style="font-size:11px;color:${st && st.loaded ? 'var(--ok)' : 'var(--muted)'};">${st ? (st.loaded ? '✓ 自動検出済' : '未配置') : (location.protocol === 'file:' ? 'ローカル直開き' : '未確認')}</div>
+      <div class="card-title">
+        <span>整理表・活用表</span>
+        <span class="muted">🔊 仏語セルをタップで再生</span>
+      </div>
+      ${e.tables.map(t => `
+        ${t.title ? `<div class="tbl-title">${esc(t.title)}</div>` : ''}
+        <div class="tbl-wrap">
+          <table class="g-tbl">
+            ${t.headers.length ? `<thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}
+            <tbody>
+              ${t.rows.map(r => `<tr>${r.map(c => {
+                const fr = extractSpeakableFrench(c);
+                if (!fr) return `<td>${esc(c)}</td>`;
+                const idx = addAudio(fr);
+                return `<td class="cell-say" data-act="say" data-idx="${idx}">${esc(c)}<span class="cell-say-ico">🔊</span></td>`;
+              }).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  const exHtml = e.examples.length ? `
+    <div class="card">
+      <div class="card-title">
+        <span>例文（音声付き）</span>
+        <div class="row">
+          <button class="btn btn-sm ${ui.showKana ? 'btn-soft' : ''}" data-act="toggle-kana">カナ ${ui.showKana ? 'ON' : 'OFF'}</button>
+          <button class="btn btn-sm" data-act="toggle-rate">速度 ${fmtRate(ui.rate)}</button>
+        </div>
+      </div>
+      ${e.examples.map(ex => {
+        const idx = addAudio(ex.fr);
+        return `
+          <div class="ex-row between">
+            <div style="min-width:0;flex:1;">
+              <div class="fr-text">${esc(ex.fr)}</div>
+              ${ui.showKana && ex.kana ? `<div class="kana-text">${esc(ex.kana)}</div>` : ''}
+              <div style="font-size:14px;margin-top:2px;">${esc(ex.ja)}</div>
+              ${ex.note ? `<div class="muted">💡 ${esc(ex.note)}</div>` : ''}
             </div>
-          `;
-        }).join('')}
+            <button class="btn btn-sm btn-soft" data-act="say" data-idx="${idx}">🔊</button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  return `
+    <div class="between" style="margin-bottom:10px;">
+      <button class="btn btn-sm" data-act="go-list">← 図鑑一覧へ</button>
+      <div class="row">
+        <button class="btn btn-sm ${ui.showKana ? 'btn-soft' : ''}" data-act="toggle-kana">カナ ${ui.showKana ? 'ON' : 'OFF'}</button>
+        <button class="btn btn-sm" data-act="toggle-rate">速度 ${fmtRate(ui.rate)}</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">手動JSON貼り付け取込（新規追加・id一致上書き）</div>
-      <p class="muted" style="margin:0 0 8px;">5級〜1級の文法JSONパックや単体トピックを貼り付けて取り込めます。同フォルダ配置なしでも運用可能です。</p>
-      <textarea id="import-json" class="textarea" placeholder="ここに文法データのJSON配列 [...] を貼り付け..."></textarea>
-      <button class="btn btn-primary btn-block" data-act="run-import" style="margin-top:8px;">📥 文法JSONを取り込む</button>
-      ${ui.importMsg ? `<div style="margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:13px;">${esc(ui.importMsg)}</div>` : ''}
+      <div class="row" style="margin-bottom:6px;">
+        <span class="badge badge-blue">${esc(e.grade)}</span>
+        <span class="badge badge-warn">${esc(e.category)}</span>
+      </div>
+      <h2 style="margin:0 0 10px;font-size:18px;">${esc(e.title)}</h2>
+      ${e.summary ? `<div class="core-box">${esc(e.summary)}</div>` : ''}
+      ${e.points.length ? `<ul class="point-list">${e.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+    </div>
+
+    ${tablesHtml}
+    ${exHtml}
+    ${e.pitfall ? `<div class="card" style="padding:0;border:none;background:transparent;"><div class="pitfall-box">⚠ <strong>試験の注意点・引っ掛け：</strong>${esc(e.pitfall)}</div></div>` : ''}
+  `;
+}
+
+function viewSettings() {
+  pickVoices();
+  const curV = cachedVoices.fr;
+  const curLabel = curV ? `${curV.name} (${curV.lang})` : '未取得（音声テストか再取得を押してください）';
+
+  return `
+    <div class="between" style="margin-bottom:10px;">
+      <button class="btn btn-sm" data-act="go-list">← 図鑑一覧へ</button>
+      <button class="btn btn-sm" data-act="reload-files">🔄 再読込</button>
     </div>
 
     <div class="card">
-      <div class="card-title">3級〜1級拡張用プロンプト生成</div>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <div>
-          <label class="muted" for="pr-grade">作成する級</label>
-          <select id="pr-grade" class="select" style="margin-top:4px;">
-            ${GRADES.map(g => `<option value="${esc(g)}" ${ui.promptGrade === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
-          </select>
+      <div class="card-title">文法パック JSON 手動貼り付け取込（誤取込ガード付）</div>
+      <p class="muted" style="margin:0 0 8px;">文法図鑑用JSON専用です。学習ノート・長文リーダー・模擬試験用のJSONを誤って貼り付けた場合は自動でブロックします。</p>
+      <textarea class="textarea" id="grammar-json" placeholder="ここに文法図鑑JSON配列を貼り付け..."></textarea>
+      <button class="btn btn-primary btn-block" style="margin-top:8px;" data-act="import-grammar">📥 文法項目を取り込む</button>
+      ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
+      ${store.customEntries.length ? `
+        <div style="margin-top:12px;">
+          <div class="muted" style="margin-bottom:6px;">端末内（手動取込）の文法項目（${store.customEntries.length}項目）</div>
+          ${store.customEntries.map(e => `
+            <div class="between" style="padding:7px 0;border-top:1px solid var(--border);">
+              <span style="font-size:13.5px;font-weight:600;">[${esc(e.grade)}] ${esc(e.title)}</span>
+              <button class="btn btn-sm btn-danger" data-act="del-custom" data-id="${esc(e.id)}">削除</button>
+            </div>
+          `).join('')}
         </div>
-        <div>
-          <label class="muted" for="pr-topic">絞り込みテーマ（任意）</label>
-          <input id="pr-topic" class="input" type="text" value="${esc(ui.promptTopic)}" placeholder="例：半過去・関係代名詞" style="margin-top:4px;">
-        </div>
-      </div>
-      <button class="btn btn-soft btn-block" data-act="copy-prompt">📋 文法JSON作成プロンプトをコピー</button>
+      ` : ''}
     </div>
 
     <div class="card">
-      <div class="card-title">学習ノート連携・バックアップ</div>
-      <div style="margin-bottom:10px;">
-        <label class="muted" for="set-back">「← 学習ノート」の戻り先ファイル名（標準：<code>./</code> または <code>index.html</code>）</label>
-        <input id="set-back" class="input" type="text" value="${esc(state.backHref)}" placeholder="./ または futsuken_study_app.html" style="margin-top:4px;">
+      <div class="card-title">読み上げ音声設定（全アプリ共通）</div>
+      <div class="field">
+        <label class="field-label" for="set-voice">使用する音声（初期値：Audrey プレミアム最優先）</label>
+        <select class="select" id="set-voice">
+          <option value="" ${!ui.voiceURI ? 'selected' : ''}>自動（Audrey プレミアム最優先）</option>
+          ${cachedVoices.frList.map(v => {
+            const val = v.voiceURI || v.name;
+            return `<option value="${esc(val)}" ${ui.voiceURI === val || ui.voiceURI === v.name ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`;
+          }).join('')}
+        </select>
       </div>
-      <div class="muted" style="margin-bottom:8px;">辞書データ最終バックアップ：${esc(state.lastBackup || '未保存')}</div>
+      <div class="muted" style="margin-bottom:8px;">現在の適用音声：<strong>${esc(curLabel)}</strong></div>
       <div class="grid-2">
-        <button class="btn" data-act="export-file">⬇ 辞書書き出し</button>
-        <button class="btn" data-act="trigger-restore">⬆ 辞書読み込み</button>
+        <button class="btn btn-soft btn-sm" data-act="test-voice">🔊 音声をテスト</button>
+        <button class="btn btn-sm" data-act="refresh-voices">🔄 音声一覧を再取得</button>
       </div>
-      <input type="file" id="restore-file" accept=".json,application/json" style="display:none;">
+    </div>
+
+    <div class="card">
+      <div class="card-title">自動検出ファイル（同フォルダ配置）</div>
+      ${AUTO_FILES.map(f => `<div class="between" style="padding:5px 0;font-size:13.5px;"><code>${esc(f.file)}</code><span class="muted">${esc(fileStatus[f.file] || '未検出')}</span></div>`).join('')}
     </div>
   `;
 }
 
-function renderAll() {
-  const b = document.getElementById('view-browse');
-  const s = document.getElementById('view-settings');
-  if (b) b.style.display = ui.view === 'browse' ? '' : 'none';
-  if (s) s.style.display = ui.view === 'settings' ? '' : 'none';
-  renderControls();
-  if (ui.view === 'browse') renderList();
-  else renderSettings();
+function render() {
+  audioBank = [];
+  const main = document.getElementById('app');
+  if (ui.view === 'list') main.innerHTML = viewList();
+  else if (ui.view === 'detail') main.innerHTML = viewDetail();
+  else main.innerHTML = viewSettings();
+}
+
+async function loadRemoteFiles() {
+  remoteEntries = [];
+  await Promise.all(AUTO_FILES.map(async ({ file }) => {
+    try {
+      const res = await fetch(`./${file}?t=${Date.now()}`);
+      if (!res.ok) { fileStatus[file] = '未配置'; return; }
+      const data = await res.json();
+      const arr = Array.isArray(data) ? data : [data];
+      const valid = arr.map((x, i) => normalizeEntry(x, i)).filter(Boolean);
+      remoteEntries.push(...valid);
+      fileStatus[file] = `✓ 自動検出済（${valid.length}項目）`;
+    } catch { fileStatus[file] = '未配置'; }
+  }));
+  // URLの ?q=... でちょうど1件に絞られた場合はそのまま詳細を開く
+  if (ui.query && ui.view === 'list' && !ui.activeId) {
+    const matched = filterEntries(getAllEntries());
+    if (matched.length === 1) { ui.activeId = matched[0].id; ui.view = 'detail'; }
+  }
+  render();
 }
 
 /* =========================================================
-   8. SINGLE EVENT DELEGATION & INIT
+   6. EVENTS, CROSS-APP SYNC & INIT
    ========================================================= */
-document.addEventListener('click', async (ev) => {
+document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-act]');
   if (!el) return;
   const act = el.dataset.act;
 
-  if (act === 'toggle-pin') {
-    ev.stopPropagation();
-    const id = el.dataset.id;
-    const i = state.pins.indexOf(id);
-    if (i === -1) state.pins.push(id); else state.pins.splice(i, 1);
-    saveGrammarState();
-    renderControls();
-    renderList();
-    return;
-  }
-  if (act === 'toggle-entry') {
-    const id = el.dataset.id;
-    if (ui.openIds.has(id)) ui.openIds.delete(id); else ui.openIds.add(id);
-    renderList();
-    return;
-  }
-  if (act === 'say') {
-    ev.stopPropagation();
-    const item = listAudioBank[Number(el.dataset.sayIdx)];
-    if (item) speakSingle(item.text, item.lang, prefs.rate);
-    return;
-  }
-  if (act === 'toggle-kana') {
-    prefs.showKana = !prefs.showKana;
-    savePrefs();
-    renderControls();
-    renderList();
-    return;
-  }
+  if (act === 'go-list') { stopSpeech(); ui.view = 'list'; ui.activeId = null; render(); window.scrollTo(0, 0); return; }
+  if (act === 'go-settings') { stopSpeech(); ui.view = 'settings'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'set-grade') { ui.grade = el.dataset.grade; ui.category = 'all'; render(); return; }
+  if (act === 'set-cat') { ui.category = el.dataset.cat; render(); return; }
+  if (act === 'clear-search') { ui.query = ''; render(); return; }
+  if (act === 'open-entry') { stopSpeech(); ui.activeId = el.dataset.id; ui.view = 'detail'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'say') { const txt = audioBank[Number(el.dataset.idx)]; if (txt) speakText(txt); return; }
   if (act === 'toggle-rate') {
-    const idx = RATES.indexOf(prefs.rate);
-    prefs.rate = RATES[(idx + 1) % RATES.length];
-    savePrefs();
-    renderControls();
-    showToast(`読み上げ速度：${fmtRate(prefs.rate)}`);
+    ui.rate = RATES[(RATES.indexOf(ui.rate) + 1) % RATES.length];
+    savePrefs(); render(); showToast(`読み上げ速度：${fmtRate(ui.rate)}`); return;
+  }
+  if (act === 'toggle-kana') { ui.showKana = !ui.showKana; savePrefs(); render(); return; }
+  if (act === 'reload-files') { loadRemoteFiles(); showToast('外部ファイルを再読込しました'); return; }
+
+  if (act === 'test-voice') {
+    pickVoices();
+    const label = cachedVoices.fr ? cachedVoices.fr.name : '既定音声';
+    showToast(`テスト再生：${label}`);
+    speakText("Bonjour ! Je suis, tu es, il est, nous sommes, vous êtes, ils sont.");
     return;
   }
-  if (act === 'toggle-pins') {
-    ui.onlyPins = !ui.onlyPins;
-    renderControls(); renderList();
+  if (act === 'refresh-voices') {
+    pickVoices(); render();
+    showToast(`フランス語音声を ${cachedVoices.frList.length} 件検出しました`);
     return;
   }
-  if (act === 'set-grade') {
-    ui.onlyPins = false;
-    ui.grade = el.dataset.grade;
-    renderControls(); renderList();
-    return;
-  }
-  if (act === 'set-cat') {
-    ui.category = el.dataset.cat;
-    renderControls(); renderList();
-    return;
-  }
-  if (act === 'clear-filter') {
-    ui.query = ''; ui.category = 'all'; ui.onlyPins = false; ui.grade = 'all';
-    const inp = document.getElementById('search-input');
-    if (inp) inp.value = '';
-    renderControls(); renderList();
-    return;
-  }
-  if (act === 'toggle-settings') {
-    ui.view = ui.view === 'browse' ? 'settings' : 'browse';
-    renderAll(); window.scrollTo(0, 0);
-    return;
-  }
-  if (act === 'reload-packs') {
-    showToast('同フォルダのJSONを確認中...');
-    const res = await autoFetchPacks(true);
-    renderAll();
-    showToast(res.loadedPacks ? `${res.loadedPacks}パック読込（新規${res.totalAdded}・更新${res.totalUpdated}）` : '配置済みのJSONパックが見つかりませんでした');
-    return;
-  }
-  if (act === 'run-import') {
-    const ta = document.getElementById('import-json');
+
+  if (act === 'import-grammar') {
+    const ta = document.getElementById('grammar-json');
     const res = importGrammarText(ta ? ta.value : '');
-    ui.importMsg = res.msg;
+    ui.importMsg = res.msg; ui.importOk = res.ok;
     if (res.ok && ta) ta.value = '';
-    renderSettings();
-    showToast(res.ok ? '文法データを取り込みました' : '取り込みに失敗しました');
+    render(); showToast(res.ok ? '文法項目を取り込みました' : '取り込みを中止しました（別データ検出）');
     return;
   }
-  if (act === 'copy-prompt') {
-    const prompt = buildGrammarPrompt();
-    try {
-      await navigator.clipboard.writeText(prompt);
-      showToast('プロンプトをコピーしました');
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = prompt; document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); ta.remove();
-      showToast('プロンプトをコピーしました');
-    }
-    return;
-  }
-  if (act === 'export-file') {
-    state.lastBackup = todayStr();
-    saveGrammarState();
-    const blob = new Blob([JSON.stringify({
-      entries: state.entries.filter(e => e.source !== 'sample'),
-      pins: state.pins,
-      backHref: state.backHref,
-      lastBackup: state.lastBackup
-    }, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `futsuken_grammar_backup_${state.lastBackup}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    renderSettings();
-    showToast('辞書データを保存しました');
-    return;
-  }
-  if (act === 'trigger-restore') {
-    const inp = document.getElementById('restore-file');
-    if (inp) inp.click();
-    return;
+  if (act === 'del-custom') {
+    store.customEntries = store.customEntries.filter(e => e.id !== el.dataset.id);
+    saveStore(); render(); showToast('削除しました'); return;
   }
 });
 
 document.addEventListener('input', (ev) => {
-  const t = ev.target;
-  if (t.id === 'search-input') {
-    ui.query = t.value;
-    renderList();
-  } else if (t.id === 'pr-topic') {
-    ui.promptTopic = t.value;
-  } else if (t.id === 'set-back') {
-    state.backHref = t.value.trim() || './';
-    saveGrammarState();
-    renderControls();
+  if (ev.target.id === 'g-search') {
+    ui.query = ev.target.value;
+    const box = document.getElementById('entry-list');
+    if (box) box.innerHTML = renderListItems();
   }
 });
 
 document.addEventListener('change', (ev) => {
-  const t = ev.target;
-  if (t.id === 'pr-grade') {
-    ui.promptGrade = t.value;
-  } else if (t.id === 'restore-file' && t.files && t.files[0]) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result || ''));
-        if (Array.isArray(parsed)) {
-          const valid = parsed.map((e, i) => normalizeEntry(e, i, 'manual')).filter(Boolean);
-          mergeEntries(valid, 'manual', true);
-        } else if (parsed && Array.isArray(parsed.entries)) {
-          state.entries = parsed.entries.map((e, i) => normalizeEntry(e, i, e.source || 'manual')).filter(Boolean);
-          if (Array.isArray(parsed.pins)) state.pins = [...new Set(parsed.pins.map(String))];
-          if (typeof parsed.backHref === 'string') state.backHref = parsed.backHref;
-          if (typeof parsed.lastBackup === 'string') state.lastBackup = parsed.lastBackup;
-        } else {
-          throw new Error('format');
-        }
-        saveGrammarState();
-        renderAll();
-        showToast('辞書データを復元しました');
-      } catch {
-        showToast('無効なファイル形式です');
-      }
-    };
-    reader.readAsText(t.files[0]);
+  if (ev.target.id === 'set-voice') {
+    ui.voiceURI = ev.target.value; savePrefs(); pickVoices(); render();
+    showToast(cachedVoices.fr ? `音声を ${cachedVoices.fr.name} に変更しました` : '音声設定を保存しました');
   }
 });
 
-(async () => {
-  const searchEl = document.getElementById('search-input');
-  if (searchEl && ui.query) searchEl.value = ui.query;
-  renderAll();
-  const res = await autoFetchPacks(false);
-  renderAll();
-  if (res.totalAdded) showToast(`文法パックを自動読込しました（+${res.totalAdded}件）`);
-})();
+window.addEventListener('pageshow', () => {
+  const synced = loadPrefs();
+  if (synced.rate !== ui.rate || synced.showKana !== ui.showKana || synced.voiceURI !== ui.voiceURI) {
+    ui.rate = synced.rate; ui.showKana = synced.showKana; ui.voiceURI = synced.voiceURI;
+    pickVoices(); render();
+  }
+});
+
+loadRemoteFiles();
 })();
 </script>
 </body>
