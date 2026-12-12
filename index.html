@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="仏検ノート">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>仏検ノート v5.1</title>
+<title>仏検ノート v5.2</title>
 <style>
 :root {
   --blue: #2563eb;
@@ -209,6 +209,8 @@ input[type="date"].input { display: flex; align-items: center; min-height: 44px;
 .choice-btn.ng { background: var(--ng-soft); border-color: var(--ng); color: var(--ng); font-weight: 700; }
 .hint-box { margin-top: 8px; padding: 9px 11px; border-radius: 9px; background: var(--warn-soft); color: #92400e; font-size: 13px; }
 .explain-box { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--bg); font-size: 13.5px; }
+.alert-ok { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--ok-soft); border: 1px solid #bbf7d0; color: var(--ok); font-size: 13.5px; font-weight: 600; }
+.alert-ng { margin-top: 8px; padding: 10px 12px; border-radius: 9px; background: var(--ng-soft); border: 1px solid #fecaca; color: var(--ng); font-size: 13.5px; font-weight: 600; }
 .accent-bar { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
 .accent-key {
   min-width: 36px; height: 36px; border-radius: 8px;
@@ -266,12 +268,13 @@ input[type="date"].input { display: flex; align-items: center; min-height: 44px;
 'use strict';
 
 /* =========================================================
-   1. CONFIG & MINIMAL STARTER (v5.1 Audreyプレミアム対応)
+   1. CONFIG & MINIMAL STARTER (v5.2 Audrey + 模試連携 + 誤取込ガード)
    ========================================================= */
 const STORAGE_KEY = 'futsuken_study_app_v1';
 const PREFS_KEY = 'futsuken_ui_prefs_v1';
 const GRAMMAR_APP = 'grammar.html';
 const READING_APP = 'reading.html';
+const EXAM_APP = 'exam.html';
 const GRADES = ['5級', '4級', '3級', '準2級', '2級', '準1級', '1級'];
 const RATES = [1.0, 0.75, 0.5];
 const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'ô'];
@@ -546,7 +549,8 @@ const ui = {
   redSheet: false,
   weakFilter: 'all',
   grammarGrade: 'all',
-  importMsg: ''
+  importMsg: '',
+  importOk: true
 };
 
 let audioBank = [];
@@ -640,7 +644,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
 /* =========================================================
@@ -927,7 +931,7 @@ function nextDrill(autoSpeak = true) {
 }
 
 /* =========================================================
-   7. SMART PROMPT (2分割生成＋講義⇒演習5問仕様) & JSON IMPORT
+   7. SMART PROMPT & JSON IMPORT WITH WRONG-APP GUARD
    ========================================================= */
 function buildSmartPrompt(part = 'first') {
   const sch = getScheduleInfo();
@@ -944,7 +948,7 @@ function buildSmartPrompt(part = 'first') {
     : '【作成する分量】1週間分の「後半：日次レッスン3回＋週間テスト1回（計4件）」をJSON配列で出力してください。最後の1件は type: "weekly"（5問以上・仏作文1〜2問必須）にしてください。';
 
   return `あなたは仏検（実用フランス語技能検定）の専属コーチです。
-私の最新状況に合わせて、学習ノートv5.0（講義⇒演習5問形式）用の教材データを、有効なJSON配列 [...] のみで出力してください（前後の説明文は不要）。
+私の最新状況に合わせて、学習ノートv5（講義⇒演習5問形式）用の教材データを、有効なJSON配列 [...] のみで出力してください（前後の説明文は不要）。
 
 ${batchSpec}
 
@@ -984,15 +988,49 @@ function importLessonsFromText(rawText) {
   const sArr = txt.indexOf('['), eArr = txt.lastIndexOf(']');
   const sObj = txt.indexOf('{'), eObj = txt.lastIndexOf('}');
   let jsonStr = '';
-  if (sArr !== -1 && eArr > sArr) jsonStr = txt.slice(sArr, eArr + 1);
-  else if (sObj !== -1 && eObj > sObj) jsonStr = `[${txt.slice(sObj, eObj + 1)}]`;
+  if (sArr !== -1 && (sObj === -1 || sArr < sObj) && eArr > sArr) jsonStr = txt.slice(sArr, eArr + 1);
+  else if (sObj !== -1 && eObj > sObj) jsonStr = txt.slice(sObj, eObj + 1);
   else return { ok: false, msg: 'JSON配列またはオブジェクトが見つかりません。' };
 
   let parsed;
   try { parsed = JSON.parse(jsonStr); }
   catch (e) { return { ok: false, msg: `JSON解析エラー: ${e.message}` }; }
+
+  // 誤取り込みガード①：バックアップファイル全体
+  if (!Array.isArray(parsed) && parsed && typeof parsed === 'object' && Array.isArray(parsed.lessons)) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは学習データのバックアップJSONです。下の「⬆ ファイル読み込み」から復元してください。' };
+  }
+
   const arr = Array.isArray(parsed) ? parsed : [parsed];
-  const valid = arr.map((item, i) => normalizeLesson(item, i)).filter(Boolean);
+
+  // 誤取り込みガード②：長文リーダー用JSON（reading.html）
+  if (arr.some(x => x && (Array.isArray(x.sentences) || Array.isArray(x.vocab)))) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは「長文リーダー（reading.html）」用のJSONです。ホームの「📰 長文リーダー」を開き、右上の ⚙ から取り込んでください。' };
+  }
+
+  // 誤取り込みガード③：模擬試験センター用JSON（exam.html）
+  if (arr.some(x => x && (Array.isArray(x.sections) || typeof x.writtenMin === 'number' || typeof x.passScore === 'number'))) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは「模擬試験センター（exam.html）」用のJSONです。ホームの「📝 模擬試験センター」を開き、右上の ⚙ から取り込んでください。' };
+  }
+
+  // 誤取り込みガード④：文法図鑑用JSON（grammar.html）
+  if (arr.some(x => x && (Array.isArray(x.tables) || (x.category && !x.lecture && !Array.isArray(x.examples) && !Array.isArray(x.questions))))) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：これは「文法図鑑（grammar.html）」用のJSONです。ホームの「📚 文法図鑑」を開き、右上の ⚙ から取り込んでください。' };
+  }
+
+  // 誤取り込みガード⑤：学習ノート用レッスンの必須要素チェック
+  const looksLikeLesson = (x) => Boolean(
+    x && typeof x === 'object' && (
+      x.lecture ||
+      (Array.isArray(x.examples) && x.examples.length > 0) ||
+      (x.code && Array.isArray(x.questions) && x.questions.length > 0)
+    )
+  );
+  if (!arr.some(looksLikeLesson)) {
+    return { ok: false, msg: '⛔ 取り込みを中止しました：学習ノート用のレッスン形式（code / lecture / examples / questions）が見つかりません。別のデータでないか確認してください。' };
+  }
+
+  const valid = arr.filter(looksLikeLesson).map((item, i) => normalizeLesson(item, i)).filter(Boolean);
   if (!valid.length) return { ok: false, msg: '有効なレッスンデータが含まれていません。' };
 
   let added = 0, updated = 0, skippedDone = 0;
@@ -1109,6 +1147,7 @@ function viewHome() {
           <a class="btn" href="${esc(buildAppHref(READING_APP, state.targetGrade))}">📰 長文リーダー</a>
           <a class="btn" href="${esc(buildAppHref(GRAMMAR_APP, state.targetGrade))}">📚 文法図鑑</a>
         </div>
+        <a class="btn btn-soft btn-block" href="${esc(buildAppHref(EXAM_APP, state.targetGrade))}">📝 仏検 模擬試験センター（本番形式・大問別）</a>
       </div>
     </div>
 
@@ -1596,23 +1635,24 @@ function viewSettings() {
     </div>
 
     <div class="card">
-      <div class="card-title">次週レッスン作成・JSON取込（講義⇒5問形式）</div>
-      <p class="muted" style="margin:0 0 10px;">講義を濃く・5問化してもJSONが途中で切れないよう、1週間分を「前半3日」「後半3日＋テスト」に分けて作成します。</p>
+      <div class="card-title">次週レッスン作成・JSON取込（誤取込ガード付）</div>
+      <p class="muted" style="margin:0 0 10px;">学習ノート用レッスンJSON専用です。長文・模擬試験・文法図鑑用のJSONを誤って貼り付けた場合は自動でブロックして案内します。</p>
       <div class="grid-2" style="margin-bottom:10px;">
         <button class="btn btn-primary btn-sm" data-act="copy-prompt" data-part="first">📋 前半3日分をコピー</button>
         <button class="btn btn-soft btn-sm" data-act="copy-prompt" data-part="second">📋 後半3日＋テスト</button>
       </div>
-      <textarea class="textarea" id="import-json" placeholder="ここにAIが出力したJSON配列を貼り付け..."></textarea>
+      <textarea class="textarea" id="import-json" placeholder="ここに学習ノート用レッスンJSON配列を貼り付け..."></textarea>
       <button class="btn btn-soft btn-block" data-act="run-import" style="margin-top:8px;">📥 JSONを一括取り込み</button>
-      ${ui.importMsg ? `<div class="explain-box" style="margin-top:8px;">${esc(ui.importMsg)}</div>` : ''}
+      ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
     </div>
 
     <div class="card">
       <div class="card-title">連携アプリ・バックアップ</div>
-      <div class="grid-2" style="margin-bottom:12px;">
+      <div class="grid-2" style="margin-bottom:8px;">
         <a class="btn btn-soft btn-sm" href="${esc(buildAppHref(GRAMMAR_APP, state.targetGrade))}">📚 文法図鑑 →</a>
         <a class="btn btn-soft btn-sm" href="${esc(buildAppHref(READING_APP, state.targetGrade))}">📰 長文リーダー →</a>
       </div>
+      <a class="btn btn-soft btn-sm btn-block" style="margin-bottom:12px;" href="${esc(buildAppHref(EXAM_APP, state.targetGrade))}">📝 模擬試験センター →</a>
       <div class="muted" style="margin-bottom:8px;">学習データ最終保存日：${esc(state.lastBackup || '未保存')}</div>
       <div class="grid-2">
         <button class="btn" data-act="export-file">⬇ ファイル書き出し</button>
@@ -1798,8 +1838,11 @@ document.addEventListener('click', async (ev) => {
     const ta = document.getElementById('import-json');
     const res = importLessonsFromText(ta ? ta.value : '');
     ui.importMsg = res.msg;
+    ui.importOk = res.ok;
     if (res.ok && ta) ta.value = '';
-    render(); showToast(res.ok ? 'レッスンを取り込みました' : '取り込みに失敗しました'); return;
+    render();
+    showToast(res.ok ? 'レッスンを取り込みました' : '取り込みを中止しました（別データ検出）');
+    return;
   }
   if (act === 'export-file') {
     state.lastBackup = todayStr(); saveState(false);
@@ -1853,7 +1896,7 @@ document.addEventListener('keydown', (ev) => {
   }
 });
 
-// grammar.html / reading.html から戻った際に速度・カナ・音声設定とカレンダー学習日を自動再同期
+// grammar.html / reading.html / exam.html から戻った際に設定とカレンダー学習日を自動再同期
 window.addEventListener('pageshow', () => {
   let dirty = false;
   const synced = loadSharedPrefs();
