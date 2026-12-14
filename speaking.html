@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="仏検口述">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./shared.css">
+<title>仏検・案内士 口述＆瞬間仏作文トレーナー v1.0</title>
+<style>
+/* speaking.html 専用スタイル（共通部品は shared.css） */
+.stage-card {
+  border: 2px solid var(--blue-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+.prompt-ja {
+  font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.5;
+  margin: 8px 0 10px;
+}
+.countdown-ring {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 78px; padding: 6px 14px; border-radius: 999px;
+  background: var(--blue-soft); color: var(--blue-dark);
+  font-size: 20px; font-weight: 900;
+}
+.countdown-ring.urgent { background: var(--ng-soft); color: var(--ng); }
+.countdown-ring.done { background: var(--ok-soft); color: var(--ok); }
+
+.answer-reveal {
+  margin-top: 12px; padding: 12px; border-radius: 12px;
+  background: var(--blue-soft); border: 1px solid var(--blue-border);
+}
+.memo-area {
+  min-height: 82px; margin-top: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  font-size: 15px; background: #fffdf5; border-color: #fde68a;
+}
+.kw-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.kw-chip {
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--blue-soft); color: var(--blue-dark);
+  font-size: 12.5px; font-weight: 700;
+}
+.timer-hero {
+  text-align: center; padding: 16px 10px; border-radius: 12px;
+  background: var(--bg); margin: 10px 0;
+}
+.timer-hero-val { font-size: 42px; font-weight: 900; color: var(--blue); line-height: 1.1; }
+.timer-hero-val.urgent { color: var(--ng); }
+.timer-hero-val.prep { color: var(--warn); }
+
+.script-sent {
+  padding: 9px 10px; border-radius: 9px; border-top: 1px solid var(--border);
+  transition: background .15s;
+}
+.script-sent:first-child { border-top: none; }
+.script-sent.playing { background: var(--blue-soft); }
+
+.qa-card {
+  padding: 11px; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; margin-top: 8px;
+}
+.prog-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.prog-fill { height: 100%; background: var(--blue); transition: width .2s; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="row" style="gap:6px;">
+      <a id="back-link" class="btn btn-sm" href="./index.html">← ノート</a>
+      <div class="app-title">口述・瞬間仏作文</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" data-act="toggle-rate" id="hdr-rate">1.0x</button>
+      <button class="btn btn-sm" data-act="go-settings" aria-label="設定">⚙</button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="app-main"></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./shared.js"></script>
+<script>
+(() => {
+'use strict';
+
+const {
+  KEYS, APPS, esc, fmtRate, fmtClock, waitMs, shuffle,
+  readLS, writeLS, showToast, buildHref, initBackLink,
+  loadPrefs, savePrefs, cycleRate, onPrefsSync,
+  speech, loadRemoteJsonFiles, parseJsonInput,
+  markStudyToday, pushToInbox
+} = window.FK;
+
+/* =========================================================
+   1. CONFIG, AUTO-LOAD FILES & STARTER DECKS
+   ========================================================= */
+const SPK_GRADES = ['5級', '4級', '3級', '案内士'];
+const MODE_META = Object.freeze({
+  instant: { icon: '⚡', label: '瞬間仏作文', badge: 'badge-blue' },
+  consecutive: { icon: '🎧', label: '逐次通訳', badge: 'badge-warn' },
+  presentation: { icon: '🎤', label: '2分プレゼン', badge: 'badge-ok' }
+});
+const AUTO_FILES = [
+  { file: 'speaking_g5.json', grade: '5級' },
+  { file: 'speaking_g4.json', grade: '4級' },
+  { file: 'speaking_g3.json', grade: '3級' },
+  { file: 'speaking_guide.json', grade: '案内士' }
+];
+
+const STARTER_DECKS = [
+  {
+    id: 'starter_spk_g5_instant',
+    grade: '5級',
+    mode: 'instant',
+    title: '5級 瞬間仏作文（日常・旅行の必須10文）',
+    subtitle: '5級文法だけでパッと口から出す基礎トレーニング',
+    cards: [
+      { id: 'c1', ja: '私はコーヒーを1杯いただきたいのですが。', fr: "Je voudrais un café, s'il vous plaît.", kana: 'ジュ ヴドレ アン カフェ、スィル ヴ プレ', hint: 'Je voudrais + un café', note: 'お店での丁寧な注文の定番表現です。' },
+      { id: 'c2', ja: 'すみません、駅はどこですか？', fr: "Excusez-moi, où est la gare, s'il vous plaît ?", kana: 'エクスキュゼ モワ、ウ エ ラ ギャール、スィル ヴ プレ？', hint: 'Où est ... ?', note: '場所を尋ねるときは Où est＋名詞。' },
+      { id: 'c3', ja: 'この本はいくらですか？', fr: 'Combien coûte ce livre ?', kana: 'コンビアン クット ス リーヴル？', hint: 'Combien coûte ... ?', note: '複数なら Combien coûtent ... ? になります。' },
+      { id: 'c4', ja: '私は地下鉄で職場へ行きます。', fr: 'Je vais au travail en métro.', kana: 'ジュ ヴェ オ トラヴァイユ アン メトロ', hint: 'aller au travail + en métro', note: '乗り物は無冠詞で en を付けます。' },
+      { id: 'c5', ja: '今夜、私たちはレストランで食事をします（主語 on）。', fr: 'Ce soir, on mange au restaurant.', kana: 'ス ソワール、オン マンジュ オ レストラン', hint: 'Ce soir + on mange + au restaurant', note: '主語 on の動詞は3人称単数形になります。' },
+      { id: 'c6', ja: '私は魚が好きではありません。', fr: "Je n'aime pas le poisson.", kana: 'ジュ ネム パ ル ポワソン', hint: "ne ... pas + 定冠詞 le", note: 'aimer の後ろの定冠詞は否定文でも de に変わりません。' },
+      { id: 'c7', ja: '私には車が1台もありません（車を持っていません）。', fr: "Je n'ai pas de voiture.", kana: 'ジュ ネ パ ドゥ ヴォワテュール', hint: "ne ... pas de + 無冠詞名詞", note: 'avoir の否定文では不定冠詞 une が de に変わります。' },
+      { id: 'c8', ja: '今、8時半です。', fr: 'Il est huit heures et demie.', kana: 'イ レ ユイ トゥール エ ドゥミ', hint: 'Il est + huit heures + et demie', note: 'heure は女性名詞なので demie に e が付きます。' },
+      { id: 'c9', ja: '春には、ここにたくさんの花があります。', fr: 'Au printemps, il y a beaucoup de fleurs ici.', kana: 'オ プランタン、イ リ ア ボク ドゥ フルール イスィ', hint: 'Au printemps + il y a beaucoup de ...', note: '春だけ au printemps（夏秋冬は en）。' },
+      { id: 'c10', ja: '大丈夫ですよ、気にしないでください！', fr: "Ce n'est pas grave !", kana: 'ス ネ パ グラーヴ！', hint: "Ce n'est pas + grave", note: '謝罪に対する最も自然な返し方です。' }
+    ]
+  },
+  {
+    id: 'starter_spk_guide_consec',
+    grade: '案内士',
+    mode: 'consecutive',
+    title: '案内士入門：やさしい仏語で逐次通訳（日本案内6問）',
+    subtitle: '5級〜4級の平易なフランス語で訪日客へマナーや観光地を案内する練習',
+    cards: [
+      { id: 'g1', ja: '日本では、家や旅館に入るときに靴を脱ぎます。', fr: 'Au Japon, on enlève ses chaussures pour entrer dans une maison ou un ryokan.', kana: 'オ ジャポン、オン ナンレーヴ セ ショスュール プール アントレ ダン ズュヌ メゾン ウ アン リョカン', hint: 'Au Japon / enlever ses chaussures / entrer dans ...', note: '「靴を脱ぐ」は enlever ses chaussures。主語 on を使うと自然な一般説明になります。' },
+      { id: 'g2', ja: '温泉に入る前に、まず体をよく洗います。', fr: "Avant d'entrer dans l'onsen, on lave bien son corps.", kana: 'アヴァン ダントレ ダン ロンセン、オン ラーヴ ビアン ソン コール', hint: "Avant d'entrer / laver son corps", note: '温泉マナーの説明は通訳案内士2次試験の超頻出テーマです。' },
+      { id: 'g3', ja: 'この新幹線はとても速くて、いつも時間どおりに出発します。', fr: "Ce shinkansen est très rapide et il part toujours à l'heure.", kana: 'ス シンカンセン エ トレ ラピッド エ イル パール トゥジュール ア ルール', hint: "très rapide / partir à l'heure", note: "「時間どおりに」は à l'heure（ア ルール）。" },
+      { id: 'g4', ja: 'ここでは写真を撮らないでください。', fr: 'Ne prenez pas de photos ici, s’il vous plaît.', kana: 'ヌ プルネ パ ドゥ フォト イスィ、スィル ヴ プレ', hint: 'prendre des photos の否定命令', note: '丁寧な禁止には命令形＋s’il vous plaît。否定なので des → de。' },
+      { id: 'g5', ja: 'お寺では静かに手を合わせます。拍手はしません。', fr: 'Dans un temple, on joint les mains en silence. On ne tape pas dans les mains.', kana: 'ダン ザン タンプル、オン ジュワン レ マン アン スィランス。オン ヌ タップ パ ダン レ マン', hint: 'temple / en silence / taper dans les mains', note: '神社（sanctuaire）とお寺（temple）の参拝作法の違いを簡潔に言い分ける表現です。' },
+      { id: 'g6', ja: 'この地方は温泉と美味しい地元の料理でとても有名です。', fr: 'Cette région est très célèbre pour ses sources chaudes et sa bonne cuisine locale.', kana: 'セット レジオン エ トレ セレーブル プール セ スルス ショード エ サ ボンヌ キュイズィーヌ ロカル', hint: 'célèbre pour / sources chaudes / cuisine locale', note: '日本のどの観光地にも応用できる万能ガイドフレーズです。' }
+    ]
+  },
+  {
+    id: 'starter_spk_guide_pres',
+    grade: '案内士',
+    mode: 'presentation',
+    title: '案内士2次：2分間プレゼン入門（日本文化3トピック）',
+    subtitle: '30秒準備 → 2分スピーチ → 模範スクリプト＆想定Q&A（平易な仏語版）',
+    cards: [
+      {
+        id: 'p1',
+        topicJa: '日本の温泉（Onsen）',
+        topicFr: 'Les sources chaudes japonaises (Onsen)',
+        keywords: ['volcans（火山）', 'eau chaude naturelle（天然の湯）', 'se laver avant（入る前に洗う）', 'se détendre（リラックスする）'],
+        scriptFr: "Bonjour à tous ! Aujourd'hui, je voudrais vous présenter l'onsen, les sources chaudes du Japon. Le Japon a beaucoup de volcans, donc il y a des milliers d'onsen dans tout le pays. Par exemple, la région d'Oita est très célèbre pour ses nombreuses sources chaudes, comme Beppu et Yufuin. L'onsen est un endroit idéal pour se détendre et oublier la fatigue du voyage. Il y a une règle très importante : avant d'entrer dans le bain, on se lave bien le corps sous la douche. De plus, on ne porte pas de maillot de bain dans un onsen traditionnel. Après le bain, on boit de l'eau ou du lait bien frais et on profite d'un bon dîner japonais. Si vous visitez le Japon, essayez vraiment un onsen !",
+        kana: 'ボンジュール ア トゥス！ オジュルドュイ、ジュ ヴドレ ヴ プレザンテ ロンセン、レ スルス ショード デュ ジャポン。ル ジャポン ア ボク ドゥ ヴォルカン、ドンク イ リ ア デ ミリエ ドンセン ダン トゥ ル ペイ。パール エグザンプル、ラ レジオン ドイタ エ トレ セレーブル プール セ ノンブルーズ スルス ショード、コム ベップ エ ユフイン。ロンセン エ タン ナンドロワ イデアル プール ス デタンドル エ ウブリエ ラ ファティーグ デュ ヴォワイヤージュ。イ リ ア ユヌ レーグル トレ ザンポルタント：アヴァン ダントレ ダン ル バン、オン ス ラーヴ ビアン ル コール ス ラ ドゥッシュ。ドゥ プリュ、オン ヌ ポルト パ ドゥ マイヨ ドゥ バン ダン ザン ノンセン トラディスィオネル。アプレ ル バン、オン ボワ ドゥ ロ ウ デュ レ ビアン フレ エ オン プロフィット ダン ボン ディネ ジャポネ。スィ ヴ ヴィズィテ ル ジャポン、エセイエ ヴレマン アン ノンセン！',
+        scriptJa: '皆さんこんにちは！今日は日本の温泉をご紹介したいと思います。日本には火山が多いため、国中に何千もの温泉があります。例えば大分地方は、別府や由布院のように数多くの温泉でとても有名です。温泉はリラックスして旅の疲れを忘れるのに理想的な場所です。とても大切なルールが1つあります。湯船に入る前に、シャワーで体をよく洗います。さらに、伝統的な温泉では水着を着ません。入浴後は冷たい水や牛乳を飲み、美味しい日本食の夕食を楽しみます。日本を訪れたら、ぜひ温泉を体験してみてください！',
+        note: '導入（概要）→ 地理的背景（火山・具体例）→ マナー（洗う・水着なし）→ 楽しみ方・結びの4段落構成にすると2分間が安定します。',
+        qa: [
+          {
+            qFr: "Est-ce que je peux entrer dans un onsen si j'ai un tatouage ?",
+            qJa: 'タトゥーがあっても温泉に入れますか？',
+            aFr: "Dans certains onsen traditionnels, les tatouages ne sont pas autorisés. Mais aujourd'hui, il y a des bains privés ou des stickers pour couvrir un petit tatouage. Je peux vérifier pour vous avant d'y aller !",
+            aJa: '伝統的な温泉の一部ではタトゥーが認められていません。ただ現在は貸切風呂や、小さなタトゥーを隠すシールが使える場所もあります。行く前に私が確認しますよ！',
+            kana: 'ダン セルタン ノンセン トラディスィオネル、レ タトゥアージュ ヌ ソン パ ゾトリゼ。メ オジュルドュイ、イ リ ア デ バン プリヴェ ウ デ スティッカー プール クヴリール アン プティ タトゥアージュ。ジュ プ ヴェリフィエ プール ヴ アヴァン ディ アレ！'
+          }
+        ]
+      },
+      {
+        id: 'p2',
+        topicJa: '神社とお寺の違い',
+        topicFr: 'La différence entre un sanctuaire et un temple',
+        keywords: ['torii（鳥居）', 'shinto（神道）', 'bouddhisme（仏教）', 'taper dans les mains（拍手）'],
+        scriptFr: "Quand on voyage au Japon, on voit beaucoup de sanctuaires shinto et de temples bouddhistes. Mais comment reconnaître la différence ? C'est très simple ! À l'entrée d'un sanctuaire shinto, il y a toujours un grand portail appelé « torii », souvent de couleur rouge. Le shintoïsme respecte la nature, comme les montagnes et les vieux arbres. Dans un temple bouddhiste, au contraire, il n'y a pas de torii, mais on voit souvent une grande porte en bois et des statues de Bouddha. La façon de prier est aussi différente. Au sanctuaire, on salue deux fois, on tape deux fois dans les mains et on salue encore une fois. Au temple, on joint les mains calmement sans taper dans les mains. Beaucoup de Japonais visitent les deux lieux pendant l'année !",
+        kana: 'カン トン ヴォワイヤージュ オ ジャポン、オン ヴォワ ボク ドゥ サンクチュエール シント エ ドゥ タンプル ブディスト。メ コマン ルコネトル ラ ディフェランス？ セ トレ サンプル！ ア ラントレ ダン サンクチュエール シント、イ リ ア トゥジュール アン グラン ポルタイユ アプレ トリイ、スーヴァン ドゥ クルール ルージュ。ル シントイスム レスペクト ラ ナテュール、コム レ モンターニュ エ レ ヴュー ザルブル。ダン ザン タンプル ブディスト、オ コントレール、イル ニャ パ ドゥ トリイ、メ オン ヴォワ スーヴァン ユヌ グランド ポルト アン ボワ エ デ スタテュ ドゥ ブダ。ラ ファソン ドゥ プリエ エ トスィ ディフェラント。オ サンクチュエール、オン サリュ ドゥ フォワ、オン タップ ドゥ フォワ ダン レ マン エ オン サリュ アンコール ユヌ フォワ。オ タンプル、オン ジュワン レ マン カルムマン サン タペ ダン レ マン。ボク ドゥ ジャポネ ヴィズィット レ ドゥ リユ パンダン ラネ！',
+        scriptJa: '日本を旅行すると、たくさんの神社とお寺を見かけます。でもどうやって違いを見分けるのでしょう？とても簡単です！神社の入口には必ず「鳥居」と呼ばれる大きな門があり、たいてい赤色です。神道は山や古木のような自然を敬います。反対に仏教寺院には鳥居はなく、木造の大きな門や仏像をよく見かけます。お参りの仕方も違います。神社では2回お辞儀し、2回拍手を打って、もう一度お辞儀します。お寺では拍手を打たず静かに手を合わせます。多くの日本人は1年を通して両方の場所を訪れます！',
+        note: '「見た目の違い（鳥居 vs 仏像）」と「参拝作法の違い（拍手の有無）」の2軸で対比すると非常に分かりやすくなります。',
+        qa: [
+          {
+            qFr: "Pourquoi est-ce qu'on se lave les mains à l'entrée du sanctuaire ?",
+            qJa: 'なぜ神社の入口で手を洗うのですか？',
+            aFr: "C'est un rituel simple pour se purifier le corps et l'esprit avant de saluer les dieux. On utilise une petite louche en bois avec de l'eau fraîche.",
+            aJa: '神様に挨拶する前に体と心を清めるシンプルな儀式です。冷たい水と小さな木製のひしゃくを使います。',
+            kana: 'セ タン リテュエル サンプル プール ス ピュリフィエ ル コール エ レスプリ アヴァン ドゥ サリュエ レ デュ。オン ニュティリーズ ユヌ プティット ルッシュ アン ボワ アヴェック ドゥ ロ フレッシュ'
+          }
+        ]
+      },
+      {
+        id: 'p3',
+        topicJa: '和食と日本の食文化（Washoku）',
+        topicFr: 'Le Washoku et la culture culinaire japonaise',
+        keywords: ['quatre saisons（四季）', 'riz et poisson（米と魚）', 'baguettes（箸）', 'patrimoine UNESCO（ユネスコ遺産）'],
+        scriptFr: "La cuisine traditionnelle japonaise s'appelle « Washoku ». En deux mille treize, elle est entrée au patrimoine culturel immatériel de l'UNESCO. Le Washoku utilise des ingrédients frais des quatre saisons : des légumes, du poisson, du riz et de la soupe miso. Ce n'est pas seulement bon pour le goût, c'est aussi très équilibré pour la santé. Au Japon, on apprécie aussi la beauté des plats et de la vaisselle. En plus du Washoku traditionnel, le Japon propose beaucoup de plats populaires du quotidien, comme les ramen, les sushis ou les izakaya. Avant de manger, nous disons toujours « Itadakimasu » pour remercier la nature et les personnes qui ont préparé le repas. Bon appétit au Japon !",
+        kana: 'ラ キュイズィーヌ トラディスィオネル ジャポネーズ サペル ワショク。アン ドゥ ミル トレーズ、エ レ タントレ オ パトリモワン キュルテュレル イマテリエル ドゥ リュネスコ。ル ワショク ユティリーズ デ ザングレディアン フレ デ キャトル セゾン：デ レギュム、デュ ポワソン、デュ リ エ ドゥ ラ スープ ミソ。ス ネ パ スルマン ボン プール ル グ、セ トスィ トレ ゼキリブレ プール ラ サンテ。オ ジャポン、オン ナプレスィ オスィ ラ ボテ デ プラ エ ドゥ ラ ヴェセル。アン プリュ デュ ワショク トラディスィオネル、ル ジャポン プロポーズ ボク ドゥ プラ ポピュレール デュ コティディアン、コム レ ラーメン、レ スシ ウ レ イザカヤ。アヴァン ドゥ マンジェ、ヌ ディゾン トゥジュール イタダキマス プール ルメルスィエ ラ ナテュール エ レ ペルソンヌ キ オン プレパレ ル ルパ。ボ ナペティ オ ジャポン！',
+        scriptJa: '日本の伝統料理は「和食」と呼ばれます。2013年にユネスコ無形文化遺産に登録されました。和食は野菜・魚・米・味噌汁といった四季の新鮮な食材を使います。味が良いだけでなく、健康面でもとてもバランスが取れています。日本では料理と器の美しさも楽しみます。伝統的な和食に加え、ラーメンや寿司、居酒屋のような日常の人気料理も豊富です。食事の前にはいつも、自然と料理を作ってくれた人への感謝を込めて「いただきます」と言います。日本で美味しい食事を楽しんでください！',
+        note: '「ユネスコ登録（2013年）」「四季の食材・健康バランス」「いただきますの文化」の3点を押さえると、どんな食トピックにも転用できます。',
+        qa: [
+          {
+            qFr: "Est-ce que je dois laisser un pourboire au restaurant au Japon ?",
+            qJa: '日本のレストランではチップを置く必要がありますか？',
+            aFr: "Non, au Japon il n'y a pas de coutume du pourboire. Le service est déjà compris dans le prix, et un simple « Merci beaucoup » fait toujours très plaisir !",
+            aJa: 'いいえ、日本にはチップの習慣はありません。サービスは料金に含まれており、シンプルな「ありがとう」の一言でとても喜ばれますよ！',
+            kana: 'ノン、オ ジャポン イル ニャ パ ドゥ クテュム デュ プルボワール。ル セルヴィス エ デジャ コンプリ ダン ル プリ、エ アン サンプル メルスィ ボク フェ トゥジュール トレ プレズィール！'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+/* =========================================================
+   2. STATE & NORMALIZATION
+   ========================================================= */
+function loadStore() {
+  const raw = readLS(KEYS.SPEAKING, {}) || {};
+  return {
+    customDecks: Array.isArray(raw.customDecks) ? raw.customDecks : [],
+    masteredIds: Array.isArray(raw.masteredIds) ? [...new Set(raw.masteredIds.map(String))] : [],
+    weakIds: Array.isArray(raw.weakIds) ? [...new Set(raw.weakIds.map(String))] : [],
+    totalSessions: Number.isFinite(Number(raw.totalSessions)) ? Math.max(0, Number(raw.totalSessions)) : 0
+  };
+}
+function saveStore() { writeLS(KEYS.SPEAKING, store); }
+
+function normalizeDeck(raw, idx = 0) {
+  if (!raw || typeof raw !== 'object') return null;
+  // 単一プレゼンオブジェクトが配列で来た場合にも柔軟に包む
+  if (!Array.isArray(raw.cards) && raw.scriptFr && raw.topicJa) {
+    raw = {
+      id: raw.id || `spk_p_${Date.now()}_${idx}`,
+      grade: raw.grade || '案内士',
+      mode: 'presentation',
+      title: raw.title || raw.topicJa,
+      subtitle: raw.subtitle || '2分間プレゼン',
+      cards: [raw]
+    };
+  }
+  if (!Array.isArray(raw.cards) || !raw.cards.length) return null;
+
+  const mode = ['instant', 'consecutive', 'presentation'].includes(raw.mode)
+    ? raw.mode
+    : (raw.cards.some(c => c && c.scriptFr) ? 'presentation' : 'instant');
+
+  const cards = raw.cards.filter(c => c && typeof c === 'object').map((c, ci) => {
+    if (mode === 'presentation') {
+      if (!c.scriptFr && !c.topicJa) return null;
+      return {
+        id: String(c.id || `p${ci}`),
+        topicJa: String(c.topicJa || c.title || `トピック${ci + 1}`),
+        topicFr: String(c.topicFr || ''),
+        keywords: Array.isArray(c.keywords) ? c.keywords.map(String) : [],
+        scriptFr: String(c.scriptFr || '').trim(),
+        kana: String(c.kana || '').trim(),
+        scriptJa: String(c.scriptJa || '').trim(),
+        note: String(c.note || '').trim(),
+        qa: Array.isArray(c.qa) ? c.qa.filter(q => q && q.qFr && q.aFr).map(q => ({
+          qFr: String(q.qFr), qJa: String(q.qJa || ''),
+          aFr: String(q.aFr), aJa: String(q.aJa || ''), kana: String(q.kana || '')
+        })) : []
+      };
+    }
+    if (!c.ja || !c.fr) return null;
+    return {
+      id: String(c.id || `c${ci}`),
+      ja: String(c.ja).trim(),
+      fr: String(c.fr).trim(),
+      kana: String(c.kana || '').trim(),
+      hint: String(c.hint || '').trim(),
+      note: String(c.note || '').trim()
+    };
+  }).filter(Boolean);
+
+  if (!cards.length) return null;
+  return {
+    id: String(raw.id || `spk_${Date.now()}_${idx}`),
+    grade: SPK_GRADES.includes(raw.grade) ? raw.grade : '5級',
+    mode,
+    title: String(raw.title || 'スピーキング・デッキ'),
+    subtitle: String(raw.subtitle || ''),
+    cards
+  };
+}
+
+let store = loadStore();
+let remoteDecks = [];
+let fileStatus = {};
+const prefs = loadPrefs();
+const params = new URLSearchParams(location.search);
+
+const ui = {
+  view: 'list',          // list | train | pres | summary | settings
+  grade: SPK_GRADES.includes(params.get('grade')) ? params.get('grade') : '5級',
+  modeFilter: 'all',
+  rate: prefs.rate,
+  showKana: prefs.showKana,
+  countdownSec: 5,       // 0 | 3 | 5 | 8
+  autoSpeakAns: true,
+  sess: null,
+  pres: null,
+  lastSummary: null,
+  handsFreeRunning: false,
+  importMsg: '',
+  importOk: true
+};
+
+initBackLink('back-link');
+
+function getAllDecks() {
+  const map = new Map();
+  STARTER_DECKS.forEach((d, i) => { const n = normalizeDeck(d, i); if (n) map.set(n.id, n); });
+  remoteDecks.forEach((d, i) => { const n = normalizeDeck(d, i); if (n) map.set(n.id, n); });
+  store.customDecks.forEach((d, i) => { const n = normalizeDeck(d, i); if (n) map.set(n.id, n); });
+  return [...map.values()];
+}
+
+function splitSentences(text) {
+  return String(text || '').match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) || [];
+}
+
+/* =========================================================
+   3. TIMERS & HANDS-FREE ENGINE
+   ========================================================= */
+let timerId = null;
+function stopTimers() {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  ui.handsFreeRunning = false;
+}
+
+function startCardCountdown() {
+  stopTimers();
+  if (!ui.sess || ui.sess.revealed || ui.countdownSec <= 0) return;
+  ui.sess.remain = ui.countdownSec;
+  timerId = setInterval(() => {
+    if (!ui.sess || ui.sess.revealed) { stopTimers(); return; }
+    ui.sess.remain--;
+    const el = document.getElementById('cd-val');
+    if (el) {
+      el.textContent = ui.sess.remain > 0 ? `あと ${ui.sess.remain} 秒` : '発話タイム終了！';
+      el.classList.toggle('urgent', ui.sess.remain <= 2 && ui.sess.remain > 0);
+      el.classList.toggle('done', ui.sess.remain <= 0);
+    }
+    if (ui.sess.remain <= 0) {
+      stopTimers();
+      revealCurrentCard();
+    }
+  }, 1000);
+}
+
+function revealCurrentCard() {
+  if (!ui.sess) return;
+  stopTimers();
+  ui.sess.revealed = true;
+  render();
+  if (ui.autoSpeakAns) {
+    const card = ui.sess.cards[ui.sess.idx];
+    if (card && card.fr) speech.speak(card.fr, 'fr-FR', ui.rate);
+  }
+}
+
+async function runHandsFreeLoop() {
+  if (!ui.sess) return;
+  stopTimers();
+  speech.stop();
+  ui.handsFreeRunning = true;
+  const tok = speech.getToken();
+  const s = ui.sess;
+  render();
+
+  while (ui.handsFreeRunning && ui.sess === s && tok === speech.getToken()) {
+    const card = s.cards[s.idx];
+    if (!card) break;
+
+    s.revealed = false;
+    s.showHint = false;
+    s.remain = ui.countdownSec > 0 ? ui.countdownSec : 4;
+    render();
+
+    // ① 日本語音声を再生
+    await speech.speakOnce(card.ja, 'ja-JP', 1.05, tok);
+    if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
+
+    // ② 声に出す無音待機（カウントダウン表示）
+    const waitSec = ui.countdownSec > 0 ? ui.countdownSec : 4;
+    for (let sec = waitSec; sec > 0; sec--) {
+      if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
+      s.remain = sec;
+      const el = document.getElementById('cd-val');
+      if (el) el.textContent = `発話タイム ${sec} 秒`;
+      await waitMs(1000);
+    }
+    if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
+
+    // ③ 模範仏語を表示して再生（2回：通常→もう1回）
+    s.revealed = true;
+    render();
+    await speech.speakOnce(card.fr, 'fr-FR', ui.rate, tok);
+    if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
+    await waitMs(700);
+    await speech.speakOnce(card.fr, 'fr-FR', 1.0, tok);
+    if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
+    await waitMs(900);
+
+    s.idx = (s.idx + 1) % s.cards.length;
+  }
+  if (tok === speech.getToken()) {
+    ui.handsFreeRunning = false;
+    render();
+  }
+}
+
+function startPresTimer(phase, seconds) {
+  stopTimers();
+  if (!ui.pres) return;
+  ui.pres.phase = phase;
+  ui.pres.remainSec = seconds;
+  ui.pres.running = true;
+  render();
+
+  timerId = setInterval(() => {
+    if (!ui.pres || !ui.pres.running) { stopTimers(); return; }
+    ui.pres.remainSec = Math.max(0, ui.pres.remainSec - 1);
+    const el = document.getElementById('pres-timer');
+    if (el) {
+      el.textContent = fmtClock(ui.pres.remainSec);
+      el.classList.toggle('urgent', ui.pres.phase === 'speak' && ui.pres.remainSec <= 30);
+    }
+    if (ui.pres.remainSec === 0) {
+      stopTimers();
+      ui.pres.running = false;
+      if (ui.pres.phase === 'prep') {
+        showToast('30秒経過！2分間スピーチを開始してください');
+        startPresTimer('speak', 120);
+      } else {
+        completePresentation();
+      }
+    }
+  }, 1000);
+}
+
+function completePresentation() {
+  if (!ui.pres) return;
+  stopTimers();
+  ui.pres.running = false;
+  ui.pres.phase = 'review';
+  const gid = `${ui.pres.deck.id}:${ui.pres.card.id}`;
+  if (!store.masteredIds.includes(gid)) store.masteredIds.push(gid);
+  store.totalSessions++;
+  saveStore();
+  markStudyToday();
+  render();
+  showToast('2分間プレゼン完了！模範スクリプトとQ&Aを確認しましょう');
+}
+
+async function playPresScriptAll() {
+  if (!ui.pres) return;
+  const sents = splitSentences(ui.pres.card.scriptFr);
+  speech.stop();
+  ui.pres.playingAll = true;
+  const tok = speech.getToken();
+  render();
+
+  for (let i = 0; i < sents.length; i++) {
+    if (!ui.pres || !ui.pres.playingAll || tok !== speech.getToken()) break;
+    ui.pres.playingIdx = i;
+    document.querySelectorAll('[data-psidx]').forEach(el => el.classList.toggle('playing', Number(el.dataset.psidx) === i));
+    await speech.speakOnce(sents[i], 'fr-FR', ui.rate, tok);
+    if (!ui.pres || !ui.pres.playingAll || tok !== speech.getToken()) break;
+    await waitMs(280);
+  }
+  if (ui.pres && tok === speech.getToken()) {
+    ui.pres.playingAll = false;
+    ui.pres.playingIdx = -1;
+    render();
+  }
+}
+
+/* =========================================================
+   4. SESSION LAUNCHERS
+   ========================================================= */
+function startTrainDeck(deckId, onlyWeak = false) {
+  stopTimers(); speech.stop();
+  const deck = getAllDecks().find(d => d.id === deckId);
+  if (!deck) return;
+
+  if (deck.mode === 'presentation') {
+    openPresPicker(deck, false);
+    return;
+  }
+
+  let cards = [...deck.cards];
+  if (onlyWeak) {
+    cards = cards.filter(c => store.weakIds.includes(`${deck.id}:${c.id}`));
+    if (!cards.length) { showToast('要復習カードはありません'); return; }
+  }
+
+  ui.sess = {
+    deck,
+    cards,
+    idx: 0,
+    revealed: false,
+    showJaText: deck.mode !== 'consecutive',
+    showHint: false,
+    memo: '',
+    remain: ui.countdownSec,
+    okCards: [],
+    ngCards: []
+  };
+  ui.view = 'train';
+  render();
+  window.scrollTo(0, 0);
+
+  if (deck.mode === 'consecutive') {
+    speech.speak(cards[0].ja, 'ja-JP', 1.0);
+  } else if (ui.countdownSec > 0) {
+    startCardCountdown();
+  }
+}
+
+function openPresPicker(deck, drawThree = false) {
+  stopTimers(); speech.stop();
+  const pool = drawThree ? shuffle(deck.cards).slice(0, Math.min(3, deck.cards.length)) : [...deck.cards];
+  ui.pres = {
+    deck,
+    pool,
+    drawThree,
+    card: pool.length === 1 ? pool[0] : null,
+    phase: pool.length === 1 ? 'prep' : 'pick', // pick | prep | speak | review
+    remainSec: 30,
+    running: false,
+    memo: '',
+    playingAll: false,
+    playingIdx: -1,
+    qaOpen: {}
+  };
+  ui.view = 'pres';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function judgeCurrentCard(isOk) {
+  if (!ui.sess) return;
+  stopTimers(); speech.stop();
+  const s = ui.sess;
+  const card = s.cards[s.idx];
+  const gid = `${s.deck.id}:${card.id}`;
+
+  if (isOk) {
+    s.okCards.push(card);
+    if (!store.masteredIds.includes(gid)) store.masteredIds.push(gid);
+    store.weakIds = store.weakIds.filter(x => x !== gid);
+  } else {
+    s.ngCards.push(card);
+    if (!store.weakIds.includes(gid)) store.weakIds.push(gid);
+  }
+  saveStore();
+
+  if (s.idx < s.cards.length - 1) {
+    s.idx++;
+    s.revealed = false;
+    s.showHint = false;
+    s.showJaText = s.deck.mode !== 'consecutive';
+    s.memo = '';
+    s.remain = ui.countdownSec;
+    render();
+    window.scrollTo(0, 0);
+    if (s.deck.mode === 'consecutive') speech.speak(s.cards[s.idx].ja, 'ja-JP', 1.0);
+    else if (ui.countdownSec > 0) startCardCountdown();
+  } else {
+    store.totalSessions++;
+    saveStore();
+    markStudyToday();
+    ui.lastSummary = {
+      deck: s.deck,
+      total: s.cards.length,
+      okCards: s.okCards,
+      ngCards: s.ngCards,
+      sentInbox: false
+    };
+    ui.sess = null;
+    ui.view = 'summary';
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+/* =========================================================
+   5. VIEWS
+   ========================================================= */
+function viewList() {
+  const all = getAllDecks();
+  const byGrade = all.filter(d => d.grade === ui.grade);
+  const list = byGrade.filter(d => ui.modeFilter === 'all' || d.mode === ui.modeFilter);
+  const presCards = byGrade.filter(d => d.mode === 'presentation');
+
+  const gradePills = SPK_GRADES.map(g => {
+    const cnt = all.filter(d => d.grade === g).length;
+    return `<button class="pill ${ui.grade === g ? 'active' : ''}" data-act="set-grade" data-grade="${esc(g)}">${esc(g)}${cnt ? ` (${cnt})` : ''}</button>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <div class="grid-3">
+        <div class="stat-box"><div class="stat-val">${store.masteredIds.length}</div><div class="stat-lbl">習得フレーズ</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warn);">${store.weakIds.length}</div><div class="stat-lbl">要復習</div></div>
+        <div class="stat-box"><div class="stat-val">${store.totalSessions}</div><div class="stat-lbl">完了回数</div></div>
+      </div>
+    </div>
+
+    <div class="pill-bar">${gradePills}</div>
+    <div class="pill-bar">
+      <button class="pill ${ui.modeFilter === 'all' ? 'active' : ''}" data-act="set-mode-filter" data-m="all">全モード</button>
+      <button class="pill ${ui.modeFilter === 'instant' ? 'active' : ''}" data-act="set-mode-filter" data-m="instant">⚡ 瞬間仏作文</button>
+      <button class="pill ${ui.modeFilter === 'consecutive' ? 'active' : ''}" data-act="set-mode-filter" data-m="consecutive">🎧 逐次通訳</button>
+      <button class="pill ${ui.modeFilter === 'presentation' ? 'active' : ''}" data-act="set-mode-filter" data-m="presentation">🎤 2分プレゼン</button>
+    </div>
+
+    ${list.length ? list.map(d => {
+      const m = MODE_META[d.mode] || MODE_META.instant;
+      const doneCnt = d.cards.filter(c => store.masteredIds.includes(`${d.id}:${c.id}`)).length;
+      const weakCnt = d.cards.filter(c => store.weakIds.includes(`${d.id}:${c.id}`)).length;
+      return `
+        <div class="card">
+          <div class="row" style="margin-bottom:4px;">
+            <span class="badge ${m.badge}">${m.icon} ${esc(m.label)}</span>
+            <span class="badge badge-gray">${d.cards.length}${d.mode === 'presentation' ? 'トピック' : '問'}</span>
+            <span class="badge badge-ok">習得 ${doneCnt}/${d.cards.length}</span>
+            ${weakCnt ? `<span class="badge badge-ng">要復習 ${weakCnt}</span>` : ''}
+          </div>
+          <div style="font-size:16px;font-weight:800;margin:4px 0 2px;">${esc(d.title)}</div>
+          ${d.subtitle ? `<div class="muted" style="margin-bottom:10px;">${esc(d.subtitle)}</div>` : ''}
+          ${d.mode === 'presentation' ? `
+            <div class="grid-2">
+              <button class="btn btn-primary btn-sm" data-act="pres-draw" data-id="${esc(d.id)}">🎲 本番3題抽選</button>
+              <button class="btn btn-soft btn-sm" data-act="start-deck" data-id="${esc(d.id)}">📋 テーマを選んで練習</button>
+            </div>
+          ` : `
+            <div class="grid-2">
+              <button class="btn btn-primary btn-sm" data-act="start-deck" data-id="${esc(d.id)}">▶ スタート（${d.cards.length}問）</button>
+              ${weakCnt
+                ? `<button class="btn btn-danger btn-sm" data-act="start-weak" data-id="${esc(d.id)}">🔥 要復習のみ (${weakCnt})</button>`
+                : `<button class="btn btn-soft btn-sm" data-act="start-hf" data-id="${esc(d.id)}">🎧 ハンズフリー再生</button>`
+              }
+            </div>
+          `}
+        </div>
+      `;
+    }).join('') : `
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:4px;">${esc(ui.grade)}の口述デッキはまだありません</div>
+        <div class="muted" style="margin-bottom:10px;">右上の ⚙ 設定からスピーキング用JSONを貼り付けるか、同フォルダにJSONファイルを配置してください。</div>
+        <button class="btn btn-primary btn-sm" data-act="go-settings">⚙ JSONを取り込む</button>
+      </div>
+    `}
+  `;
+}
+
+function viewTrain() {
+  const s = ui.sess;
+  const card = s.cards[s.idx];
+  const isConsec = s.deck.mode === 'consecutive';
+  const pct = Math.round(((s.idx + (s.revealed ? 1 : 0)) / s.cards.length) * 100);
+
+  return `
+    <div class="between" style="margin-bottom:10px;">
+      <button class="btn btn-sm" data-act="go-list">← 一覧へ</button>
+      <div class="row">
+        <button class="btn btn-sm ${ui.handsFreeRunning ? 'btn-danger' : 'btn-soft'}" data-act="toggle-hf">
+          ${ui.handsFreeRunning ? '⏹ 自動再生を停止' : '🎧 ハンズフリー'}
+        </button>
+        <button class="btn btn-sm" data-act="cycle-cd">秒数：${ui.countdownSec ? `${ui.countdownSec}秒` : 'OFF'}</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:10px 12px;">
+      <div class="between">
+        <span class="badge ${isConsec ? 'badge-warn' : 'badge-blue'}">${isConsec ? '🎧 逐次通訳' : '⚡ 瞬間仏作文'} ${s.idx + 1} / ${s.cards.length}</span>
+        <div class="row" style="gap:6px;">
+          <button class="btn btn-sm ${ui.showKana ? 'btn-soft' : ''}" data-act="toggle-kana">カナ</button>
+          <button class="btn btn-sm ${ui.autoSpeakAns ? 'btn-soft' : ''}" data-act="toggle-autospeak">自動音声 ${ui.autoSpeakAns ? 'ON' : 'OFF'}</button>
+        </div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;"></div></div>
+    </div>
+
+    <div class="card stage-card">
+      <div class="between">
+        <span class="muted">${isConsec ? '日本語音声を聞いてフランス語に訳しましょう' : '日本語を見て声に出してフランス語にしましょう'}</span>
+        ${!s.revealed && (ui.countdownSec > 0 || ui.handsFreeRunning) ? `<span id="cd-val" class="countdown-ring">あと ${s.remain} 秒</span>` : ''}
+      </div>
+
+      ${isConsec ? `
+        <div class="row" style="margin:10px 0;">
+          <button class="btn btn-primary btn-sm" data-act="say-ja">🇯🇵 日本語音声を聞く</button>
+          <button class="btn btn-sm" data-act="toggle-ja-text">${s.showJaText ? '日本語文を隠す' : '日本語文を表示'}</button>
+        </div>
+        ${s.showJaText ? `<div class="prompt-ja">${esc(card.ja)}</div>` : `<div class="explain-box" style="margin-top:4px;">🎧 音声のみモード（本番同様、耳で聞いてメモを取ってください）</div>`}
+        <textarea class="textarea memo-area" id="consec-memo" placeholder="通訳メモ（数字・固有名詞・キーワード等）...">${esc(s.memo)}</textarea>
+      ` : `
+        <div class="prompt-ja">${esc(card.ja)}</div>
+        <div class="row" style="margin-bottom:6px;">
+          <button class="btn btn-sm" data-act="say-ja">🇯🇵 日本語を聞く</button>
+          ${!s.revealed && card.hint ? `<button class="btn btn-sm" data-act="show-hint">💡 ヒント</button>` : ''}
+        </div>
+      `}
+
+      ${s.showHint && !s.revealed && card.hint ? `<div class="hint-box">ヒント：${esc(card.hint)}</div>` : ''}
+
+      ${!s.revealed ? `
+        <button class="btn btn-primary btn-block" style="margin-top:12px;padding:12px;" data-act="reveal-card">
+          模範フランス語を表示＆音声確認 →
+        </button>
+      ` : `
+        <div class="answer-reveal">
+          <div class="between" style="align-items:flex-start;">
+            <div style="min-width:0;flex:1;">
+              <div class="fr-text" style="font-size:17px;">${esc(card.fr)}</div>
+              ${ui.showKana && card.kana ? `<div class="kana-text">${esc(card.kana)}</div>` : ''}
+            </div>
+            <button class="btn btn-sm btn-primary" data-act="say-fr">🔊 再生</button>
+          </div>
+          ${card.note ? `<div class="muted" style="margin-top:8px;">💡 ${esc(card.note)}</div>` : ''}
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-sm btn-soft" data-act="say-fr-slow">🐢 ゆっくり聞く (0.75x)</button>
+            <button class="btn btn-sm btn-ok" data-act="send-card-inbox">📥 耳トレへ送る</button>
+          </div>
+        </div>
+
+        ${!ui.handsFreeRunning ? `
+          <div class="grid-2" style="margin-top:12px;">
+            <button class="btn btn-danger" style="padding:12px;" data-act="judge-ng">△ 詰まった・要復習</button>
+            <button class="btn btn-ok" style="padding:12px;" data-act="judge-ok">○ スラスラ言えた！</button>
+          </div>
+        ` : `<div class="muted" style="text-align:center;margin-top:10px;">🎧 ハンズフリー連続再生中...（自動で次へ進みます）</div>`}
+      `}
+    </div>
+  `;
+}
+
+function viewPresentation() {
+  const p = ui.pres;
+  if (!p) { ui.view = 'list'; return viewList(); }
+
+  if (p.phase === 'pick' || !p.card) {
+    return `
+      <div class="between" style="margin-bottom:10px;">
+        <button class="btn btn-sm" data-act="go-list">← 一覧へ</button>
+        <button class="btn btn-sm btn-soft" data-act="pres-redraw">🎲 引き直す</button>
+      </div>
+      <div class="card">
+        <div class="card-title">${p.drawThree ? '本番形式：3トピックから1つ選択' : 'プレゼン・トピックを選択'}</div>
+        <p class="muted" style="margin:0 0 10px;">トピックを選ぶと「30秒準備 → 2分間スピーチ」のタイマー画面へ進みます。</p>
+        ${p.pool.map((c, i) => `
+          <button class="list-card-btn" data-act="pick-pres" data-i="${i}">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:15.5px;font-weight:800;">${i + 1}. ${esc(c.topicJa)}</div>
+              ${c.topicFr ? `<div class="muted">${esc(c.topicFr)}</div>` : ''}
+            </div>
+            <span class="badge badge-blue">選ぶ ›</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  const c = p.card;
+  const sents = splitSentences(c.scriptFr);
+
+  return `
+    <div class="between" style="margin-bottom:10px;">
+      <button class="btn btn-sm" data-act="pres-back-pick">← トピック選択へ</button>
+      <button class="btn btn-sm ${ui.showKana ? 'btn-soft' : ''}" data-act="toggle-kana">カナ ${ui.showKana ? 'ON' : 'OFF'}</button>
+    </div>
+
+    <div class="card stage-card">
+      <div class="row" style="margin-bottom:4px;">
+        <span class="badge badge-ok">🎤 2分間プレゼン</span>
+        <span class="badge badge-blue">${p.phase === 'prep' ? 'Step 1：30秒準備' : p.phase === 'speak' ? 'Step 2：スピーチ本番' : 'Step 3：模範スクリプト＆Q&A'}</span>
+      </div>
+      <h2 style="margin:4px 0 2px;font-size:18px;">${esc(c.topicJa)}</h2>
+      ${c.topicFr ? `<div class="muted">${esc(c.topicFr)}</div>` : ''}
+      ${c.keywords.length ? `<div class="kw-wrap">${c.keywords.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}</div>` : ''}
+
+      ${p.phase !== 'review' ? `
+        <div class="timer-hero">
+          <div class="muted">${p.phase === 'prep' ? '準備タイム（構成メモを作りましょう）' : '2分間スピーチ（声に出して説明しましょう）'}</div>
+          <div id="pres-timer" class="timer-hero-val ${p.phase === 'prep' ? 'prep' : (p.remainSec <= 30 ? 'urgent' : '')}">${fmtClock(p.remainSec)}</div>
+          <div class="row" style="justify-content:center;margin-top:10px;">
+            ${p.phase === 'prep' ? `
+              <button class="btn btn-primary btn-sm" data-act="pres-start-prep">${p.running ? '🔄 30秒リスタート' : '▶ 30秒準備スタート'}</button>
+              <button class="btn btn-ok btn-sm" data-act="pres-start-speak">🎤 すぐ2分スピーチへ</button>
+            ` : `
+              <button class="btn btn-primary btn-sm" data-act="pres-start-speak">${p.running ? '🔄 2分リスタート' : '▶ 2分計測スタート'}</button>
+              <button class="btn btn-ok btn-sm" data-act="pres-finish">✅ スピーチ終了・模範を見る</button>
+            `}
+          </div>
+        </div>
+        <textarea class="textarea memo-area" id="pres-memo" placeholder="構成メモ（①導入 ②具体例・特徴 ③マナー・結び）...">${esc(p.memo)}</textarea>
+        <div style="text-align:right;margin-top:8px;">
+          <button class="btn btn-sm" data-act="pres-skip-review">タイマーを飛ばして模範スクリプトを見る →</button>
+        </div>
+      ` : ''}
+    </div>
+
+    ${p.phase === 'review' ? `
+      <div class="card">
+        <div class="card-title">
+          <span>模範スピーチ（約1〜2分・平易な仏語）</span>
+          <button class="btn btn-sm btn-ok" data-act="pres-send-inbox">📥 全文を耳トレへ</button>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn btn-primary btn-sm" data-act="pres-play-all">${p.playingAll ? '⏹ 停止' : '▶ 通しで聞く'}</button>
+          <button class="btn btn-sm" data-act="pres-start-speak">🎤 もう一度2分練習</button>
+        </div>
+        <div>
+          ${sents.map((st, i) => `
+            <div class="script-sent between ${p.playingIdx === i ? 'playing' : ''}" data-psidx="${i}">
+              <div class="fr-text" style="font-size:15px;flex:1;">${esc(st)}</div>
+              <button class="btn btn-sm btn-soft" data-act="pres-play-sent" data-i="${i}">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+        ${ui.showKana && c.kana ? `<div class="explain-box"><div class="muted" style="font-weight:700;margin-bottom:3px;">発音カタカナガイド</div><div class="kana-text" style="margin-top:0;">${esc(c.kana)}</div></div>` : ''}
+        ${c.scriptJa ? `<div class="explain-box"><strong>日本語訳：</strong>${esc(c.scriptJa)}</div>` : ''}
+        ${c.note ? `<div class="hint-box">💡 <strong>構成のコツ：</strong>${esc(c.note)}</div>` : ''}
+      </div>
+
+      ${c.qa.length ? `
+        <div class="card">
+          <div class="card-title">訪日客からの想定Q&A（質疑応答トレーニング）</div>
+          <p class="muted" style="margin:0 0 6px;">まずは質問音声だけを聞いて、自分の言葉で答えてから模範回答を確認しましょう。</p>
+          ${c.qa.map((qa, qi) => {
+            const opened = Boolean(p.qaOpen[qi]);
+            return `
+              <div class="qa-card">
+                <div class="between" style="margin-bottom:6px;">
+                  <strong style="font-size:14px;">質問 ${qi + 1}</strong>
+                  <button class="btn btn-sm btn-primary" data-act="qa-play-q" data-qi="${qi}">🔊 質問を聞く</button>
+                </div>
+                <div class="fr-text" style="font-size:14.5px;">${esc(qa.qFr)}</div>
+                ${qa.qJa ? `<div class="muted">${esc(qa.qJa)}</div>` : ''}
+                ${!opened ? `
+                  <button class="btn btn-soft btn-sm btn-block" style="margin-top:8px;" data-act="qa-open" data-qi="${qi}">模範回答を見る＆聞く</button>
+                ` : `
+                  <div class="answer-reveal" style="margin-top:8px;">
+                    <div class="between" style="align-items:flex-start;">
+                      <div style="flex:1;">
+                        <div class="fr-text" style="font-size:14.5px;">${esc(qa.aFr)}</div>
+                        ${ui.showKana && qa.kana ? `<div class="kana-text">${esc(qa.kana)}</div>` : ''}
+                        ${qa.aJa ? `<div class="muted" style="margin-top:4px;">${esc(qa.aJa)}</div>` : ''}
+                      </div>
+                      <button class="btn btn-sm btn-soft" data-act="qa-play-a" data-qi="${qi}">🔊</button>
+                    </div>
+                  </div>
+                `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : ''}
+    ` : ''}
+  `;
+}
+
+function viewSummary() {
+  const r = ui.lastSummary;
+  if (!r) { ui.view = 'list'; return viewList(); }
+  const pct = r.total ? Math.round((r.okCards.length / r.total) * 100) : 0;
+  const inboxLink = buildHref(APPS.STUDY, { tab: 'ear', radio: 'inbox' });
+
+  return `
+    <div class="card" style="text-align:center;padding:18px 14px;">
+      <div class="muted">${esc(r.deck.title)}</div>
+      <div style="font-size:38px;font-weight:900;color:${pct >= 70 ? 'var(--ok)' : 'var(--blue)'};margin:6px 0;">${r.okCards.length} / ${r.total}</div>
+      <div class="muted" style="margin-bottom:14px;">スラスラ言えた率 ${pct}% ／ 学習カレンダーに記録済</div>
+      <div style="display:grid;gap:8px;">
+        <div class="grid-2">
+          ${r.ngCards.length
+            ? `<button class="btn btn-danger" data-act="retry-ng">🔥 詰まった ${r.ngCards.length}問を再挑戦</button>`
+            : `<button class="btn btn-primary" data-act="go-list">一覧へ戻る</button>`
+          }
+          <button class="btn" data-act="go-list">一覧へ戻る</button>
+        </div>
+        ${r.ngCards.length ? (r.sentInbox
+          ? `<a class="btn btn-ok btn-block" href="${esc(inboxLink)}">🎧 転送済み！学習ノートの耳トレで聞き流す →</a>`
+          : `<button class="btn btn-ok btn-block" data-act="send-ng-inbox">📥 詰まった ${r.ngCards.length}文を学習ノートの耳トレへ送る</button>`
+        ) : ''}
+      </div>
+    </div>
+
+    ${r.ngCards.length ? `
+      <div class="card">
+        <div class="card-title">今回詰まったフレーズ（${r.ngCards.length}文）</div>
+        ${r.ngCards.map((c, i) => `
+          <div class="word-row">
+            <div style="flex:1;min-width:0;">
+              <div class="fr-text" style="font-size:14.5px;">${esc(c.fr)}</div>
+              ${ui.showKana && c.kana ? `<div class="kana-text">${esc(c.kana)}</div>` : ''}
+              <div class="muted">${esc(c.ja)}</div>
+            </div>
+            <button class="btn btn-sm btn-soft" data-act="say-sum-ng" data-i="${i}">🔊</button>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
+}
+
+function viewSettings() {
+  return `
+    <div class="between" style="margin-bottom:10px;">
+      <button class="btn btn-sm" data-act="go-list">← 一覧へ</button>
+      <button class="btn btn-sm" data-act="reload-files">🔄 外部JSON再読込</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">口述・瞬間仏作文 JSON 手動取り込み（6種誤取込ガード付）</div>
+      <p class="muted" style="margin:0 0 8px;">speaking.html 用JSON（cards配列／プレゼン形式）専用です。他アプリ用JSONは自動でブロックします。</p>
+      <textarea class="textarea" id="spk-json" placeholder="ここに口述・瞬間仏作文用JSONを貼り付け..."></textarea>
+      <button class="btn btn-primary btn-block" style="margin-top:8px;" data-act="import-spk">📥 デッキを取り込む</button>
+      ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
+      ${store.customDecks.length ? `
+        <div style="margin-top:12px;">
+          <div class="muted" style="margin-bottom:6px;">端末内（手動取込）のデッキ（${store.customDecks.length}件）</div>
+          ${store.customDecks.map(d => `
+            <div class="between" style="padding:7px 0;border-top:1px solid var(--border);">
+              <span style="font-size:13.5px;font-weight:600;">[${esc(d.grade)}] ${esc(d.title)}</span>
+              <button class="btn btn-sm btn-danger" data-act="del-custom" data-id="${esc(d.id)}">削除</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+
+    ${speech.renderVoiceCard({
+      extraBtnHtml: `<button class="btn btn-sm btn-block" data-act="toggle-kana">カナ表示：${ui.showKana ? 'ON' : 'OFF'}</button>`
+    })}
+
+    <div class="card">
+      <div class="card-title">自動検出ファイル（オフライン自動キャッシュ対応）</div>
+      ${AUTO_FILES.map(f => `<div class="between" style="padding:5px 0;font-size:13.5px;"><code>${esc(f.file)}</code><span class="muted">${esc(fileStatus[f.file] || '確認中...')}</span></div>`).join('')}
+    </div>
+  `;
+}
+
+function render() {
+  const rateBtn = document.getElementById('hdr-rate');
+  if (rateBtn) rateBtn.textContent = fmtRate(ui.rate);
+  const main = document.getElementById('app');
+  if (ui.view === 'list') main.innerHTML = viewList();
+  else if (ui.view === 'train') main.innerHTML = viewTrain();
+  else if (ui.view === 'pres') main.innerHTML = viewPresentation();
+  else if (ui.view === 'summary') main.innerHTML = viewSummary();
+  else main.innerHTML = viewSettings();
+}
+
+async function loadRemoteFiles() {
+  const res = await loadRemoteJsonFiles(AUTO_FILES, normalizeDeck);
+  remoteDecks = res.items;
+  fileStatus = res.status;
+  render();
+}
+
+/* =========================================================
+   6. EVENTS, SYNC & INIT
+   ========================================================= */
+speech.bindVoiceSettings(() => {
+  if (ui.view === 'settings' && document.activeElement?.id !== 'spk-json') render();
+});
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+
+  if (act === 'go-list') { stopTimers(); speech.stop(); ui.sess = null; ui.pres = null; ui.view = 'list'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'go-settings') { stopTimers(); speech.stop(); ui.sess = null; ui.pres = null; ui.view = 'settings'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'set-grade') { ui.grade = el.dataset.grade; render(); return; }
+  if (act === 'set-mode-filter') { ui.modeFilter = el.dataset.m; render(); return; }
+  if (act === 'toggle-rate') { ui.rate = cycleRate(ui.rate); render(); showToast(`読み上げ速度：${fmtRate(ui.rate)}`); return; }
+  if (act === 'toggle-kana') { ui.showKana = !ui.showKana; savePrefs({ showKana: ui.showKana }); render(); return; }
+  if (act === 'toggle-autospeak') { ui.autoSpeakAns = !ui.autoSpeakAns; render(); return; }
+  if (act === 'cycle-cd') {
+    const opts = [0, 3, 5, 8];
+    ui.countdownSec = opts[(opts.indexOf(ui.countdownSec) + 1) % opts.length];
+    if (ui.sess && !ui.sess.revealed && !ui.handsFreeRunning) {
+      ui.sess.remain = ui.countdownSec;
+      if (ui.countdownSec > 0 && ui.sess.deck.mode === 'instant') startCardCountdown();
+      else stopTimers();
+    }
+    render(); showToast(`カウントダウン：${ui.countdownSec ? `${ui.countdownSec}秒` : 'OFF'}`); return;
+  }
+  if (act === 'reload-files') { loadRemoteFiles(); showToast('外部ファイルを再読込しました'); return; }
+
+  if (act === 'start-deck') { startTrainDeck(el.dataset.id, false); return; }
+  if (act === 'start-weak') { startTrainDeck(el.dataset.id, true); return; }
+  if (act === 'start-hf') { startTrainDeck(el.dataset.id, false); runHandsFreeLoop(); return; }
+  if (act === 'pres-draw') {
+    const deck = getAllDecks().find(d => d.id === el.dataset.id);
+    if (deck) openPresPicker(deck, true);
+    return;
+  }
+
+  if (act === 'import-spk') {
+    const ta = document.getElementById('spk-json');
+    const res = parseJsonInput(ta ? ta.value : '', 'speaking');
+    if (!res.ok) { ui.importMsg = res.msg; ui.importOk = false; render(); showToast('取り込みを中止しました'); return; }
+    const valid = res.items.map((x, i) => normalizeDeck(x, i)).filter(Boolean);
+    if (!valid.length) { ui.importMsg = '有効な口述デッキが含まれていません。'; ui.importOk = false; render(); return; }
+    let added = 0, updated = 0;
+    valid.forEach(nd => {
+      const idx = store.customDecks.findIndex(o => o.id === nd.id);
+      if (idx === -1) { store.customDecks.push(nd); added++; }
+      else { store.customDecks[idx] = nd; updated++; }
+    });
+    saveStore();
+    ui.importMsg = `取り込み完了：新規 ${added}件 ／ 更新 ${updated}件`;
+    ui.importOk = true;
+    if (ta) ta.value = '';
+    render(); showToast('デッキを取り込みました'); return;
+  }
+  if (act === 'del-custom') {
+    store.customDecks = store.customDecks.filter(d => d.id !== el.dataset.id);
+    saveStore(); render(); showToast('削除しました'); return;
+  }
+
+  // 瞬間仏作文・逐次通訳セッション操作
+  if (ui.sess) {
+    const card = ui.sess.cards[ui.sess.idx];
+    if (act === 'toggle-hf') {
+      if (ui.handsFreeRunning) { stopTimers(); speech.stop(); render(); }
+      else runHandsFreeLoop();
+      return;
+    }
+    if (act === 'say-ja') { speech.speak(card.ja, 'ja-JP', 1.0); return; }
+    if (act === 'toggle-ja-text') { ui.sess.showJaText = !ui.sess.showJaText; render(); return; }
+    if (act === 'show-hint') { ui.sess.showHint = true; render(); return; }
+    if (act === 'reveal-card') { revealCurrentCard(); return; }
+    if (act === 'say-fr') { speech.speak(card.fr, 'fr-FR', ui.rate); return; }
+    if (act === 'say-fr-slow') { speech.speak(card.fr, 'fr-FR', 0.75); return; }
+    if (act === 'send-card-inbox') {
+      const added = pushToInbox([{
+        id: `spk_${ui.sess.deck.id}_${card.id}`,
+        source: MODE_META[ui.sess.deck.mode]?.label || '口述',
+        grade: ui.sess.deck.grade,
+        label: ui.sess.deck.title,
+        fr: card.fr, kana: card.kana, ja: card.ja, note: card.note
+      }]);
+      showToast(added ? '学習ノートの耳トレへ送りました' : 'すでに転送済みです');
+      return;
+    }
+    if (act === 'judge-ok') { judgeCurrentCard(true); return; }
+    if (act === 'judge-ng') { judgeCurrentCard(false); return; }
+  }
+
+  // 2分間プレゼン操作
+  if (ui.pres) {
+    const p = ui.pres;
+    if (act === 'pres-redraw') { openPresPicker(p.deck, true); return; }
+    if (act === 'pres-back-pick') { stopTimers(); speech.stop(); p.card = null; p.phase = 'pick'; render(); return; }
+    if (act === 'pick-pres') {
+      p.card = p.pool[Number(el.dataset.i)];
+      p.phase = 'prep'; p.remainSec = 30; p.running = false; p.memo = ''; p.qaOpen = {};
+      render(); return;
+    }
+    if (act === 'pres-start-prep') { startPresTimer('prep', 30); return; }
+    if (act === 'pres-start-speak') { startPresTimer('speak', 120); return; }
+    if (act === 'pres-finish') { completePresentation(); return; }
+    if (act === 'pres-skip-review') { stopTimers(); p.running = false; p.phase = 'review'; render(); return; }
+    if (act === 'pres-play-all') {
+      if (p.playingAll) { p.playingAll = false; p.playingIdx = -1; speech.stop(); render(); }
+      else playPresScriptAll();
+      return;
+    }
+    if (act === 'pres-play-sent') {
+      const sents = splitSentences(p.card.scriptFr);
+      const i = Number(el.dataset.i);
+      if (sents[i]) speech.speak(sents[i], 'fr-FR', ui.rate);
+      return;
+    }
+    if (act === 'pres-send-inbox') {
+      const sents = splitSentences(p.card.scriptFr);
+      const entries = sents.map((st, i) => ({
+        id: `spk_pres_${p.deck.id}_${p.card.id}_${i}`,
+        source: '2分プレゼン',
+        grade: p.deck.grade,
+        label: p.card.topicJa,
+        fr: st, kana: '', ja: `${p.card.topicJa}（${i + 1}/${sents.length}文目）`, note: ''
+      }));
+      const added = pushToInbox(entries);
+      showToast(added ? `${added}文を学習ノートの耳トレへ送りました` : 'すべて転送済みです');
+      return;
+    }
+    if (act === 'qa-play-q') {
+      const qa = p.card.qa[Number(el.dataset.qi)];
+      if (qa) speech.speak(qa.qFr, 'fr-FR', ui.rate);
+      return;
+    }
+    if (act === 'qa-open') {
+      const qi = Number(el.dataset.qi);
+      p.qaOpen[qi] = true; render();
+      const qa = p.card.qa[qi];
+      if (qa && ui.autoSpeakAns) speech.speak(qa.aFr, 'fr-FR', ui.rate);
+      return;
+    }
+    if (act === 'qa-play-a') {
+      const qa = p.card.qa[Number(el.dataset.qi)];
+      if (qa) speech.speak(qa.aFr, 'fr-FR', ui.rate);
+      return;
+    }
+  }
+
+  // サマリー操作
+  if (ui.lastSummary) {
+    const r = ui.lastSummary;
+    if (act === 'retry-ng') { startTrainDeck(r.deck.id, true); return; }
+    if (act === 'send-ng-inbox') {
+      const entries = r.ngCards.map(c => ({
+        id: `spk_${r.deck.id}_${c.id}`,
+        source: MODE_META[r.deck.mode]?.label || '口述',
+        grade: r.deck.grade,
+        label: r.deck.title,
+        fr: c.fr, kana: c.kana, ja: c.ja, note: c.note
+      }));
+      const added = pushToInbox(entries);
+      r.sentInbox = true; render();
+      showToast(added ? `${added}文を学習ノートの耳トレへ転送しました` : 'すべて転送済みです');
+      return;
+    }
+    if (act === 'say-sum-ng') {
+      const c = r.ngCards[Number(el.dataset.i)];
+      if (c) speech.speak(c.fr, 'fr-FR', ui.rate);
+      return;
+    }
+  }
+});
+
+document.addEventListener('input', (ev) => {
+  if (ev.target.id === 'consec-memo' && ui.sess) ui.sess.memo = ev.target.value;
+  if (ev.target.id === 'pres-memo' && ui.pres) ui.pres.memo = ev.target.value;
+});
+
+window.addEventListener('pagehide', () => { stopTimers(); speech.stop(); });
+
+onPrefsSync((synced) => {
+  ui.rate = synced.rate;
+  ui.showKana = synced.showKana;
+  if (document.activeElement?.id !== 'spk-json' && document.activeElement?.id !== 'consec-memo' && document.activeElement?.id !== 'pres-memo') {
+    render();
+  }
+});
+
+loadRemoteFiles();
+})();
+</script>
+</body>
+</html>

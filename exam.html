@@ -8,132 +8,38 @@
 <meta name="apple-mobile-web-app-title" content="仏検模試">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>仏検 模擬試験センター v1.0</title>
+<link rel="stylesheet" href="./shared.css">
+<title>仏検・案内士 模擬試験センター v2.0</title>
 <style>
-:root {
-  --blue: #2563eb;
-  --blue-dark: #1d4ed8;
-  --blue-soft: #eff6ff;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --ok: #16a34a;
-  --ok-soft: #f0fdf4;
-  --ng: #dc2626;
-  --ng-soft: #fef2f2;
-  --warn: #d97706;
-  --warn-soft: #fffbeb;
-  --radius: 14px;
-  --header-h: 52px;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body {
-  margin: 0; padding: 0; background: var(--bg); color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
-  line-height: 1.55; font-size: 15px; font-variant-numeric: tabular-nums;
-}
-input, textarea, select, button { font-family: inherit; }
-input, textarea, select { font-size: 16px; }
-
-.app-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border); padding: env(safe-area-inset-top) 14px 0;
-}
-.header-inner {
-  max-width: 720px; margin: 0 auto; height: var(--header-h);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.app-title { font-size: 16px; font-weight: 800; color: var(--blue); white-space: nowrap; }
-.header-actions { display: flex; align-items: center; gap: 6px; }
-
-.app-main {
-  max-width: 720px; margin: 0 auto;
-  padding: calc(var(--header-h) + env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 36px);
-}
-
-.card {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
-}
-.card-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.muted { color: var(--muted); font-size: 13px; }
-.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
-  background: var(--card); color: var(--text); font-size: 14px; font-weight: 600;
-  line-height: 1.2; white-space: nowrap; flex-shrink: 0; cursor: pointer; text-decoration: none;
-}
-.btn:active { opacity: .72; }
-.btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-.btn-soft { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue-dark); }
-.btn-danger { background: var(--ng-soft); border-color: #fecaca; color: var(--ng); }
-.btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
-.btn-block { width: 100%; display: flex; }
-
-.pill-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
-.pill-bar::-webkit-scrollbar { display: none; }
-.pill {
-  flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--card); color: var(--muted);
-  font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
-}
-.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
-.badge-blue { background: var(--blue-soft); color: var(--blue-dark); }
-.badge-ok { background: var(--ok-soft); color: var(--ok); }
-.badge-ng { background: var(--ng-soft); color: var(--ng); }
-.badge-warn { background: var(--warn-soft); color: var(--warn); }
-
-.input, .textarea, .select {
-  display: block; width: 100%; min-height: 44px; padding: 10px 12px;
-  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text);
-}
-.textarea { min-height: 130px; resize: vertical; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; }
-
-/* 試験中バー・タイマー */
+/* exam.html 専用スタイル（共通部品は shared.css） */
 .exam-sticky {
   position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top) + 6px); z-index: 10;
-  background: rgba(255,255,255,0.97); border: 1px solid #bfdbfe;
+  background: rgba(255, 255, 255, 0.97); border: 1px solid var(--blue-border);
   border-radius: 12px; padding: 9px 12px; margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(15,23,42,.06);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
 }
 .timer-val { font-size: 17px; font-weight: 800; color: var(--blue); }
 .timer-val.urgent { color: var(--ng); }
 .prog-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
 .prog-fill { height: 100%; background: var(--blue); transition: width .2s; }
 
-/* 問題UI */
 .sec-banner {
   background: var(--blue-soft); border-left: 4px solid var(--blue);
   border-radius: 0 10px 10px 0; padding: 9px 12px; margin-bottom: 10px;
 }
-.fr-text { font-size: 16px; font-weight: 700; color: var(--text); }
-.kana-text { font-size: 12.5px; color: var(--blue-dark); margin-top: 2px; }
-.dialogue-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 8px 0; white-space: pre-line; font-size: 15px; font-weight: 600; }
-
-.choice-btn {
-  width: 100%; text-align: left; padding: 11px 12px; margin-top: 7px;
-  border-radius: 10px; border: 1px solid var(--border); background: #fff;
-  font-size: 14.5px; font-weight: 500; cursor: pointer; display: flex; align-items: flex-start; gap: 8px;
+.dialogue-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; margin: 8px 0; white-space: pre-line; font-size: 15px; font-weight: 600;
 }
+
+.choice-btn { display: flex; align-items: flex-start; gap: 8px; }
 .choice-num {
   width: 22px; height: 22px; border-radius: 999px; background: var(--bg); color: var(--muted);
-  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
 }
-.choice-btn.selected { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-dark); font-weight: 700; }
 .choice-btn.selected .choice-num { background: var(--blue); color: #fff; }
-.choice-btn.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
 .choice-btn.ok .choice-num { background: var(--ok); color: #fff; }
-.choice-btn.ng { background: var(--ng-soft); border-color: var(--ng); color: var(--ng); font-weight: 700; }
 .choice-btn.ng .choice-num { background: var(--ng); color: #fff; }
 
 /* 並べ替えUI */
@@ -149,7 +55,6 @@ input, textarea, select { font-size: 16px; }
 .word-chip.in-tray { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-dark); }
 .word-chip.used { opacity: .3; pointer-events: none; }
 
-.explain-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 13.5px; }
 .q-nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 8px; }
 .q-dot {
   height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
@@ -160,20 +65,11 @@ input, textarea, select { font-size: 16px; }
 .q-dot.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
 .q-dot.ng { background: var(--ng-soft); border-color: var(--ng); color: var(--ng); }
 
-/* 成績バー */
 .score-hero { text-align: center; padding: 14px 8px; }
 .score-big { font-size: 40px; font-weight: 900; line-height: 1.1; }
 .bar-row { margin-bottom: 9px; }
 .bar-bg { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
 .bar-fill { height: 100%; border-radius: 999px; }
-
-.toast {
-  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px);
-  transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
-  background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
-  font-size: 13px; font-weight: 600; z-index: 50; transition: all .2s; max-width: 90vw; text-align: center;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -182,7 +78,7 @@ input, textarea, select { font-size: 16px; }
   <div class="header-inner">
     <div class="row" style="gap:6px;">
       <a id="back-link" class="btn btn-sm" href="./index.html">← ノート</a>
-      <div class="app-title">仏検 模擬試験</div>
+      <div class="app-title">仏検・案内士 模試</div>
     </div>
     <div class="header-actions">
       <button class="btn btn-sm" data-act="go-history">成績</button>
@@ -194,22 +90,28 @@ input, textarea, select { font-size: 16px; }
 <main id="app" class="app-main"></main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="./shared.js"></script>
 <script>
 (() => {
 'use strict';
 
+const {
+  KEYS, APPS, esc, fmtRate, fmtClock, normText, normNum,
+  readLS, writeLS, showToast, buildHref, initBackLink,
+  loadPrefs, savePrefs, cycleRate, onPrefsSync,
+  speech, loadRemoteJsonFiles, parseJsonInput,
+  markStudyToday, pushToInbox
+} = window.FK;
+
 /* =========================================================
-   1. CONFIG, SHARED KEYS & STARTER TRIAL EXAM (5級全11形式体験)
+   1. CONFIG, AUTO-LOAD FILES & STARTERS (5級＋全国通訳案内士)
    ========================================================= */
-const EXAM_STORAGE_KEY = 'futsuken_exam_app_v1';
-const NOTE_STORAGE_KEY = 'futsuken_study_app_v1';
-const PREFS_KEY = 'futsuken_ui_prefs_v1';
-const GRADES = ['5級', '4級', '3級'];
-const RATES = [1.0, 0.75, 0.5];
+const EXAM_GRADES = ['5級', '4級', '3級', '準2級', '2級', '案内士'];
 const AUTO_FILES = [
   { file: 'exam_g5.json', grade: '5級' },
   { file: 'exam_g4.json', grade: '4級' },
-  { file: 'exam_g3.json', grade: '3級' }
+  { file: 'exam_g3.json', grade: '3級' },
+  { file: 'exam_guide.json', grade: '案内士' }
 ];
 
 const STARTER_EXAMS = [
@@ -240,7 +142,7 @@ const STARTER_EXAMS = [
         part: 'written', code: '筆記 大問3', title: '語順（並べ替え）',
         instruction: '語句を正しい順にタップして、日本文に合うフランス語を完成させなさい。',
         questions: [
-          { id: 't3', type: 'order', points: 8, prompt: '「私は毎朝、コーヒーを飲みません」', words: ['ne', 'bois', 'Je', 'café', 'pas', 'de'], answer: 'Je ne bois pas de café', kana: 'ジュ ヌ ボワ パ ドゥ カフェ', explain: '動詞 bois を ne ... pas で挟み、否定文の直接目的語なので部分冠詞 du は de に変わります。' }
+          { id: 't3', type: 'order', points: 8, prompt: '「私はコーヒーを飲みません」', words: ['ne', 'bois', 'Je', 'café', 'pas', 'de'], answer: 'Je ne bois pas de café', kana: 'ジュ ヌ ボワ パ ドゥ カフェ', explain: '動詞 bois を ne ... pas で挟み、否定文の直接目的語なので部分冠詞 du は de に変わります。' }
         ]
       },
       {
@@ -261,14 +163,14 @@ const STARTER_EXAMS = [
         part: 'written', code: '筆記 大問6', title: '状況に合う表現',
         instruction: '状況に最もふさわしいフランス語を選びなさい。',
         questions: [
-          { id: 't6', type: 'choice', points: 8, prompt: '【状況】友人が「明日フランスへ旅行に行くんだ」と言ったときの一言は？', fr: '', choices: ['Bon appétit !', 'Bon voyage !', 'De rien.', 'Ce n\'est pas grave.'], answer: 1, explain: '旅立つ人へ贈る挨拶は Bon voyage !（良い旅を！）です。' }
+          { id: 't6', type: 'choice', points: 8, prompt: '【状況】友人が「明日フランスへ旅行に行くんだ」と言ったときの一言は？', fr: '', kana: 'ボン ヴォワイヤージュ！', choices: ['Bon appétit !', 'Bon voyage !', 'De rien.', "Ce n'est pas grave."], answer: 1, explain: '旅立つ人へ贈る挨拶は Bon voyage !（良い旅を！）です。' }
         ]
       },
       {
         part: 'written', code: '筆記 大問7', title: '会話文の完成',
         instruction: '会話の空欄に入る最も適切な表現を選びなさい。',
         questions: [
-          { id: 't7', type: 'choice', points: 8, prompt: 'パン屋さんでの会話', fr: "— Bonjour monsieur, ___ une baguette, s'il vous plaît.\n— Voilà monsieur, un euro vingt.", kana: 'ボンジュール ムスュ、ジュ ヴドレ ユヌ バゲット、スィル ヴ プレ', choices: ['je suis', 'je voudrais', 'j\'habite', 'je vais'], answer: 1, explain: 'お店での丁寧な注文には Je voudrais ... , s\'il vous plaît. を使います。' }
+          { id: 't7', type: 'choice', points: 8, prompt: 'パン屋さんでの会話', fr: "— Bonjour monsieur, ___ une baguette, s'il vous plaît.\n— Voilà monsieur, un euro vingt.", kana: 'ボンジュール ムスュ、ジュ ヴドレ ユヌ バゲット、スィル ヴ プレ', choices: ['je suis', 'je voudrais', "j'habite", 'je vais'], answer: 1, explain: "お店での丁寧な注文には Je voudrais ... , s'il vous plaît. を使います。" }
         ]
       },
       {
@@ -282,21 +184,64 @@ const STARTER_EXAMS = [
         part: 'listening', code: '聞き取り 大問2', title: '数字の聞き取り（記入）',
         instruction: '音声を聞いて、聞こえた数字を半角数字で入力しなさい。',
         questions: [
-          { id: 't9', type: 'number', points: 10, audio: "Ce livre coûte soixante-quinze euros.", kana: 'ス リーヴル クット ソワサント キャン ズーロ', prompt: 'この本は何ユーロですか？（数字のみ入力）', answer: '75', explain: 'soixante-quinze ＝ 60 + 15 ＝ 75（ユーロ）です。' }
+          { id: 't9', type: 'number', points: 10, audio: 'Ce livre coûte soixante-quinze euros.', kana: 'ス リーヴル クット ソワサント キャン ズーロ', prompt: 'この本は何ユーロですか？（数字のみ入力）', answer: '75', explain: 'soixante-quinze ＝ 60 + 15 ＝ 75（ユーロ）です。' }
         ]
       },
       {
         part: 'listening', code: '聞き取り 大問3', title: '短文の内容理解',
         instruction: '音声を聞いて、内容と合っているものを選びなさい。',
         questions: [
-          { id: 't10', type: 'choice', points: 10, audio: "Le dimanche matin, je vais au parc et je fais du vélo.", kana: 'ル ディマンシュ マタン、ジュ ヴェ オ パルク エ ジュ フェ デュ ヴェロ', prompt: '話している内容と一致するものはどれ？', choices: ['日曜の朝、公園で自転車に乗る。', '土曜の夜、映画館へ行く。', '日曜の午後、駅前のカフェでケーキを食べる。', '毎週月曜、自転車で職場へ通う。'], answer: 0, explain: 'Le dimanche matin（日曜の朝）+ je vais au parc（公園へ行く）+ je fais du vélo（自転車に乗る）。' }
+          { id: 't10', type: 'choice', points: 10, audio: 'Le dimanche matin, je vais au parc et je fais du vélo.', kana: 'ル ディマンシュ マタン、ジュ ヴェ オ パルク エ ジュ フェ デュ ヴェロ', prompt: '話している内容と一致するものはどれ？', choices: ['日曜の朝、公園で自転車に乗る。', '土曜の夜、映画館へ行く。', '日曜の午後、駅前のカフェでケーキを食べる。', '毎週月曜、自転車で職場へ通う。'], answer: 0, explain: 'Le dimanche matin（日曜の朝）+ je vais au parc（公園へ行く）+ je fais du vélo（自転車に乗る）。' }
         ]
       },
       {
         part: 'listening', code: '聞き取り 大問4', title: '性数・肯定否定の聞き分け',
         instruction: '音声を聞いて、正しい状況を選びなさい。',
         questions: [
-          { id: 't11', type: 'choice', points: 10, audio: "Ils ont deux petits chats blancs, mais ils n'ont pas de chien.", kana: 'イ ルゾン ドゥ プティ シャ ブラン、メ イル ノン パ ドゥ シアン', prompt: '聞こえた文の内容として正しいものは？', choices: ['小さな白い猫を2匹飼っていて、犬は飼っていない。', '白い犬を2匹飼っていて、猫は飼っていない。', '大きな黒い猫を1匹と犬を2匹飼っている。', 'ペットは何も飼っていない。'], answer: 0, explain: 'Ils ont deux petits chats blancs（小さな白い猫を2匹飼っている）+ mais ils n\'ont pas de chien（しかし犬は飼っていない）。' }
+          { id: 't11', type: 'choice', points: 10, audio: "Ils ont deux petits chats blancs, mais ils n'ont pas de chien.", kana: 'イ ルゾン ドゥ プティ シャ ブラン、メ イル ノン パ ドゥ シアン', prompt: '聞こえた文の内容として正しいものは？', choices: ['小さな白い猫を2匹飼っていて、犬は飼っていない。', '白い犬を2匹飼っていて、猫は飼っていない。', '大きな黒い猫を1匹と犬を2匹飼っている。', 'ペットは何も飼っていない。'], answer: 0, explain: "Ils ont deux petits chats blancs（小さな白い猫を2匹飼っている）+ mais ils n'ont pas de chien（しかし犬は飼っていない）。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'starter_exam_guide_trial',
+    grade: '案内士',
+    title: '全国通訳案内士 1次試験 4科目お試し模試',
+    subtitle: '日本地理・日本歴史・一般常識・通訳案内の実務（各2問＝全8問・合格目安70%）',
+    passScore: 70,
+    writtenMin: 10,
+    listeningMin: 0,
+    sections: [
+      {
+        part: 'written', code: '日本地理', title: '世界自然遺産・温泉地',
+        instruction: '日本の地理・観光資源に関する最も適切な選択肢を1つ選びなさい。',
+        questions: [
+          { id: 'g1', type: 'choice', points: 12, prompt: '1993年に白神山地とともに日本で最初にユネスコ世界自然遺産へ登録された島はどれか？', choices: ['屋久島（鹿児島県）', '知床（北海道）', '小笠原諸島（東京都）', '西表島（沖縄県）'], answer: 0, explain: '1993年に白神山地と屋久島が日本初の世界自然遺産に登録されました。樹齢数千年の屋久杉で知られます。' },
+          { id: 'g2', type: 'choice', points: 13, prompt: '源泉数および湧出量の両方で全国1位を誇り、別府温泉や由布院温泉を擁する都道府県はどれか？', choices: ['群馬県', '静岡県', '大分県', '熊本県'], answer: 2, explain: '大分県は源泉数・湧出量ともに日本一の「おんせん県」で、別府八湯や由布院温泉が訪日客にも人気です。' }
+        ]
+      },
+      {
+        part: 'written', code: '日本歴史', title: '世界文化遺産・建築史',
+        instruction: '日本の歴史・文化財に関する最も適切な選択肢を1つ選びなさい。',
+        questions: [
+          { id: 'g3', type: 'choice', points: 12, prompt: '1993年に「法隆寺地域の仏教建造物」とともに日本で最初にユネスコ世界文化遺産へ登録された城郭はどれか？', choices: ['松本城', '姫路城', '彦根城', '犬山城'], answer: 1, explain: '兵庫県の姫路城（白鷺城）は、法隆寺とともに1993年に日本初の世界文化遺産に登録されました。' },
+          { id: 'g4', type: 'choice', points: 13, prompt: '京都の鹿苑寺（金閣寺）の舎利殿を造営した、室町幕府の第3代将軍は誰か？', choices: ['足利尊氏', '足利義満', '足利義政', '織田信長'], answer: 1, explain: '金閣（鹿苑寺）は第3代将軍・足利義満（北山文化）、銀閣（慈照寺）は第8代将軍・足利義政（東山文化）です。' }
+        ]
+      },
+      {
+        part: 'written', code: '一般常識', title: '日本文化・インバウンド制度',
+        instruction: '日本の文化や観光制度に関する最も適切な選択肢を1つ選びなさい。',
+        questions: [
+          { id: 'g5', type: 'choice', points: 12, prompt: '「和食；日本人の伝統的な食文化」がユネスコ無形文化遺産に登録された年はいつか？', choices: ['2005年', '2013年', '2019年', '2022年'], answer: 1, explain: '「和食」は2013年12月にユネスコ無形文化遺産に登録されました。' },
+          { id: 'g6', type: 'choice', points: 13, prompt: '訪日外国人旅行者向けの消費税免税（Tax-Free）購入の原則として正しいものはどれか？', choices: ['日本国内で消費する飲食代も免税対象になる', '通常生活の用に供する物品を、国外へ持ち出す目的で非居住者が購入する場合が対象', 'パスポートの提示は不要で、クレジットカードのみで免税になる', '日本に長期居住している外国人も常に免税対象になる'], answer: 1, explain: '免税は原則として「非居住者（短期滞在者等）」が「日本国外へ持ち出す」目的で購入する通常生活用品が対象です。' }
+        ]
+      },
+      {
+        part: 'written', code: '通訳案内の実務', title: '日本文化のマナー・危機管理',
+        instruction: '訪日客への案内実務として最も適切なものを1つ選びなさい。',
+        questions: [
+          { id: 'g7', type: 'choice', points: 12, prompt: '一般的な神社（出雲大社など一部例外を除く）での標準的な参拝作法として案内すべき手順はどれか？', choices: ['一拝四拍手一拝', '二拝二拍手一拝', '拍手はせず合掌して一拝', '三拝三拍手一拝'], answer: 1, explain: '一般的な神社は「二拝二拍手一拝（二礼二拍手一礼）」、寺院では拍手を打たず静かに合掌します。' },
+          { id: 'g8', type: 'choice', points: 13, prompt: 'ツアー中に参加者が急な発熱と腹痛を訴えた場合、通訳案内士の初期対応として最も適切なものはどれか？', choices: ['手持ちの市販薬をすぐに飲ませて様子を見る', 'ツアーの進行を優先し、ホテル到着まで我慢してもらう', '安全を確保して症状を確認し、医療機関・救急の手配と旅行会社への連絡を行う', '他の参加者に通訳を任せて自分はバスに残る'], answer: 2, explain: '通訳案内士が自己判断で医薬品を提供することは避け、安全確保・医療機関の手配・手配元（旅行会社）への報告を迅速に行います。' }
         ]
       }
     ]
@@ -304,53 +249,16 @@ const STARTER_EXAMS = [
 ];
 
 /* =========================================================
-   2. STATE, STORAGE & SHARED PREFS
+   2. STATE & NORMALIZATION
    ========================================================= */
-function loadPrefs() {
-  try {
-    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-    return {
-      rate: RATES.includes(Number(p.rate)) ? Number(p.rate) : 1.0,
-      showKana: typeof p.showKana === 'boolean' ? p.showKana : true,
-      voiceURI: typeof p.voiceURI === 'string' ? p.voiceURI : ''
-    };
-  } catch { return { rate: 1.0, showKana: true, voiceURI: '' }; }
-}
-function savePrefs() {
-  try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({
-      rate: ui.rate, showKana: ui.showKana, voiceURI: ui.voiceURI
-    }));
-  } catch {}
-}
-
 function loadStore() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || '{}');
-    return {
-      customExams: Array.isArray(raw.customExams) ? raw.customExams : [],
-      history: Array.isArray(raw.history) ? raw.history : []
-    };
-  } catch { return { customExams: [], history: [] }; }
+  const raw = readLS(KEYS.EXAM, {}) || {};
+  return {
+    customExams: Array.isArray(raw.customExams) ? raw.customExams : [],
+    history: Array.isArray(raw.history) ? raw.history : []
+  };
 }
-function saveStore() {
-  try { localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(store)); }
-  catch { showToast('保存容量エラー'); }
-}
-
-function markStudyDateInNote() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || 'null');
-    if (!raw || typeof raw !== 'object') return;
-    const d = new Date();
-    const td = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    if (!Array.isArray(raw.studyDates)) raw.studyDates = [];
-    if (!raw.studyDates.includes(td)) {
-      raw.studyDates.push(td);
-      localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(raw));
-    }
-  } catch {}
-}
+function saveStore() { writeLS(KEYS.EXAM, store); }
 
 function normalizeExam(raw, idx = 0) {
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.sections) || !raw.sections.length) return null;
@@ -374,14 +282,22 @@ function normalizeExam(raw, idx = 0) {
     }))
   }));
   if (!sections.length) return null;
+
+  const hasWritten = sections.some(s => s.part === 'written');
+  const hasListening = sections.some(s => s.part === 'listening');
+  const wMin = Number.isFinite(Number(raw.writtenMin)) && Number(raw.writtenMin) >= 0
+    ? Number(raw.writtenMin) : (hasWritten ? 30 : 0);
+  const lMin = Number.isFinite(Number(raw.listeningMin)) && Number(raw.listeningMin) >= 0
+    ? Number(raw.listeningMin) : (hasListening ? 15 : 0);
+
   return {
     id: String(raw.id || `exam_${Date.now()}_${idx}`),
-    grade: GRADES.includes(raw.grade) ? raw.grade : '5級',
-    title: String(raw.title || '仏検 模擬試験'),
+    grade: EXAM_GRADES.includes(raw.grade) ? raw.grade : '5級',
+    title: String(raw.title || '模擬試験'),
     subtitle: String(raw.subtitle || ''),
     passScore: Number(raw.passScore) > 0 ? Number(raw.passScore) : 60,
-    writtenMin: Number(raw.writtenMin) > 0 ? Number(raw.writtenMin) : 30,
-    listeningMin: Number(raw.listeningMin) > 0 ? Number(raw.listeningMin) : 15,
+    writtenMin: wMin,
+    listeningMin: lMin,
     sections
   };
 }
@@ -394,20 +310,17 @@ const params = new URLSearchParams(location.search);
 
 const ui = {
   view: 'list',          // list | exam | result | history | settings
-  grade: GRADES.includes(params.get('grade')) ? params.get('grade') : '5級',
+  grade: EXAM_GRADES.includes(params.get('grade')) ? params.get('grade') : '5級',
   rate: prefs.rate,
   showKana: prefs.showKana,
-  voiceURI: prefs.voiceURI,
-  // 受験セッション
   sess: null,
   lastResult: null,
-  importMsg: ''
+  sentInbox: false,
+  importMsg: '',
+  importOk: true
 };
 
-if (params.get('from')) {
-  const bl = document.getElementById('back-link');
-  if (bl) bl.href = params.get('from');
-}
+initBackLink('back-link');
 
 function getAllExams() {
   const map = new Map();
@@ -420,7 +333,7 @@ function getAllExams() {
 function flattenExam(exam, filterFn = null) {
   const items = [];
   exam.sections.forEach((sec, si) => {
-    sec.questions.forEach((q, qi) => {
+    sec.questions.forEach((q) => {
       const item = { secIdx: si, sec, q, key: `${si}:${q.id}` };
       if (!filterFn || filterFn(item)) items.push(item);
     });
@@ -429,63 +342,46 @@ function flattenExam(exam, filterFn = null) {
 }
 
 /* =========================================================
-   3. SPEECH ENGINE (Audrey プレミアム最優先 + 2回本番再生)
+   3. FRENCH INBOX EXTRACTOR (誤答を自然な仏語文に変換して転送)
    ========================================================= */
-let playToken = 0;
-let cachedVoices = { fr: null, frList: [] };
-const voiceTag = (v) => `${v.name || ''} ${v.voiceURI || ''}`;
-
-function pickVoices() {
-  if (!('speechSynthesis' in window)) return;
-  const list = speechSynthesis.getVoices();
-  if (!list.length) return;
-  const frList = list.filter(v => /^fr(-|_)?/i.test(v.lang));
-  cachedVoices.frList = frList;
-  const manual = ui.voiceURI ? frList.find(v => v.voiceURI === ui.voiceURI || v.name === ui.voiceURI) : null;
-  cachedVoices.fr =
-    manual ||
-    frList.find(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v))) ||
-    frList.find(v => /audrey/i.test(voiceTag(v)) && /enhanced|拡張/i.test(voiceTag(v))) ||
-    frList.find(v => /audrey/i.test(voiceTag(v))) ||
-    frList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v)) && /fr-FR/i.test(v.lang)) ||
-    frList.find(v => /fr-FR/i.test(v.lang)) ||
-    frList[0] || null;
-}
-if ('speechSynthesis' in window) {
-  pickVoices();
-  speechSynthesis.onvoiceschanged = () => { pickVoices(); if (ui.view === 'settings') render(); };
+function hasFrenchLetters(s) {
+  return /[a-zA-Zéèêëàâçîïôùûüœæ]{2,}/.test(String(s || ''));
 }
 
-const waitMs = (ms) => new Promise(r => setTimeout(r, ms));
-function stopSpeech() {
-  playToken++;
-  if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch {} }
-}
-async function speakOnce(text, rate, tok) {
-  if (!text || !('speechSynthesis' in window) || tok !== playToken) return;
-  pickVoices();
-  try { speechSynthesis.cancel(); } catch {}
-  await waitMs(50);
-  if (tok !== playToken) return;
-  await new Promise(resolve => {
-    let doneFlag = false;
-    const done = () => { if (!doneFlag) { doneFlag = true; clearTimeout(wd); resolve(); } };
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'fr-FR'; u.rate = rate;
-    if (cachedVoices.fr) { u.voice = cachedVoices.fr; if (cachedVoices.fr.lang) u.lang = cachedVoices.fr.lang; }
-    u.onend = done; u.onerror = done;
-    const wd = setTimeout(() => { try { speechSynthesis.cancel(); } catch {} done(); }, 25000);
-    try { speechSynthesis.speak(u); } catch { done(); }
-  });
-}
-async function playAudio(text, times = 1) {
-  stopSpeech();
-  const tok = playToken;
-  for (let i = 0; i < times; i++) {
-    if (tok !== playToken) break;
-    await speakOnce(text, ui.rate, tok);
-    if (i < times - 1 && tok === playToken) await waitMs(1100);
+function buildFrenchSentenceForInbox(q) {
+  if (q.audio && hasFrenchLetters(q.audio)) return q.audio.trim();
+  if (q.type === 'order' && hasFrenchLetters(q.answer)) return String(q.answer).trim();
+  if (q.fr && hasFrenchLetters(q.fr)) {
+    let text = q.fr;
+    if (q.type === 'choice' && text.includes('___')) {
+      const ansTxt = String(q.choices[q.answer] || '');
+      const parts = ansTxt.includes('/') ? ansTxt.split(/\s*\/\s*/) : [ansTxt];
+      let pi = 0;
+      text = text.replace(/___+/g, () => parts[pi++] ?? ansTxt);
+    }
+    return text.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
   }
+  if (q.type === 'choice') {
+    const ansTxt = String(q.choices[q.answer] || '');
+    if (hasFrenchLetters(ansTxt)) return ansTxt.trim();
+  }
+  return '';
+}
+
+function buildInboxEntry(exam, item) {
+  const q = item.q;
+  const fr = buildFrenchSentenceForInbox(q);
+  if (!fr) return null;
+  return {
+    id: `exam_${exam.id}_${item.key}`,
+    source: '模擬試験',
+    grade: exam.grade,
+    label: `${item.sec.code}`,
+    fr,
+    kana: q.kana || '',
+    ja: q.prompt || item.sec.title,
+    note: q.explain || ''
+  };
 }
 
 /* =========================================================
@@ -511,21 +407,6 @@ function startTimer() {
   }, 1000);
 }
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const fmtRate = (r) => `${r.toFixed(r === 0.75 ? 2 : 1)}x`;
-const fmtClock = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-const normText = (s) => String(s || '').normalize('NFC').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.?!。！？]+$/g, '').toLowerCase();
-const normNum = (s) => String(s || '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[^0-9.,]/g, '').trim();
-
-let toastTimer = null;
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  if (!el) return;
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-}
-
 function isQuestionCorrect(q, ans) {
   if (ans === undefined || ans === null || ans === '') return false;
   if (q.type === 'choice') return Number(ans) === q.answer;
@@ -544,9 +425,10 @@ function hasAnswered(q, ans) {
 }
 
 function startSession(examId, mode = 'mock', sectionIdx = null, retryWrongKeys = null) {
-  stopSpeech(); stopTimer();
+  speech.stop(); stopTimer();
   const exam = getAllExams().find(e => e.id === examId);
   if (!exam) return;
+
   let items;
   if (retryWrongKeys && retryWrongKeys.length) {
     const keySet = new Set(retryWrongKeys);
@@ -558,7 +440,7 @@ function startSession(examId, mode = 'mock', sectionIdx = null, retryWrongKeys =
   }
   if (!items.length) { showToast('対象の問題がありません'); return; }
 
-  const totalMin = sectionIdx !== null ? 15 : (exam.writtenMin + exam.listeningMin);
+  const totalMin = Math.max(1, sectionIdx !== null ? 15 : (exam.writtenMin + exam.listeningMin));
   ui.sess = {
     exam, mode, items, idx: 0,
     answers: {}, checked: {},
@@ -567,6 +449,7 @@ function startSession(examId, mode = 'mock', sectionIdx = null, retryWrongKeys =
     showJump: false,
     titleSuffix: retryWrongKeys ? '（誤答リベンジ）' : sectionIdx !== null ? `（${exam.sections[sectionIdx].code}）` : ''
   };
+  ui.sentInbox = false;
   ui.view = 'exam';
   if (mode === 'mock') startTimer();
   render();
@@ -575,18 +458,24 @@ function startSession(examId, mode = 'mock', sectionIdx = null, retryWrongKeys =
 
 function finishExam() {
   if (!ui.sess) return;
-  stopTimer(); stopSpeech();
+  stopTimer(); speech.stop();
   const { exam, items, answers, mode, startedAt, titleSuffix } = ui.sess;
   let earned = 0, maxPts = 0, correctCnt = 0;
   let wEarned = 0, wMax = 0, lEarned = 0, lMax = 0;
   const secMap = new Map();
   const wrongKeys = [];
+  const wrongInboxEntries = [];
 
   items.forEach(it => {
     const ok = isQuestionCorrect(it.q, answers[it.key]);
     const pts = it.q.points;
     maxPts += pts;
-    if (ok) { earned += pts; correctCnt++; } else wrongKeys.push(it.key);
+    if (ok) { earned += pts; correctCnt++; }
+    else {
+      wrongKeys.push(it.key);
+      const entry = buildInboxEntry(exam, it);
+      if (entry) wrongInboxEntries.push(entry);
+    }
     if (it.sec.part === 'listening') { lMax += pts; if (ok) lEarned += pts; }
     else { wMax += pts; if (ok) wEarned += pts; }
     if (!secMap.has(it.secIdx)) secMap.set(it.secIdx, { code: it.sec.code, title: it.sec.title, part: it.sec.part, ok: 0, total: 0 });
@@ -598,17 +487,21 @@ function finishExam() {
   const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
   const passed = pct >= exam.passScore;
 
-  const rec = {
+  store.history.unshift({
     date: new Date().toLocaleDateString('ja-JP'),
     examId: exam.id, grade: exam.grade, title: exam.title + titleSuffix,
     mode, pct, earned, maxPts, correctCnt, totalCnt: items.length, passed, elapsedSec
-  };
-  store.history.unshift(rec);
+  });
   if (store.history.length > 50) store.history.length = 50;
   saveStore();
-  markStudyDateInNote();
+  markStudyToday();
 
-  ui.lastResult = { exam, items, answers, earned, maxPts, pct, correctCnt, wEarned, wMax, lEarned, lMax, passed, elapsedSec, sections: [...secMap.values()], wrongKeys, titleSuffix };
+  ui.lastResult = {
+    exam, items, answers, earned, maxPts, pct, correctCnt,
+    wEarned, wMax, lEarned, lMax, passed, elapsedSec,
+    sections: [...secMap.values()], wrongKeys, wrongInboxEntries, titleSuffix
+  };
+  ui.sentInbox = false;
   ui.sess = null;
   ui.view = 'result';
   render();
@@ -619,8 +512,12 @@ function finishExam() {
    5. VIEWS
    ========================================================= */
 function viewList() {
-  const exams = getAllExams().filter(e => e.grade === ui.grade);
-  const pills = GRADES.map(g => `<button class="pill ${ui.grade === g ? 'active' : ''}" data-act="set-grade" data-grade="${esc(g)}">${esc(g)}</button>`).join('');
+  const all = getAllExams();
+  const exams = all.filter(e => e.grade === ui.grade);
+  const pills = EXAM_GRADES.map(g => {
+    const cnt = all.filter(e => e.grade === g).length;
+    return `<button class="pill ${ui.grade === g ? 'active' : ''}" data-act="set-grade" data-grade="${esc(g)}">${esc(g)}${cnt ? ` (${cnt})` : ''}</button>`;
+  }).join('');
 
   return `
     <div class="pill-bar">${pills}</div>
@@ -629,23 +526,24 @@ function viewList() {
       const wCnt = allQ.filter(x => x.sec.part === 'written').length;
       const lCnt = allQ.filter(x => x.sec.part === 'listening').length;
       const totalPts = allQ.reduce((s, x) => s + x.q.points, 0);
+      const totalMin = Math.max(1, ex.writtenMin + ex.listeningMin);
       const best = store.history.filter(h => h.examId === ex.id && h.mode === 'mock').reduce((m, h) => Math.max(m, h.pct), -1);
       return `
         <div class="card">
           <div class="row" style="margin-bottom:4px;">
-            <span class="badge badge-blue">${esc(ex.grade)}</span>
-            <span class="badge" style="background:#f1f5f9;color:var(--muted);">全${allQ.length}問 / ${totalPts}点</span>
-            <span class="badge" style="background:#f1f5f9;color:var(--muted);">筆記${wCnt}・聞取${lCnt}</span>
+            <span class="badge ${ex.grade === '案内士' ? 'badge-warn' : 'badge-blue'}">${esc(ex.grade)}</span>
+            <span class="badge badge-gray">全${allQ.length}問 / ${totalPts}点</span>
+            <span class="badge badge-gray">${lCnt ? `筆記${wCnt}・聞取${lCnt}` : `筆記${wCnt}問`}</span>
             ${best >= 0 ? `<span class="badge ${best >= ex.passScore ? 'badge-ok' : 'badge-warn'}">最高 ${best}%</span>` : ''}
           </div>
           <div style="font-size:16.5px;font-weight:800;margin:4px 0 2px;">${esc(ex.title)}</div>
           ${ex.subtitle ? `<div class="muted" style="margin-bottom:10px;">${esc(ex.subtitle)}</div>` : ''}
           <div class="grid-2" style="margin-bottom:10px;">
-            <button class="btn btn-primary" data-act="start-mock" data-id="${esc(ex.id)}">⏱ 本番模試 (${ex.writtenMin + ex.listeningMin}分)</button>
+            <button class="btn btn-primary" data-act="start-mock" data-id="${esc(ex.id)}">⏱ 本番模試 (${totalMin}分)</button>
             <button class="btn btn-soft" data-act="start-practice" data-id="${esc(ex.id)}">📝 一問一答モード</button>
           </div>
           <details>
-            <summary class="muted" style="cursor:pointer;font-weight:600;padding:4px 0;">大問別にピンポイント特訓する（${ex.sections.length}大問）</summary>
+            <summary class="muted" style="cursor:pointer;font-weight:600;padding:4px 0;">大問・科目別にピンポイント特訓する（${ex.sections.length}枠）</summary>
             <div style="margin-top:8px;display:grid;gap:6px;">
               ${ex.sections.map((s, si) => `
                 <button class="btn btn-sm" style="justify-content:space-between;white-space:normal;text-align:left;" data-act="start-sec" data-id="${esc(ex.id)}" data-si="${si}">
@@ -660,7 +558,7 @@ function viewList() {
     }).join('') : `
       <div class="card">
         <div style="font-weight:700;margin-bottom:4px;">${esc(ui.grade)}の模擬試験はまだありません</div>
-        <div class="muted" style="margin-bottom:10px;">右上の ⚙ 設定から想定問題集JSONを貼り付けるか、同フォルダに <code>exam_g${ui.grade[0]}.json</code> を配置すると自動読込されます。</div>
+        <div class="muted" style="margin-bottom:10px;">右上の ⚙ 設定から想定問題集JSONを貼り付けるか、同フォルダにJSONファイルを配置すると自動読込・オフライン保存されます。</div>
         <button class="btn btn-primary btn-sm" data-act="go-settings">⚙ JSONを取り込む</button>
       </div>
     `}
@@ -687,9 +585,7 @@ function viewExam() {
       </div>
     `;
   }
-  if (q.fr) {
-    qBody += `<div class="dialogue-box">${esc(q.fr)}</div>`;
-  }
+  if (q.fr) qBody += `<div class="dialogue-box">${esc(q.fr)}</div>`;
 
   if (q.type === 'choice') {
     qBody += q.choices.map((ch, ci) => {
@@ -732,11 +628,15 @@ function viewExam() {
     if (!checked) {
       checkArea = `<button class="btn btn-primary btn-block" style="margin-top:12px;" data-act="check-now">この問題を採点する</button>`;
     } else {
+      const canInbox = Boolean(buildInboxEntry(s.exam, it));
       checkArea = `
         <div class="explain-box">
-          <div class="row" style="margin-bottom:6px;">
-            <span class="badge ${okNow ? 'badge-ok' : 'badge-ng'}">${okNow ? '正解！' : '不正解'}</span>
-            ${q.type !== 'choice' ? `<strong>正解：${esc(q.answer)}</strong>` : ''}
+          <div class="between" style="margin-bottom:6px;">
+            <div class="row">
+              <span class="badge ${okNow ? 'badge-ok' : 'badge-ng'}">${okNow ? '正解！' : '不正解'}</span>
+              ${q.type !== 'choice' ? `<strong>正解：${esc(q.answer)}</strong>` : ''}
+            </div>
+            ${canInbox ? `<button class="btn btn-sm btn-ok" data-act="send-cur-inbox">📥 耳トレへ</button>` : ''}
           </div>
           ${q.audio ? `<div class="fr-text" style="font-size:14.5px;margin-bottom:3px;">${esc(q.audio)}</div>` : ''}
           ${ui.showKana && q.kana ? `<div class="kana-text" style="margin-bottom:4px;">${esc(q.kana)}</div>` : ''}
@@ -801,6 +701,7 @@ function viewExam() {
 function viewResult() {
   const r = ui.lastResult;
   if (!r) { ui.view = 'list'; return viewList(); }
+  const inboxLink = buildHref(APPS.STUDY, { tab: 'ear', radio: 'inbox' });
 
   return `
     <div class="card score-hero">
@@ -812,31 +713,29 @@ function viewResult() {
         </span>
       </div>
       <div class="grid-3" style="margin-top:10px;">
-        <div style="background:var(--bg);padding:8px;border-radius:10px;">
-          <div style="font-weight:800;color:var(--blue);">${r.correctCnt}/${r.items.length}</div>
-          <div class="muted">正答数</div>
-        </div>
-        <div style="background:var(--bg);padding:8px;border-radius:10px;">
-          <div style="font-weight:800;color:var(--blue);">${r.wMax ? `${r.wEarned}/${r.wMax}` : '—'}</div>
-          <div class="muted">筆記</div>
-        </div>
-        <div style="background:var(--bg);padding:8px;border-radius:10px;">
-          <div style="font-weight:800;color:var(--blue);">${r.lMax ? `${r.lEarned}/${r.lMax}` : '—'}</div>
-          <div class="muted">聞き取り</div>
-        </div>
+        <div class="stat-box"><div class="stat-val" style="font-size:17px;">${r.correctCnt}/${r.items.length}</div><div class="stat-lbl">正答数</div></div>
+        <div class="stat-box"><div class="stat-val" style="font-size:17px;">${r.wMax ? `${r.wEarned}/${r.wMax}` : '—'}</div><div class="stat-lbl">筆記</div></div>
+        <div class="stat-box"><div class="stat-val" style="font-size:17px;">${r.lMax ? `${r.lEarned}/${r.lMax}` : '—'}</div><div class="stat-lbl">聞き取り</div></div>
       </div>
       <div class="muted" style="margin-top:8px;">所要時間：${fmtClock(r.elapsedSec)} ／ 学習カレンダーに記録済</div>
-      <div class="grid-2" style="margin-top:12px;">
-        ${r.wrongKeys.length
-          ? `<button class="btn btn-primary" data-act="retry-wrong">🔥 誤答 ${r.wrongKeys.length}問を再挑戦</button>`
-          : `<button class="btn btn-primary" data-act="go-list">模試一覧へ戻る</button>`
-        }
-        <button class="btn" data-act="go-list">一覧へ戻る</button>
+
+      <div style="display:grid;gap:8px;margin-top:12px;">
+        <div class="grid-2">
+          ${r.wrongKeys.length
+            ? `<button class="btn btn-primary" data-act="retry-wrong">🔥 誤答 ${r.wrongKeys.length}問を再挑戦</button>`
+            : `<button class="btn btn-primary" data-act="go-list">模試一覧へ戻る</button>`
+          }
+          <button class="btn" data-act="go-list">一覧へ戻る</button>
+        </div>
+        ${r.wrongInboxEntries.length ? (ui.sentInbox
+          ? `<a class="btn btn-ok btn-block" href="${esc(inboxLink)}">🎧 転送済み！学習ノートの耳トレで今すぐ聞く →</a>`
+          : `<button class="btn btn-ok btn-block" data-act="send-wrong-inbox">📥 仏語誤答 ${r.wrongInboxEntries.length}問を学習ノートの耳トレへ送る</button>`
+        ) : ''}
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">大問別スコア分析</div>
+      <div class="card-title">大問・科目別スコア分析</div>
       ${r.sections.map(sec => {
         const p = Math.round((sec.ok / sec.total) * 100);
         const col = p >= 80 ? 'var(--ok)' : p >= 60 ? 'var(--blue)' : 'var(--ng)';
@@ -854,7 +753,7 @@ function viewResult() {
 
     <div class="card">
       <div class="card-title">
-        <span>全問の見直し・解説（音声再生可）</span>
+        <span>全問の見直し・解説</span>
         <button class="btn btn-sm" data-act="toggle-rate">速度 ${fmtRate(ui.rate)}</button>
       </div>
       ${r.items.map((it, idx) => {
@@ -865,7 +764,7 @@ function viewResult() {
             ? (Array.isArray(ans) && ans.length ? ans.map(i => q.words[i]).join(' ') : '未解答')
             : (ans || '未解答');
         const ansDisp = q.type === 'choice' ? q.choices[q.answer] : q.answer;
-        const sayTxt = q.audio || (q.type === 'order' ? q.answer : q.fr);
+        const frComplete = buildFrenchSentenceForInbox(q);
         return `
           <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
             <div class="between">
@@ -873,7 +772,12 @@ function viewResult() {
                 <span class="badge ${ok ? 'badge-ok' : 'badge-ng'}">問${idx + 1} ${ok ? '○' : '×'}</span>
                 <span class="muted">${esc(it.sec.code)}</span>
               </div>
-              ${sayTxt ? `<button class="btn btn-sm btn-soft" data-act="say-review" data-i="${idx}">🔊 音声</button>` : ''}
+              ${frComplete ? `
+                <div class="row" style="gap:6px;">
+                  <button class="btn btn-sm btn-soft" data-act="say-review" data-i="${idx}">🔊</button>
+                  <button class="btn btn-sm btn-ok" data-act="send-one-inbox" data-i="${idx}">📥 耳トレ</button>
+                </div>
+              ` : ''}
             </div>
             <div style="font-weight:700;margin-top:4px;">${esc(q.prompt)}</div>
             ${q.audio ? `<div class="fr-text" style="font-size:14.5px;margin-top:3px;">🎧 ${esc(q.audio)}</div>` : q.fr ? `<div style="font-size:14px;margin-top:3px;white-space:pre-line;">${esc(q.fr)}</div>` : ''}
@@ -901,7 +805,7 @@ function viewHistory() {
         <div class="between" style="padding:10px 0;border-top:1px solid var(--border);">
           <div style="min-width:0;flex:1;">
             <div class="row" style="margin-bottom:2px;">
-              <span class="badge badge-blue">${esc(h.grade)}</span>
+              <span class="badge ${h.grade === '案内士' ? 'badge-warn' : 'badge-blue'}">${esc(h.grade)}</span>
               <span class="badge ${h.passed ? 'badge-ok' : 'badge-ng'}">${h.pct}点 (${h.correctCnt}/${h.totalCnt})</span>
               <span class="muted">${esc(h.date)}</span>
             </div>
@@ -914,8 +818,6 @@ function viewHistory() {
 }
 
 function viewSettings() {
-  pickVoices();
-  const curV = cachedVoices.fr;
   return `
     <div class="between" style="margin-bottom:10px;">
       <button class="btn btn-sm" data-act="go-list">← 模試一覧へ</button>
@@ -923,16 +825,16 @@ function viewSettings() {
     </div>
 
     <div class="card">
-      <div class="card-title">模試パック JSON 手動取り込み（端末内保存）</div>
-      <p class="muted" style="margin:0 0 8px;">AIが生成した想定問題集JSONを貼り付けると追加されます（学習ノート用・長文用の誤貼付は自動ブロックします）。</p>
+      <div class="card-title">模試パック JSON 手動取り込み（6種誤取込ガード付）</div>
+      <p class="muted" style="margin:0 0 8px;">仏検・通訳案内士の模擬試験JSON（sectionsを含む形式）専用です。他アプリ用JSONを誤貼付した場合は自動ブロックします。</p>
       <textarea class="textarea" id="exam-json" placeholder="ここに模試JSON（{...} または [...]）を貼り付け..."></textarea>
       <button class="btn btn-primary btn-block" style="margin-top:8px;" data-act="import-exam">📥 模試パックを取り込む</button>
-      ${ui.importMsg ? `<div class="explain-box">${esc(ui.importMsg)}</div>` : ''}
+      ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
       ${store.customExams.length ? `
         <div style="margin-top:12px;">
-          <div class="muted" style="margin-bottom:6px;">手動取込済みの模試パック（${store.customExams.length}件）</div>
+          <div class="muted" style="margin-bottom:6px;">端末内（手動取込）の模試パック（${store.customExams.length}件）</div>
           ${store.customExams.map(e => `
-            <div class="between" style="padding:6px 0;border-top:1px solid var(--border);">
+            <div class="between" style="padding:7px 0;border-top:1px solid var(--border);">
               <span style="font-size:13.5px;font-weight:600;">[${esc(e.grade)}] ${esc(e.title)}</span>
               <button class="btn btn-sm btn-danger" data-act="del-custom" data-id="${esc(e.id)}">削除</button>
             </div>
@@ -941,25 +843,13 @@ function viewSettings() {
       ` : ''}
     </div>
 
-    <div class="card">
-      <div class="card-title">読み上げ音声（全アプリ共通設定）</div>
-      <select class="select" id="set-voice" style="margin-bottom:8px;">
-        <option value="" ${!ui.voiceURI ? 'selected' : ''}>自動（Audrey プレミアム最優先）</option>
-        ${cachedVoices.frList.map(v => {
-          const val = v.voiceURI || v.name;
-          return `<option value="${esc(val)}" ${ui.voiceURI === val || ui.voiceURI === v.name ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`;
-        }).join('')}
-      </select>
-      <div class="muted" style="margin-bottom:8px;">適用中：<strong>${esc(curV ? `${curV.name} (${curV.lang})` : '未取得')}</strong></div>
-      <div class="grid-2">
-        <button class="btn btn-soft btn-sm" data-act="test-voice">🔊 音声テスト</button>
-        <button class="btn btn-sm" data-act="toggle-kana">カナ解説 ${ui.showKana ? 'ON' : 'OFF'}</button>
-      </div>
-    </div>
+    ${speech.renderVoiceCard({
+      extraBtnHtml: `<button class="btn btn-sm btn-block" data-act="toggle-kana">カナ解説表示：${ui.showKana ? 'ON' : 'OFF'}</button>`
+    })}
 
     <div class="card">
-      <div class="card-title">自動検出ファイル（同フォルダ配置）</div>
-      ${AUTO_FILES.map(f => `<div class="between" style="padding:5px 0;font-size:13.5px;"><code>${esc(f.file)}</code><span class="muted">${esc(fileStatus[f.file] || '未検出')}</span></div>`).join('')}
+      <div class="card-title">自動検出ファイル（オフライン自動キャッシュ対応）</div>
+      ${AUTO_FILES.map(f => `<div class="between" style="padding:5px 0;font-size:13.5px;"><code>${esc(f.file)}</code><span class="muted">${esc(fileStatus[f.file] || '確認中...')}</span></div>`).join('')}
     </div>
   `;
 }
@@ -974,81 +864,59 @@ function render() {
 }
 
 async function loadRemoteFiles() {
-  remoteExams = [];
-  await Promise.all(AUTO_FILES.map(async ({ file }) => {
-    try {
-      const res = await fetch(`./${file}?t=${Date.now()}`);
-      if (!res.ok) { fileStatus[file] = '未配置'; return; }
-      const data = await res.json();
-      const arr = Array.isArray(data) ? data : [data];
-      const valid = arr.map((x, i) => normalizeExam(x, i)).filter(Boolean);
-      remoteExams.push(...valid);
-      fileStatus[file] = `✓ 自動読込（${valid.length}模試）`;
-    } catch { fileStatus[file] = '未配置'; }
-  }));
+  const res = await loadRemoteJsonFiles(AUTO_FILES, normalizeExam);
+  remoteExams = res.items;
+  fileStatus = res.status;
   render();
 }
 
-function importExamText(rawTxt) {
-  const txt = String(rawTxt || '').trim();
-  if (!txt) return { ok: false, msg: 'JSONを貼り付けてください。' };
-  const sArr = txt.indexOf('['), eArr = txt.lastIndexOf(']');
-  const sObj = txt.indexOf('{'), eObj = txt.lastIndexOf('}');
-  let jsonStr = '';
-  if (sArr !== -1 && (sObj === -1 || sArr < sObj) && eArr > sArr) jsonStr = txt.slice(sArr, eArr + 1);
-  else if (sObj !== -1 && eObj > sObj) jsonStr = `[${txt.slice(sObj, eObj + 1)}]`;
-  else return { ok: false, msg: '有効なJSONが見つかりません。' };
-
-  let parsed;
-  try { parsed = JSON.parse(jsonStr); }
-  catch (e) { return { ok: false, msg: `JSON解析エラー: ${e.message}` }; }
-  const arr = Array.isArray(parsed) ? parsed : [parsed];
-
-  // 誤取り込みガード（長文リーダー用や学習ノート用を弾く）
-  if (arr.some(x => x && (Array.isArray(x.sentences) || Array.isArray(x.examples) || x.lecture))) {
-    return { ok: false, msg: '⚠ 学習ノート用または長文リーダー用のJSONです。模擬試験JSON（sectionsを含む形式）を貼り付けてください。' };
-  }
-
-  const valid = arr.map((x, i) => normalizeExam(x, i)).filter(Boolean);
-  if (!valid.length) return { ok: false, msg: '有効な模擬試験データ（sections配列）が含まれていません。' };
-
-  let added = 0, updated = 0;
-  valid.forEach(ne => {
-    const idx = store.customExams.findIndex(o => o.id === ne.id);
-    if (idx === -1) { store.customExams.push(ne); added++; }
-    else { store.customExams[idx] = ne; updated++; }
-  });
-  saveStore();
-  return { ok: true, msg: `取り込み完了：新規 ${added}件 ／ 更新 ${updated}件` };
-}
-
 /* =========================================================
-   6. EVENTS & INIT
+   6. EVENTS, SYNC & INIT
    ========================================================= */
+speech.bindVoiceSettings(() => {
+  if (ui.view === 'settings' && document.activeElement?.id !== 'exam-json') render();
+});
+
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-act]');
   if (!el) return;
   const act = el.dataset.act;
 
-  if (act === 'go-list') { stopTimer(); stopSpeech(); ui.sess = null; ui.view = 'list'; render(); window.scrollTo(0, 0); return; }
-  if (act === 'go-history') { stopTimer(); stopSpeech(); ui.sess = null; ui.view = 'history'; render(); window.scrollTo(0, 0); return; }
-  if (act === 'go-settings') { stopTimer(); stopSpeech(); ui.sess = null; ui.view = 'settings'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'go-list') { stopTimer(); speech.stop(); ui.sess = null; ui.view = 'list'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'go-history') { stopTimer(); speech.stop(); ui.sess = null; ui.view = 'history'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'go-settings') { stopTimer(); speech.stop(); ui.sess = null; ui.view = 'settings'; render(); window.scrollTo(0, 0); return; }
   if (act === 'set-grade') { ui.grade = el.dataset.grade; render(); return; }
   if (act === 'start-mock') { startSession(el.dataset.id, 'mock', null); return; }
   if (act === 'start-practice') { startSession(el.dataset.id, 'practice', null); return; }
   if (act === 'start-sec') { startSession(el.dataset.id, 'practice', Number(el.dataset.si)); return; }
-  if (act === 'toggle-rate') { ui.rate = RATES[(RATES.indexOf(ui.rate) + 1) % RATES.length]; savePrefs(); render(); showToast(`速度：${fmtRate(ui.rate)}`); return; }
-  if (act === 'toggle-kana') { ui.showKana = !ui.showKana; savePrefs(); render(); return; }
-  if (act === 'test-voice') { pickVoices(); playAudio("Bonjour ! Bonne chance pour l'examen.", 1); showToast(`テスト：${cachedVoices.fr ? cachedVoices.fr.name : '既定'}`); return; }
+  if (act === 'toggle-rate') { ui.rate = cycleRate(ui.rate); render(); showToast(`速度：${fmtRate(ui.rate)}`); return; }
+  if (act === 'toggle-kana') { ui.showKana = !ui.showKana; savePrefs({ showKana: ui.showKana }); render(); return; }
   if (act === 'reload-files') { loadRemoteFiles(); showToast('外部ファイルを再読込しました'); return; }
 
   if (act === 'import-exam') {
     const ta = document.getElementById('exam-json');
-    const res = importExamText(ta ? ta.value : '');
-    ui.importMsg = res.msg;
-    if (res.ok && ta) ta.value = '';
-    render(); showToast(res.ok ? '模試を取り込みました' : '取り込みエラー'); return;
+    const res = parseJsonInput(ta ? ta.value : '', 'exam');
+    if (!res.ok) {
+      ui.importMsg = res.msg; ui.importOk = false; render();
+      showToast('取り込みを中止しました'); return;
+    }
+    const valid = res.items.map((x, i) => normalizeExam(x, i)).filter(Boolean);
+    if (!valid.length) {
+      ui.importMsg = '有効な模擬試験データが含まれていません。'; ui.importOk = false; render(); return;
+    }
+    let added = 0, updated = 0;
+    valid.forEach(ne => {
+      const idx = store.customExams.findIndex(o => o.id === ne.id);
+      if (idx === -1) { store.customExams.push(ne); added++; }
+      else { store.customExams[idx] = ne; updated++; }
+    });
+    saveStore();
+    ui.importMsg = `取り込み完了：新規 ${added}件 ／ 更新 ${updated}件`;
+    ui.importOk = true;
+    if (ta) ta.value = '';
+    render(); showToast('模試を取り込みました'); return;
   }
+
   if (act === 'del-custom') {
     store.customExams = store.customExams.filter(e => e.id !== el.dataset.id);
     saveStore(); render(); showToast('削除しました'); return;
@@ -1061,8 +929,8 @@ document.addEventListener('click', (ev) => {
   // 受験中操作
   if (ui.sess) {
     const s = ui.sess, it = s.items[s.idx], q = it.q;
-    if (act === 'play-1') { playAudio(q.audio || q.fr, 1); return; }
-    if (act === 'play-2') { playAudio(q.audio || q.fr, 2); return; }
+    if (act === 'play-1') { speech.speak(q.audio || q.fr, 'fr-FR', ui.rate); return; }
+    if (act === 'play-2') { speech.speakRepeat(q.audio || q.fr, 2, 'fr-FR', ui.rate); return; }
     if (act === 'pick-choice') { s.answers[it.key] = Number(el.dataset.ci); render(); return; }
     if (act === 'order-add') {
       const cur = Array.isArray(s.answers[it.key]) ? [...s.answers[it.key]] : [];
@@ -1080,13 +948,21 @@ document.addEventListener('click', (ev) => {
       if (!hasAnswered(q, s.answers[it.key])) { showToast('解答を入力・選択してください'); return; }
       s.checked[it.key] = true; render(); return;
     }
+    if (act === 'send-cur-inbox') {
+      const entry = buildInboxEntry(s.exam, it);
+      if (entry) {
+        const added = pushToInbox([entry]);
+        showToast(added ? '耳トレインボックスへ送りました' : 'すでに転送済みです');
+      }
+      return;
+    }
     if (act === 'toggle-jump') { s.showJump = !s.showJump; render(); return; }
-    if (act === 'jump-q') { stopSpeech(); s.idx = Number(el.dataset.i); s.showJump = false; render(); window.scrollTo(0, 0); return; }
-    if (act === 'prev-q' && s.idx > 0) { stopSpeech(); s.idx--; render(); window.scrollTo(0, 0); return; }
-    if (act === 'next-q' && s.idx < s.items.length - 1) { stopSpeech(); s.idx++; render(); window.scrollTo(0, 0); return; }
+    if (act === 'jump-q') { speech.stop(); s.idx = Number(el.dataset.i); s.showJump = false; render(); window.scrollTo(0, 0); return; }
+    if (act === 'prev-q' && s.idx > 0) { speech.stop(); s.idx--; render(); window.scrollTo(0, 0); return; }
+    if (act === 'next-q' && s.idx < s.items.length - 1) { speech.stop(); s.idx++; render(); window.scrollTo(0, 0); return; }
     if (act === 'submit-exam') { finishExam(); return; }
     if (act === 'quit-exam') {
-      if (confirm('この試験を中断して一覧へ戻りますか？')) { stopTimer(); stopSpeech(); ui.sess = null; ui.view = 'list'; render(); }
+      if (confirm('この試験を中断して一覧へ戻りますか？')) { stopTimer(); speech.stop(); ui.sess = null; ui.view = 'list'; render(); }
       return;
     }
   }
@@ -1094,9 +970,26 @@ document.addEventListener('click', (ev) => {
   // 結果画面操作
   if (ui.lastResult) {
     if (act === 'retry-wrong') { startSession(ui.lastResult.exam.id, 'practice', null, ui.lastResult.wrongKeys); return; }
+    if (act === 'send-wrong-inbox') {
+      const added = pushToInbox(ui.lastResult.wrongInboxEntries);
+      ui.sentInbox = true;
+      render();
+      showToast(added ? `${added}問を学習ノートの耳トレへ転送しました` : 'すべて転送済みです');
+      return;
+    }
+    if (act === 'send-one-inbox') {
+      const it = ui.lastResult.items[Number(el.dataset.i)];
+      const entry = it ? buildInboxEntry(ui.lastResult.exam, it) : null;
+      if (entry) {
+        const added = pushToInbox([entry]);
+        showToast(added ? '学習ノートの耳トレへ転送しました' : 'すでに転送済みです');
+      }
+      return;
+    }
     if (act === 'say-review') {
       const it = ui.lastResult.items[Number(el.dataset.i)];
-      if (it) playAudio(it.q.audio || (it.q.type === 'order' ? it.q.answer : it.q.fr), 1);
+      const fr = it ? buildFrenchSentenceForInbox(it.q) : '';
+      if (fr) speech.speak(fr, 'fr-FR', ui.rate);
       return;
     }
   }
@@ -1109,11 +1002,24 @@ document.addEventListener('input', (ev) => {
   }
 });
 
-document.addEventListener('change', (ev) => {
-  if (ev.target.id === 'set-voice') {
-    ui.voiceURI = ev.target.value; savePrefs(); pickVoices(); render();
-    showToast(cachedVoices.fr ? `音声を ${cachedVoices.fr.name} に変更しました` : '音声設定を保存しました');
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter' && ev.target.id === 'num-input' && ui.sess) {
+    ev.preventDefault();
+    const s = ui.sess, it = s.items[s.idx];
+    if (s.mode === 'practice' && !s.checked[it.key] && hasAnswered(it.q, s.answers[it.key])) {
+      s.checked[it.key] = true; render();
+    } else if (s.mode === 'mock' && s.idx < s.items.length - 1) {
+      speech.stop(); s.idx++; render(); window.scrollTo(0, 0);
+    }
   }
+});
+
+window.addEventListener('pagehide', () => { stopTimer(); speech.stop(); });
+
+onPrefsSync((synced) => {
+  ui.rate = synced.rate;
+  ui.showKana = synced.showKana;
+  if (document.activeElement?.id !== 'exam-json' && document.activeElement?.id !== 'num-input') render();
 });
 
 loadRemoteFiles();
