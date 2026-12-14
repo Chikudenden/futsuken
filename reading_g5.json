@@ -1,0 +1,656 @@
+[
+  {
+    "id": "r_g5_01",
+    "grade": "5級",
+    "topic": "日常・自己紹介",
+    "title": "リヨンに住む大学生リュカの一日",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Bonjour ! Je m'appelle Lucas et j'ai vingt-deux ans.",
+        "kana": "ボンジュール！ ジュ マペル リュカ エ ジェ ヴァン ドゥ ザン",
+        "ja": "こんにちは！私の名前はリュカで、22歳です。",
+        "note": "名乗りは Je m'appelle ...、年齢は être ではなく avoir（j'ai ... ans）を使う"
+      },
+      {
+        "p": 1,
+        "fr": "J'habite à Lyon, une grande ville célèbre pour sa gastronomie.",
+        "kana": "ジャビット ア リヨン、ユヌ グランド ヴィル セレーブル プール サ ガストロノミ",
+        "ja": "私は美食で有名な大きな街、リヨンに住んでいます。",
+        "note": "都市名の前は à（à Lyon）。célèbre pour（〜で有名な）"
+      },
+      {
+        "p": 1,
+        "fr": "Je suis étudiant à l'université et j'étudie le japonais.",
+        "kana": "ジュ スュイ ゼテュディアン ア リュニヴェルスィテ エ ジェテュディ ル ジャポネ",
+        "ja": "私は大学の学生で、日本語を勉強しています。",
+        "note": "身分・職業は être の後ろに無冠詞（Je suis étudiant）。言語名には定冠詞 le"
+      },
+      {
+        "p": 1,
+        "fr": "Tous les matins, je me lève à sept heures et je prends un petit déjeuner simple.",
+        "kana": "トゥ レ マタン、ジュ ム レーヴ ア セ トゥール エ ジュ プラン アン プティ デジュネ サンプル",
+        "ja": "毎朝、私は7時に起きて、シンプルな朝食をとります。",
+        "note": "tous les matins（毎朝）、代名動詞 se lever（起きる）、prendre un petit déjeuner（朝食をとる）"
+      },
+      {
+        "p": 2,
+        "fr": "Ensuite, je vais à l'université à vélo parce que mon appartement n'est pas loin.",
+        "kana": "アンスュイット、ジュ ヴェ ア リュニヴェルスィテ ア ヴェロ パルスク モン ナパルトマン ネ パ ロワン",
+        "ja": "次に、私のアパートは遠くないので、自転車で大学へ行きます。",
+        "note": "自転車は à vélo（またがる乗り物は à）、parce que（なぜなら〜だから）"
+      },
+      {
+        "p": 2,
+        "fr": "À midi, je mange à la cantine avec mes amis japonais et français.",
+        "kana": "ア ミディ、ジュ マンジュ ア ラ カンティーヌ アヴェック メ ザミ ジャポネ エ フランセ",
+        "ja": "正午には、日本人とフランス人の友達と学食で食事をします。",
+        "note": "à midi（正午に）、所有形容詞の複数 mes（私の〜たち）"
+      },
+      {
+        "p": 2,
+        "fr": "Après les cours, j'aime courir cinq kilomètres dans un beau parc.",
+        "kana": "アプレ レ クール、ジェム クリール サンク キロメートル ダン ザン ボ パルク",
+        "ja": "授業の後、私は美しい公園で5キロ走るのが好きです。",
+        "note": "aimer＋不定詞（〜するのが好き）、beau（美しい）は名詞の前"
+      },
+      {
+        "p": 2,
+        "fr": "Le soir, je dîne chez moi et j'écoute souvent de la musique.",
+        "kana": "ル ソワール、ジュ ディーヌ シェ モワ エ ジェクット スーヴァン ドゥ ラ ミュズィック",
+        "ja": "夜は自分の家で夕食を食べ、よく音楽を聴きます。",
+        "note": "chez moi（私の家で）、部分冠詞 de la musique（音楽を）"
+      }
+    ],
+    "vocab": [
+      { "fr": "une université", "kana": "ユヌ ユニヴェルスィテ", "ja": "大学" },
+      { "fr": "le petit déjeuner", "kana": "ル プティ デジュネ", "ja": "朝食" },
+      { "fr": "à vélo", "kana": "ア ヴェロ", "ja": "自転車で" },
+      { "fr": "loin", "kana": "ロワン", "ja": "遠い" },
+      { "fr": "courir", "kana": "クリール", "ja": "走る" }
+    ],
+    "questions": [
+      {
+        "prompt": "リュカはどこに住んでいて、何を勉強していますか？",
+        "choices": [
+          "パリに住んでいて、英語を勉強している",
+          "リヨンに住んでいて、日本語を勉強している",
+          "リヨンに住んでいて、歴史を勉強している",
+          "東京に住んでいて、フランス語を勉強している"
+        ],
+        "answer": 1,
+        "hint": "第1段落の2文目と3文目を確認しましょう。",
+        "explain": "J'habite à Lyon（リヨンに住んでいる）と j'étudie le japonais（日本語を勉強している）とあります。"
+      },
+      {
+        "prompt": "リュカは毎朝どうやって大学へ行きますか？",
+        "choices": [
+          "自転車で行く",
+          "地下鉄で行く",
+          "バスで行く",
+          "歩いて行く"
+        ],
+        "answer": 0,
+        "hint": "第2段落の1文目（je vais à l'université ...）を読みましょう。",
+        "explain": "je vais à l'université à vélo（自転車で大学へ行く）とあります。"
+      },
+      {
+        "prompt": "授業の後、リュカは何をするのが好きですか？",
+        "choices": [
+          "カフェで本を読むこと",
+          "友達と映画を見ること",
+          "公園で5キロ走ること",
+          "家でケーキを作ること"
+        ],
+        "answer": 2,
+        "hint": "第2段落の3文目（Après les cours ...）に注目しましょう。",
+        "explain": "j'aime courir cinq kilomètres dans un beau parc（美しい公園で5キロ走るのが好き）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_02",
+    "grade": "5級",
+    "topic": "カフェ・食事",
+    "title": "パリの小さなカフェで朝食",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Il est huit heures et demie du matin et il fait très beau à Paris.",
+        "kana": "イ レ ユイ トゥール エ ドゥミ デュ マタン エ イル フェ トレ ボ ア パリ",
+        "ja": "朝の8時半になり、パリはとても良い天気です。",
+        "note": "時刻の Il est ...、et demie（30分）、天気の Il fait beau"
+      },
+      {
+        "p": 1,
+        "fr": "J'entre dans un petit café près de mon hôtel pour prendre le petit déjeuner.",
+        "kana": "ジャントル ダン ザン プティ カフェ プレ ドゥ モン ノテル プール プランドル ル プティ デジュネ",
+        "ja": "私は朝食をとるために、ホテルの近くの小さなカフェに入ります。",
+        "note": "entrer dans（〜に入る）、près de（〜の近くに）、hôtel は無音の h で mon hôtel"
+      },
+      {
+        "p": 1,
+        "fr": "Je choisis une petite table en terrasse pour regarder les gens dans la rue.",
+        "kana": "ジュ ショワズィ ユヌ プティット ターブル アン テラス プール ルガルデ レ ジャン ダン ラ リュ",
+        "ja": "私は通りの人々を眺めるため、テラスの小さなテーブルを選びます。",
+        "note": "規則 -ir 動詞 choisir の現在形（je choisis）、en terrasse（テラス席で）"
+      },
+      {
+        "p": 1,
+        "fr": "Le serveur arrive avec le sourire et me dit : « Bonjour, vous désirez ? »",
+        "kana": "ル セルヴール アリーヴ アヴェック ル スリール エ ム ディ：「ボンジュール、ヴ デズィレ？」",
+        "ja": "店員さんが笑顔でやって来て、私に「こんにちは、ご注文は？」と言います。",
+        "note": "avec le sourire（笑顔で）、Vous désirez ?（ご注文は何になさいますか）"
+      },
+      {
+        "p": 2,
+        "fr": "Je réponds : « Bonjour monsieur, je voudrais un café au lait et un croissant, s'il vous plaît. »",
+        "kana": "ジュ レポン：「ボンジュール ムスュ、ジュ ヴドレ アン カフェ オ レ エ アン クロワッサン、スィル ヴ プレ」",
+        "ja": "私は「こんにちは、カフェ・オ・レとクロワッサンを1つお願いします」と答えます。",
+        "note": "丁寧な注文の定番 Je voudrais ... , s'il vous plaît.、café au lait（カフェ・オ・レ）"
+      },
+      {
+        "p": 2,
+        "fr": "Le croissant est encore chaud et très léger : il est vraiment délicieux !",
+        "kana": "ル クロワッサン エ タンコール ショ エ トレ レジェ：イ レ ヴレマン デリスィユ！",
+        "ja": "クロワッサンはまだ温かくてとても軽く、本当においしいです！",
+        "note": "encore（まだ）、chaud（温かい）、léger（軽い）、délicieux（おいしい）"
+      },
+      {
+        "p": 2,
+        "fr": "À la fin, je demande l'addition : « L'addition, s'il vous plaît. »",
+        "kana": "ア ラ ファン、ジュ ドゥマンド ラディスィオン：「ラディスィオン、スィル ヴ プレ」",
+        "ja": "最後に、私は「お会計をお願いします」と頼みます。",
+        "note": "à la fin（最後に）、l'addition（お会計・伝票）"
+      },
+      {
+        "p": 2,
+        "fr": "Ça fait cinq euros cinquante. Je paie par carte et je dis « Merci beaucoup, bonne journée ! »",
+        "kana": "サ フェ サン クーロ サンカント。ジュ ペ パール カルト エ ジュ ディ「メルスィ ボク、ボンヌ ジュルネ！」",
+        "ja": "5ユーロ50サンチームです。私はカードで支払い、「ありがとう、良い一日を！」と言います。",
+        "note": "合計金額の Ça fait ...、par carte（カードで）、Bonne journée !（良い一日を）"
+      }
+    ],
+    "vocab": [
+      { "fr": "en terrasse", "kana": "アン テラス", "ja": "テラス席で" },
+      { "fr": "le serveur", "kana": "ル セルヴール", "ja": "店員・ウェイター" },
+      { "fr": "un café au lait", "kana": "アン カフェ オ レ", "ja": "カフェ・オ・レ" },
+      { "fr": "l'addition (f)", "kana": "ラディスィオン", "ja": "お会計・勘定書" },
+      { "fr": "payer par carte", "kana": "ペイエ パール カルト", "ja": "カードで支払う" }
+    ],
+    "questions": [
+      {
+        "prompt": "語り手はカフェのどの席を選びましたか？",
+        "choices": [
+          "奥の大きなテーブル",
+          "カウンター席",
+          "テラスの小さなテーブル",
+          "2階の窓際の席"
+        ],
+        "answer": 2,
+        "hint": "第1段落の3文目（Je choisis ...）を確認しましょう。",
+        "explain": "Je choisis une petite table en terrasse（テラスの小さなテーブルを選ぶ）とあります。"
+      },
+      {
+        "prompt": "店員さんに注文したものはどれですか？",
+        "choices": [
+          "カフェ・オ・レとクロワッサン1つ",
+          "紅茶とチョコレートケーキ",
+          "エスプレッソ2杯とバゲット",
+          "オレンジジュースとサンドイッチ"
+        ],
+        "answer": 0,
+        "hint": "第2段落の1文目のセリフ（je voudrais ...）を読みましょう。",
+        "explain": "je voudrais un café au lait et un croissant（カフェ・オ・レとクロワッサンを1つ）とあります。"
+      },
+      {
+        "prompt": "朝食の合計金額はいくらでしたか？",
+        "choices": [
+          "4ユーロ50サンチーム",
+          "5ユーロ",
+          "6ユーロ50サンチーム",
+          "5ユーロ50サンチーム"
+        ],
+        "answer": 3,
+        "hint": "第2段落の最後の文（Ça fait ...）の数字を確認しましょう。",
+        "explain": "cinq euros cinquante ＝ 5ユーロ50サンチームです。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_03",
+    "grade": "5級",
+    "topic": "パリ散歩・交通",
+    "title": "地下鉄でルーヴル美術館へ",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Aujourd'hui, nous visitons le célèbre musée du Louvre avec un ami.",
+        "kana": "オジュルドュイ、ヌ ヴィズィトン ル セレーブル ミュゼ デュ ルーヴル アヴェック アン ナミ",
+        "ja": "今日、私たちは友人と有名なルーヴル美術館を訪れます。",
+        "note": "visiter（場所を訪れる）は前置詞なしで直接目的語を置く。de + le Louvre → du Louvre"
+      },
+      {
+        "p": 1,
+        "fr": "Nous achetons des billets et nous prenons la ligne un du métro.",
+        "kana": "ヌ ザシュトン デ ビエ エ ヌ プルノン ラ リーニュ アン デュ メトロ",
+        "ja": "私たちは切符を買い、地下鉄の1番線に乗ります。",
+        "note": "prendre の nous 現在形 prenons、la ligne un（1番線）"
+      },
+      {
+        "p": 1,
+        "fr": "À la station Palais-Royal, nous descendons du train et nous sortons sur la place.",
+        "kana": "ア ラ スタスィオン パレ ロワイヤル、ヌ デサンドン デュ トラン エ ヌ ソルトン スュール ラ プラス",
+        "ja": "パレ・ロワイヤル駅で列車を降り、広場へ出ます。",
+        "note": "descendre de（〜から降りる）、sortir（外に出る）の nous 現在形 sortons"
+      },
+      {
+        "p": 1,
+        "fr": "Devant le vieux palais, il y a une grande pyramide en verre très moderne !",
+        "kana": "ドゥヴァン ル ヴュー パレ、イ リ ア ユヌ グランド ピラミッド アン ヴェール トレ モデルヌ！",
+        "ja": "古い宮殿の前には、とてもモダンな大きなガラスのピラミッドがあります！",
+        "note": "devant（〜の前に）、en verre（ガラス製の：材質の en）"
+      },
+      {
+        "p": 2,
+        "fr": "À l'intérieur du musée, il y a beaucoup de touristes du monde entier.",
+        "kana": "ア ランテリユール デュ ミュゼ、イ リ ア ボク ドゥ トゥリスト デュ モンド アンティエ",
+        "ja": "美術館の中には、世界中から来たたくさんの観光客がいます。",
+        "note": "à l'intérieur de（〜の内部に）、beaucoup de＋無冠詞名詞、du monde entier（世界中の）"
+      },
+      {
+        "p": 2,
+        "fr": "Nous regardons la Joconde et de belles statues grecques pendant deux heures.",
+        "kana": "ヌ ルガルドン ラ ジョコンド エ ドゥ ベル スタテュ グレック パンダン ドゥ ズール",
+        "ja": "私たちは2時間かけて、モナ・リザや美しいギリシャ彫刻を鑑賞します。",
+        "note": "モナ・リザはフランス語で la Joconde。複数形容詞が名詞の前に来るので des → de（de belles statues）"
+      },
+      {
+        "p": 2,
+        "fr": "Attention : le musée du Louvre est fermé le mardi.",
+        "kana": "アタンシオン：ル ミュゼ デュ ルーヴル エ フェルメ ル マルディ",
+        "ja": "注意してください。ルーヴル美術館は毎週火曜日が休館です。",
+        "note": "être fermé（閉まっている）、定冠詞 le＋曜日（毎週〜曜日に）"
+      },
+      {
+        "p": 2,
+        "fr": "Après la visite, nous marchons tranquillement au bord de la Seine sous le soleil.",
+        "kana": "アプレ ラ ヴィズィット、ヌ マルション トランキルマン オ ボール ドゥ ラ セーヌ ス ル ソレイユ",
+        "ja": "見学のあと、私たちは太陽の下でセーヌ川沿いをのんびり歩きます。",
+        "note": "au bord de（〜のほとりに）、tranquillement（のんびりと・静かに）"
+      }
+    ],
+    "vocab": [
+      { "fr": "un billet", "kana": "アン ビエ", "ja": "切符・チケット" },
+      { "fr": "descendre", "kana": "デサンドル", "ja": "降りる" },
+      { "fr": "en verre", "kana": "アン ヴェール", "ja": "ガラス製の" },
+      { "fr": "la Joconde", "kana": "ラ ジョコンド", "ja": "モナ・リザ" },
+      { "fr": "au bord de", "kana": "オ ボール ドゥ", "ja": "〜のほとりに・〜沿いに" }
+    ],
+    "questions": [
+      {
+        "prompt": "語り手たちは地下鉄の何番線に乗りますか？",
+        "choices": [
+          "4番線",
+          "1番線",
+          "2番線",
+          "6番線"
+        ],
+        "answer": 1,
+        "hint": "第1段落の2文目（la ligne ...）を確認しましょう。",
+        "explain": "nous prenons la ligne un du métro（地下鉄の1番線に乗る）とあります。"
+      },
+      {
+        "prompt": "古い宮殿の前には何がありますか？",
+        "choices": [
+          "大きなガラスのピラミッド",
+          "赤い大きな鳥居",
+          "古い時計台と噴水",
+          "白い石の大きな橋"
+        ],
+        "answer": 0,
+        "hint": "第1段落の4文目（Devant le vieux palais ...）を読みましょう。",
+        "explain": "une grande pyramide en verre très moderne（とてもモダンな大きなガラスのピラミッド）とあります。"
+      },
+      {
+        "prompt": "美術館を見学したあと、どこを歩きますか？",
+        "choices": [
+          "駅の前の大きな通り",
+          "モンマルトルの丘の階段",
+          "セーヌ川沿い",
+          "ホテルの近くの市場"
+        ],
+        "answer": 2,
+        "hint": "第2段落の最後の文（Après la visite ...）に注目しましょう。",
+        "explain": "nous marchons tranquillement au bord de la Seine（セーヌ川沿いをのんびり歩く）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_04",
+    "grade": "5級",
+    "topic": "買い物・市場",
+    "title": "日曜日の朝市（マルシェ）で買い物",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Le dimanche matin, j'aime beaucoup faire les courses au marché de mon quartier.",
+        "kana": "ル ディマンシュ マタン、ジェム ボク フェール レ クルス オ マルシェ ドゥ モン カルティエ",
+        "ja": "日曜日の朝、私は近所の市場で買い物をするのがとても好きです。",
+        "note": "faire les courses（食料品・日用品の買い物をする）、le quartier（地区・近所）"
+      },
+      {
+        "p": 1,
+        "fr": "Aujourd'hui, je vais au marché avec ma sœur vers neuf heures.",
+        "kana": "オジュルドュイ、ジュ ヴェ オ マルシェ アヴェック マ スール ヴェール ヌ ヴール",
+        "ja": "今日、私は9時ごろに姉（妹）と一緒に市場へ行きます。",
+        "note": "vers＋時刻（〜時ごろに）、à + le marché → au marché"
+      },
+      {
+        "p": 1,
+        "fr": "Sur les étals, il y a des légumes frais, des fruits colorés et de jolies fleurs.",
+        "kana": "スュール レ ゼタル、イ リ ア デ レギュム フレ、デ フリュイ コロレ エ ドゥ ジョリ フルール",
+        "ja": "露店の上には、新鮮な野菜や色鮮やかな果物、きれいな花々が並んでいます。",
+        "note": "un étal（露店の台）、frais（新鮮な）、de jolies fleurs（複数形容詞が前で des → de）"
+      },
+      {
+        "p": 1,
+        "fr": "Le vendeur nous sourit et demande : « Qu'est-ce que vous prenez aujourd'hui ? »",
+        "kana": "ル ヴァンドゥール ヌ スリ エ ドゥマンド：「ケスク ヴ プルネ オジュルドュイ？」",
+        "ja": "お店の人が私たちに微笑んで、「今日は何になさいますか？」と尋ねます。",
+        "note": "sourire（微笑む）の3人称単数 sourit、prendre の vous 現在形 prenez"
+      },
+      {
+        "p": 2,
+        "fr": "J'achète un kilo de pommes rouges et six oranges bien sucrées.",
+        "kana": "ジャシェット アン キロ ドゥ ポム ルージュ エ スィ ゾランジュ ビアン シュクレ",
+        "ja": "私は赤いリンゴを1キロと、とても甘いオレンジを6個買います。",
+        "note": "un kilo de＋無冠詞名詞（1キロの〜）、six‿oranges はリエゾンして [z] の音"
+      },
+      {
+        "p": 2,
+        "fr": "Ma sœur prend aussi une baguette chaude à la boulangerie juste en face.",
+        "kana": "マ スール プラン オスィ ユヌ バゲット ショード ア ラ ブランジュリー ジュスト アン ファス",
+        "ja": "姉（妹）はすぐ向かいのパン屋さんで温かいバゲットも買います。",
+        "note": "en face（向かいに）、baguette（女性名詞）なので chaude（温かい）"
+      },
+      {
+        "p": 2,
+        "fr": "Nous n'achetons pas de fromage parce que nous avons déjà beaucoup de fromage dans le frigo.",
+        "kana": "ヌ ナシュトン パ ドゥ フロマージュ パルスク ヌ ザヴォン デジャ ボク ドゥ フロマージュ ダン ル フリゴ",
+        "ja": "冷蔵庫にすでにたくさんチーズがあるので、私たちはチーズは買いません。",
+        "note": "否定文の直接目的語で部分冠詞 du → de（pas de fromage）、déjà（すでに）"
+      },
+      {
+        "p": 2,
+        "fr": "Avec nos paniers bien pleins, nous rentrons à la maison pour préparer le déjeuner.",
+        "kana": "アヴェック ノ パニエ ビアン プラン、ヌ ラントロン ア ラ メゾン プール プレパレ ル デジュネ",
+        "ja": "かごをいっぱいにして、私たちは昼食を作るため家へ帰ります。",
+        "note": "notre の複数形 nos（私たちの〜たち）、rentrer à la maison（家に帰る）"
+      }
+    ],
+    "vocab": [
+      { "fr": "faire les courses", "kana": "フェール レ クルス", "ja": "買い物をする" },
+      { "fr": "un quartier", "kana": "アン カルティエ", "ja": "地区・近所" },
+      { "fr": "des légumes frais", "kana": "デ レギュム フレ", "ja": "新鮮な野菜" },
+      { "fr": "en face", "kana": "アン ファス", "ja": "向かいに" },
+      { "fr": "un panier", "kana": "アン パニエ", "ja": "買い物かご" }
+    ],
+    "questions": [
+      {
+        "prompt": "今日、語り手は誰と一緒に市場へ行きますか？",
+        "choices": [
+          "両親",
+          "姉（または妹）",
+          "フランス人の友人",
+          "兄（または弟）"
+        ],
+        "answer": 1,
+        "hint": "第1段落の2文目（avec ...）を確認しましょう。",
+        "explain": "avec ma sœur（姉または妹と）とあります。"
+      },
+      {
+        "prompt": "赤いリンゴはどれくらい買いますか？",
+        "choices": [
+          "1キロ",
+          "2キロ",
+          "6個",
+          "3個"
+        ],
+        "answer": 0,
+        "hint": "第2段落の1文目（un kilo de ...）を読みましょう。",
+        "explain": "J'achète un kilo de pommes rouges（赤いリンゴを1キロ買う）とあります（6個買うのはオレンジです）。"
+      },
+      {
+        "prompt": "なぜ市場でチーズを買わないのですか？",
+        "choices": [
+          "チーズが売り切れていたから",
+          "姉（妹）がチーズを食べないから",
+          "値段がとても高かったから",
+          "すでに冷蔵庫にたくさんあるから"
+        ],
+        "answer": 3,
+        "hint": "第2段落の3文目（parce que ...）に注目しましょう。",
+        "explain": "parce que nous avons déjà beaucoup de fromage dans le frigo（すでに冷蔵庫にたくさんチーズがあるから）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_05",
+    "grade": "5級",
+    "topic": "休日・趣味",
+    "title": "映画館のあと、街を歩いて写真を撮る",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Le samedi après-midi, j'adore aller au cinéma dans le centre-ville.",
+        "kana": "ル サムディ アプレミディ、ジャドール アレ オ シネマ ダン ル サントル ヴィル",
+        "ja": "土曜日の午後、私は街の中心部にある映画館へ行くのが大好きです。",
+        "note": "adorer＋不定詞（〜するのが大好きだ）、le centre-ville（街の中心部）"
+      },
+      {
+        "p": 1,
+        "fr": "Aujourd'hui, je vois un vieux film français avec mon meilleur ami.",
+        "kana": "オジュルドュイ、ジュ ヴォワ ザン ヴュー フィルム フランセ アヴェック モン メユール アミ",
+        "ja": "今日、私は親友と一緒にフランスの古い映画を見ます。",
+        "note": "voir の現在形（je vois）、vieux（古い）は名詞の前、meilleur ami（親友）"
+      },
+      {
+        "p": 1,
+        "fr": "La salle est grande, l'image est très belle et l'histoire est passionnante.",
+        "kana": "ラ サル エ グランド、リマージュ エ トレ ベル エ リストワール エ パスィオナント",
+        "ja": "シアターは大きく、映像はとても美しく、物語は引き込まれるほど面白いです。",
+        "note": "image / histoire はどちらも女性名詞なので、belle / passionnante と女性形になる"
+      },
+      {
+        "p": 1,
+        "fr": "À la sortie du cinéma, nous parlons longtemps de nos scènes préférées.",
+        "kana": "ア ラ ソルティ デュ シネマ、ヌ パルロン ロンタン ドゥ ノ セーヌ プレフェレ",
+        "ja": "映画館の出口で、私たちは好きなシーンについて長いこと語り合います。",
+        "note": "parler de（〜について話す）、longtemps（長い間）"
+      },
+      {
+        "p": 2,
+        "fr": "Ensuite, je sors mon petit appareil photo parce que j'aime photographier la ville.",
+        "kana": "アンスュイット、ジュ ソール モン プティ タパレイユ フォト パルスク ジェム フォトグラフィエ ラ ヴィル",
+        "ja": "次に、私は街の写真を撮るのが好きなので、小さなカメラを取り出します。",
+        "note": "sortir＋名詞（〜を取り出す）、un appareil photo（カメラ）"
+      },
+      {
+        "p": 2,
+        "fr": "Nous marchons dans les petites rues calmes et je prends des photos des cafés et des arbres.",
+        "kana": "ヌ マルション ダン レ プティット リュ カルム エ ジュ プラン デ フォト デ カフェ エ デ ザルブル",
+        "ja": "私たちは静かな小道を歩き、私はカフェや木々の写真を撮ります。",
+        "note": "prendre des photos（写真を撮る）、de + les → des（カフェの・木々の）"
+      },
+      {
+        "p": 2,
+        "fr": "Vers six heures du soir, la lumière du ciel devient orange : c'est magnifique !",
+        "kana": "ヴェール スィ ズール デュ ソワール、ラ リュミエール デュ スィエル ドゥヴィアン オランジュ：セ マニフィック！",
+        "ja": "夕方6時ごろになると空の光がオレンジ色になり、とてもきれいです！",
+        "note": "devenir（〜になる）の3人称単数 devient、色形容詞 orange は性数変化しない"
+      },
+      {
+        "p": 2,
+        "fr": "Pour finir la journée, nous dînons dans un bon restaurant italien devant la gare.",
+        "kana": "プール フィニール ラ ジュルネ、ヌ ディノン ダン ザン ボン レストラン イタリアン ドゥヴァン ラ ギャール",
+        "ja": "一日の締めくくりに、私たちは駅前の美味しいイタリアンレストランで夕食をとります。",
+        "note": "pour finir（締めくくるために）、devant la gare（駅の前で）"
+      }
+    ],
+    "vocab": [
+      { "fr": "un film", "kana": "アン フィルム", "ja": "映画" },
+      { "fr": "passionnant(e)", "kana": "パスィオナン(ト)", "ja": "わくわくする・とても面白い" },
+      { "fr": "un appareil photo", "kana": "アン ナパレイユ フォト", "ja": "カメラ" },
+      { "fr": "prendre des photos", "kana": "プランドル デ フォト", "ja": "写真を撮る" },
+      { "fr": "la lumière", "kana": "ラ リュミエール", "ja": "光" }
+    ],
+    "questions": [
+      {
+        "prompt": "土曜日の午後、映画館で何を見ますか？",
+        "choices": [
+          "日本の新しいアニメ",
+          "アメリカの音楽映画",
+          "フランスの古い映画",
+          "イタリアの料理番組"
+        ],
+        "answer": 2,
+        "hint": "第1段落の2文目（je vois ...）を確認しましょう。",
+        "explain": "je vois un vieux film français（フランスの古い映画を見る）とあります。"
+      },
+      {
+        "prompt": "映画のあと、語り手は小さなカメラを取り出して何をしますか？",
+        "choices": [
+          "映画のポスターを動画に撮る",
+          "静かな小道を歩いて街の写真を撮る",
+          "美術館の絵をスケッチする",
+          "新しいカメラを駅前の店で買う"
+        ],
+        "answer": 1,
+        "hint": "第2段落の1〜2文目（j'aime photographier ...）を読みましょう。",
+        "explain": "j'aime photographier la ville（街の写真を撮るのが好き）で、カフェや木々の写真を撮ります。"
+      },
+      {
+        "prompt": "一日の締めくくりに、友人とどこで夕食を食べますか？",
+        "choices": [
+          "駅前のイタリアンレストラン",
+          "公園の中のカフェ",
+          "友人のアパート",
+          "映画館の隣のパン屋"
+        ],
+        "answer": 0,
+        "hint": "第2段落の最後の文（nous dînons dans ...）に注目しましょう。",
+        "explain": "dans un bon restaurant italien devant la gare（駅前の美味しいイタリアンレストランで）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_06",
+    "grade": "5級",
+    "topic": "季節・旅行",
+    "title": "春のプロヴァンス旅行",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Au printemps, je fais un beau voyage en Provence, dans le sud de la France.",
+        "kana": "オ プランタン、ジュ フェ アン ボ ヴォワイヤージュ アン プロヴァンス、ダン ル スュッド ドゥ ラ フランス",
+        "ja": "春に、私は南フランスのプロヴァンス地方へ素敵な旅行をします。",
+        "note": "季節の春は au printemps（夏・秋・冬は en）。faire un voyage（旅行をする）"
+      },
+      {
+        "p": 1,
+        "fr": "Je prends le TGV à la gare de Lyon à Paris, et j'arrive à Avignon en deux heures quarante.",
+        "kana": "ジュ プラン ル テジェヴェ ア ラ ギャール ドゥ リヨン ア パリ、エ ジャリーヴ ア アヴィニョン アン ドゥ ズール キャラント",
+        "ja": "パリのリヨン駅からTGVに乗り、2時間40分でアヴィニョンに到着します。",
+        "note": "所要時間の en（en deux heures quarante＝2時間40分で）"
+      },
+      {
+        "p": 1,
+        "fr": "En Provence, le ciel est bleu et il fait souvent doux et ensoleillé au printemps.",
+        "kana": "アン プロヴァンス、ル スィエル エ ブル エ イル フェ スーヴァン ドゥ エ アンソレイエ オ プランタン",
+        "ja": "プロヴァンスでは空が青く、春は穏やかで晴れていることが多いです。",
+        "note": "il fait doux（気候が穏やかだ）、ensoleillé（日当たりの良い・晴れた）"
+      },
+      {
+        "p": 1,
+        "fr": "Je visite de petits villages anciens sur les collines avec des maisons en pierre.",
+        "kana": "ジュ ヴィズィット ドゥ プティ ヴィラージュ アンスィアン スュール レ コリーヌ アヴェック デ メゾン アン ピエール",
+        "ja": "私は丘の上にある、石造りの家々が並ぶ古い小さな村々を訪れます。",
+        "note": "une colline（丘）、en pierre（石造りの：材質の en）"
+      },
+      {
+        "p": 2,
+        "fr": "À midi, je goûte une soupe de légumes et du poisson grillé sur une jolie place.",
+        "kana": "ア ミディ、ジュ グット ユヌ スープ ドゥ レギュム エ デュ ポワソン グリエ スュール ユヌ ジョリ プラス",
+        "ja": "お昼には、きれいな広場で野菜スープと魚のグリルを味わいます。",
+        "note": "goûter（味わう・試食する）、部分冠詞 du poisson（魚を）"
+      },
+      {
+        "p": 2,
+        "fr": "Dans une petite boutique, j'achète du savon à la lavande et de l'huile d'olive pour ma famille.",
+        "kana": "ダン ズュヌ プティット ブティック、ジャシェット デュ サヴォン ア ラ ラヴァンド エ ドゥ リュイル ドリーヴ プール マ ファミーユ",
+        "ja": "小さなお店で、家族のためにラベンダーの石けんとオリーブオイルを買います。",
+        "note": "部分冠詞 du savon（石けん）、母音・無音h前の部分冠詞 de l'huile（油）"
+      },
+      {
+        "p": 2,
+        "fr": "Les habitants sont très chaleureux et ils prennent le temps de discuter au café.",
+        "kana": "レ ザビタン ソン トレ シャルルー エ イル プレンヌ ル タン ドゥ ディスキュテ オ カフェ",
+        "ja": "地元の人々はとても温かく、カフェでゆっくりおしゃべりする時間を大切にします。",
+        "note": "prendre le temps de＋不定詞（ゆっくり〜する時間を取る）、prendre の3人称複数 prennent"
+      },
+      {
+        "p": 2,
+        "fr": "Avant de rentrer à Paris, je prends un dernier verre de jus de raisin au soleil.",
+        "kana": "アヴァン ドゥ ラントレ ア パリ、ジュ プラン アン デルニエ ヴェール ドゥ ジュ ドゥ レザン オ ソレイユ",
+        "ja": "パリへ戻る前に、私は日差しの中で最後の1杯のぶどうジュースを飲みます。",
+        "note": "avant de＋不定詞（〜する前に）、un verre de（1杯の〜）、au soleil（日向で）"
+      }
+    ],
+    "vocab": [
+      { "fr": "le sud", "kana": "ル スュッド", "ja": "南（d も発音する）" },
+      { "fr": "un village", "kana": "アン ヴィラージュ", "ja": "村" },
+      { "fr": "une boutique", "kana": "ユヌ ブティック", "ja": "お店・ブティック" },
+      { "fr": "le savon à la lavande", "kana": "ル サヴォン ア ラ ラヴァンド", "ja": "ラベンダーの石けん" },
+      { "fr": "chaleureux", "kana": "シャルルー", "ja": "温かい・親切な" }
+    ],
+    "questions": [
+      {
+        "prompt": "語り手はパリからアヴィニョンまで何に乗って行きますか？",
+        "choices": [
+          "TGV（高速鉄道）",
+          "飛行機",
+          "長距離バス",
+          "レンタカー"
+        ],
+        "answer": 0,
+        "hint": "第1段落の2文目（Je prends ...）を確認しましょう。",
+        "explain": "Je prends le TGV à la gare de Lyon à Paris（パリのリヨン駅からTGVに乗る）とあります。"
+      },
+      {
+        "prompt": "春のプロヴァンスの天気について、本文に書かれているものはどれですか？",
+        "choices": [
+          "毎日強い雨が降って寒い",
+          "雪が降ることが多い",
+          "空が青く、穏やかで晴れていることが多い",
+          "とても暑くて外を歩けない"
+        ],
+        "answer": 2,
+        "hint": "第1段落の3文目（le ciel est bleu ...）を読みましょう。",
+        "explain": "le ciel est bleu et il fait souvent doux et ensoleillé（空が青く、穏やかで晴れていることが多い）とあります。"
+      },
+      {
+        "prompt": "小さなお店で家族のために買ったお土産は何ですか？",
+        "choices": [
+          "チーズと赤いワイン",
+          "ラベンダーの石けんとオリーブオイル",
+          "チョコレートケーキと紅茶",
+          "絵はがきとフランスの新聞"
+        ],
+        "answer": 1,
+        "hint": "第2段落の2文目（j'achète ... pour ma famille）に注目しましょう。",
+        "explain": "du savon à la lavande et de l'huile d'olive（ラベンダーの石けんとオリーブオイル）とあります。"
+      }
+    ]
+  }
+]
