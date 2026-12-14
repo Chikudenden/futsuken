@@ -1,0 +1,332 @@
+[
+  {
+    "id": "r_guide_01",
+    "grade": "案内士",
+    "topic": "日本文化・温泉",
+    "title": "日本の温泉（Onsen）と入浴マナー",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Au Japon, il y a beaucoup de sources chaudes naturelles : on les appelle « onsen ».",
+        "kana": "オ ジャポン、イ リ ア ボク ドゥ スルス ショード ナテュレル：オン レ ザペル オンセン",
+        "ja": "日本にはたくさんの天然温泉があり、それらは「温泉（onsen）」と呼ばれています。",
+        "note": "source（女性名詞）の複数なので形容詞も女性複数（chaudes naturelles）。les は直接目的語代名詞（それらを）"
+      },
+      {
+        "p": 1,
+        "fr": "Pourquoi y a-t-il tant d'onsen ? Parce que le pays a de nombreux volcans.",
+        "kana": "プルコワ ヤ ティル タン ドンセン？ パルスク ル ペイ ア ドゥ ノンブルー ヴォルカン",
+        "ja": "なぜこれほど多くの温泉があるのでしょうか？この国には数多くの火山があるからです。",
+        "note": "Pourquoi ... ?（なぜ）には Parce que ...（なぜなら）で答える。形容詞が前の複数名詞は des → de"
+      },
+      {
+        "p": 1,
+        "fr": "On trouve des stations thermales célèbres partout, comme Hakone près de Tokyo ou Beppu dans le sud.",
+        "kana": "オン トルーヴ デ スタスィオン テルマル セレーブル パルトゥ、コム ハコネ プレ ドゥ トウキョウ ウ ベップ ダン ル スュッド",
+        "ja": "東京近郊の箱根や南部の別府のように、全国いたるところに有名な温泉地があります。",
+        "note": "une station thermale（温泉地）、partout（いたるところに）、dans le sud（南部に）"
+      },
+      {
+        "p": 1,
+        "fr": "Les Japonais aiment aller à l'onsen en automne et en hiver pour se détendre.",
+        "kana": "レ ジャポネ ゼム タレ ア ロンセン アン ノトンヌ エ アン ニヴェール プール ス デタンドル",
+        "ja": "日本人はリラックスするため、秋や冬に温泉へ行くのが好きです。",
+        "note": "aimer＋不定詞（〜するのが好き）、pour＋不定詞（〜するために）、se détendre（くつろぐ）"
+      },
+      {
+        "p": 2,
+        "fr": "Dans un onsen traditionnel, il y a deux règles très simples à connaître.",
+        "kana": "ダン ザン ノンセン トラディスィオネル、イ リ ア ドゥ レーグル トレ サンプル ア コネトル",
+        "ja": "伝統的な温泉には、知っておくべきとてもシンプルな2つのルールがあります。",
+        "note": "une règle（ルール）、à connaître（知っておくべき）"
+      },
+      {
+        "p": 2,
+        "fr": "D'abord, avant d'entrer dans le bain chaud, on se lave bien le corps sous la douche.",
+        "kana": "ダボール、アヴァン ダントレ ダン ル バン ショ、オン ス ラーヴ ビアン ル コール ス ラ ドゥッシュ",
+        "ja": "まず、温かい湯船に入る前に、シャワーで体をよく洗います。",
+        "note": "avant de＋不定詞（〜する前に）、代名動詞 se laver le corps（自分の体を洗う）"
+      },
+      {
+        "p": 2,
+        "fr": "Ensuite, on ne porte pas de maillot de bain et on ne met pas sa serviette dans l'eau.",
+        "kana": "アンスュイット、オン ヌ ポルト パ ドゥ マイヨ ドゥ バン エ オン ヌ メ パ サ セルヴィエット ダン ロ",
+        "ja": "次に、水着は着ず、タオルもお湯の中に入れません。",
+        "note": "否定文の de（pas de maillot de bain）、mettre の3人称単数 met（入れる・置く）"
+      },
+      {
+        "p": 2,
+        "fr": "Après le bain, vous allez vous sentir léger et prêt pour un bon dîner japonais !",
+        "kana": "アプレ ル バン、ヴ ザレ ヴ サンティール レジェ エ プレ プール アン ボン ディネ ジャポネ！",
+        "ja": "お風呂の後は体が軽くなり、美味しい日本の夕食を楽しむ準備万端になりますよ！",
+        "note": "近接未来（vous allez＋不定詞）、se sentir（〜と感じる）、prêt pour（〜の準備ができて）"
+      }
+    ],
+    "vocab": [
+      { "fr": "une source chaude", "kana": "ユヌ スルス ショード", "ja": "温泉（直訳：温かい泉）" },
+      { "fr": "un volcan", "kana": "アン ヴォルカン", "ja": "火山" },
+      { "fr": "une station thermale", "kana": "ユヌ スタスィオン テルマル", "ja": "温泉地・保養地" },
+      { "fr": "se détendre", "kana": "ス デタンドル", "ja": "リラックスする・くつろぐ" },
+      { "fr": "un maillot de bain", "kana": "アン マイヨ ドゥ バン", "ja": "水着" },
+      { "fr": "une serviette", "kana": "ユヌ セルヴィエット", "ja": "タオル" }
+    ],
+    "questions": [
+      {
+        "prompt": "日本にたくさんの温泉がある理由として、本文に書かれているものはどれですか？",
+        "choices": [
+          "冬に雨がほとんど降らないから",
+          "国に数多くの火山があるから",
+          "東京の近くに大きな湖があるから",
+          "海に囲まれた大きな砂漠があるから"
+        ],
+        "answer": 1,
+        "hint": "第1段落の2文目（Parce que ...）を確認しましょう。",
+        "explain": "Parce que le pays a de nombreux volcans.（この国には数多くの火山があるから）とあります。"
+      },
+      {
+        "prompt": "温かい湯船に入る前に、まず何をする必要がありますか？",
+        "choices": [
+          "冷たい牛乳を1杯飲む",
+          "タオルを湯船のお湯につける",
+          "シャワーで体をよく洗う",
+          "伝統的な水着に着替える"
+        ],
+        "answer": 2,
+        "hint": "第2段落の2文目（avant d'entrer dans le bain chaud ...）を読みましょう。",
+        "explain": "on se lave bien le corps sous la douche（シャワーで体をよく洗う）とあります。"
+      },
+      {
+        "prompt": "伝統的な温泉での服装や持ち物について正しいものはどれですか？",
+        "choices": [
+          "水着は着ず、タオルもお湯の中に入れない",
+          "必ず水着を着て、タオルは肩にかける",
+          "水着は自由だが、タオルは湯船に入れる",
+          "靴を履いたまま入口のシャワーを使う"
+        ],
+        "answer": 0,
+        "hint": "第2段落の3文目にある2つの否定文（ne ... pas）を確認しましょう。",
+        "explain": "on ne porte pas de maillot de bain（水着は着ない）+ on ne met pas sa serviette dans l'eau（タオルを湯に入れない）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_guide_02",
+    "grade": "案内士",
+    "topic": "日本文化・宗教",
+    "title": "神社とお寺の見分け方と参拝マナー",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Pendant un voyage au Japon, on visite souvent des sanctuaires shinto et des temples bouddhistes.",
+        "kana": "パンダン タン ヴォワイヤージュ オ ジャポン、オン ヴィズィット スーヴァン デ サンクチュエール シント エ デ タンプル ブディスト",
+        "ja": "日本旅行の間、人々はよく神道の神社や仏教のお寺を訪れます。",
+        "note": "神社＝un sanctuaire (shinto)、お寺＝un temple (bouddhiste)。案内士の必須対比語彙"
+      },
+      {
+        "p": 1,
+        "fr": "C'est très facile de reconnaître un sanctuaire : à l'entrée, il y a un grand portail appelé « torii ».",
+        "kana": "セ トレ ファスィル ドゥ ルコネトル アン サンクチュエール：ア ラントレ、イ リ ア アン グラン ポルタイユ アプレ トリイ",
+        "ja": "神社を見分けるのはとても簡単です。入口に「鳥居」と呼ばれる大きな門があります。",
+        "note": "C'est＋形容詞＋de＋不定詞（〜するのは…だ）、à l'entrée（入口に）"
+      },
+      {
+        "p": 1,
+        "fr": "Ce portail est souvent rouge, et il marque le passage vers un lieu sacré.",
+        "kana": "ス ポルタイユ エ スーヴァン ルージュ、エ イル マルク ル パサージュ ヴェール ザン リユ サクレ",
+        "ja": "この門はたいてい赤色で、聖なる場所への入口（境界）を示しています。",
+        "note": "vers（〜のほうへ）、un lieu sacré（聖なる場所）"
+      },
+      {
+        "p": 1,
+        "fr": "Dans un temple bouddhiste, il n'y a pas de torii, mais on voit des statues de Bouddha et de l'encens.",
+        "kana": "ダン ザン タンプル ブディスト、イル ニャ パ ドゥ トリイ、メ オン ヴォワ デ スタテュ ドゥ ブダ エ ドゥ ランサン",
+        "ja": "仏教のお寺には鳥居はありませんが、仏像やお線香を見かけます。",
+        "note": "il n'y a pas de ...（〜はない）、voir の3人称単数 voit、部分冠詞 de l'encens（お香・線香）"
+      },
+      {
+        "p": 2,
+        "fr": "Avant de prier, on s'arrête à une petite fontaine pour se laver les mains et la bouche avec de l'eau fraîche.",
+        "kana": "アヴァン ドゥ プリエ、オン サレット ア ユヌ プティット フォンテーヌ プール ス ラヴェ レ マン エ ラ ブッシュ アヴェック ドゥ ロ フレッシュ",
+        "ja": "お参りする前に、小さな水場（手水舎）に立ち寄り、冷たい水で手と口を清めます。",
+        "note": "s'arrêter（立ち止まる）、une fontaine（水場・泉）、eau（女性名詞）→ fraîche"
+      },
+      {
+        "p": 2,
+        "fr": "Ensuite, la façon de prier change entre le sanctuaire et le temple.",
+        "kana": "アンスュイット、ラ ファソン ドゥ プリエ シャンジュ アントル ル サンクチュエール エ ル タンプル",
+        "ja": "次に、お参りの仕方は神社とお寺で変わります。",
+        "note": "la façon de＋不定詞（〜の仕方）、entre A et B（AとBの間で）"
+      },
+      {
+        "p": 2,
+        "fr": "Au sanctuaire, on salue deux fois, on tape deux fois dans les mains, puis on salue encore une fois.",
+        "kana": "オ サンクチュエール、オン サリュ ドゥ フォワ、オン タップ ドゥ フォワ ダン レ マン、ピュイ オン サリュ アンコール ユヌ フォワ",
+        "ja": "神社では2回お辞儀をし、2回拍手を打って、その後もう一度お辞儀をします。",
+        "note": "saluer（お辞儀・挨拶をする）、taper dans les mains（拍手をする）、deux fois（2回）"
+      },
+      {
+        "p": 2,
+        "fr": "Au temple, au contraire, on ne tape pas dans les mains : on joint les mains en silence.",
+        "kana": "オ タンプル、オ コントレール、オン ヌ タップ パ ダン レ マン：オン ジュワン レ マン アン スィランス",
+        "ja": "反対にお寺では拍手を打たず、静かに手を合わせます。",
+        "note": "au contraire（反対に）、joindre les mains（合掌する・手を合わせる）、en silence（静かに）"
+      }
+    ],
+    "vocab": [
+      { "fr": "un sanctuaire shinto", "kana": "アン サンクチュエール シント", "ja": "神社" },
+      { "fr": "un temple bouddhiste", "kana": "アン タンプル ブディスト", "ja": "仏教寺院・お寺" },
+      { "fr": "un portail", "kana": "アン ポルタイユ", "ja": "（大きな）門" },
+      { "fr": "prier", "kana": "プリエ", "ja": "祈る・参拝する" },
+      { "fr": "taper dans les mains", "kana": "タペ ダン レ マン", "ja": "拍手をする・柏手を打つ" },
+      { "fr": "en silence", "kana": "アン スィランス", "ja": "静かに" }
+    ],
+    "questions": [
+      {
+        "prompt": "神社の入口によく見られる目印として本文に書かれているものはどれですか？",
+        "choices": [
+          "「鳥居」と呼ばれる大きな赤い門",
+          "大きな仏像とお線香の煙",
+          "木造の五重塔と鐘",
+          "チケット売り場の窓口"
+        ],
+        "answer": 0,
+        "hint": "第1段落の2〜3文目（à l'entrée, il y a ...）を確認しましょう。",
+        "explain": "un grand portail appelé « torii »（鳥居と呼ばれる大きな門）があり、souvent rouge（たいてい赤色）とあります。"
+      },
+      {
+        "prompt": "お参りをする前に、小さな水場（手水舎）で何をしますか？",
+        "choices": [
+          "おみくじを引いて木に結ぶ",
+          "冷たい水で手と口を清める",
+          "靴を脱いで入口に並べる",
+          "2回拍手を打って挨拶する"
+        ],
+        "answer": 1,
+        "hint": "第2段落の1文目（pour se laver ...）に注目しましょう。",
+        "explain": "se laver les mains et la bouche avec de l'eau fraîche（冷たい水で手と口を洗う・清める）とあります。"
+      },
+      {
+        "prompt": "仏教のお寺での正しい参拝作法として本文に書かれているものはどれですか？",
+        "choices": [
+          "2回お辞儀をして、2回拍手を打つ",
+          "大きな声で名前を言ってから3回拍手する",
+          "鳥居の前で4回拍手を打つ",
+          "拍手は打たず、静かに手を合わせる"
+        ],
+        "answer": 3,
+        "hint": "第2段落の最後の文（Au temple, au contraire ...）を確認しましょう。",
+        "explain": "on ne tape pas dans les mains : on joint les mains en silence（拍手は打たず、静かに手を合わせる）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_guide_03",
+    "grade": "案内士",
+    "topic": "日本の交通・旅",
+    "title": "新幹線（Shinkansen）で快適な日本旅行",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Pour voyager entre les grandes villes du Japon, le shinkansen est le moyen de transport le plus pratique.",
+        "kana": "プール ヴォワイヤジェ アントル レ グランド ヴィル デュ ジャポン、ル シンカンセン エ ル モワイヤン ドゥ トランスポール ル プリュ プラティック",
+        "ja": "日本の大都市間を旅行するのに、新幹線は最も便利な交通手段です。",
+        "note": "un moyen de transport（交通手段）、最上級 le plus pratique（最も便利な）"
+      },
+      {
+        "p": 1,
+        "fr": "Ce train à grande vitesse est célèbre dans le monde entier pour sa sécurité et sa ponctualité.",
+        "kana": "ス トラン ア グランド ヴィテス エ セレーブル ダン ル モンド アンティエ プール サ セキュリテ エ サ ポンクチュアリテ",
+        "ja": "この高速列車は、その安全性と定時運行（時間の正確さ）で世界中に知られています。",
+        "note": "un train à grande vitesse（高速列車＝フランスのTGVの語源）、dans le monde entier（世界中で）"
+      },
+      {
+        "p": 1,
+        "fr": "Par exemple, on va de Tokyo à Kyoto en deux heures quinze seulement !",
+        "kana": "パール エグザンプル、オン ヴァ ドゥ トウキョウ ア キョウト アン ドゥ ズール キャンズ スルマン！",
+        "ja": "例えば、東京から京都までたった2時間15分で行くことができます！",
+        "note": "所要時間の en（en deux heures quinze＝2時間15分で）、seulement（たった〜だけ）"
+      },
+      {
+        "p": 1,
+        "fr": "Si le ciel est clair, on peut même admirer le mont Fuji depuis la fenêtre à droite.",
+        "kana": "スィ ル スィエル エ クレール、オン プ メーム アドミレ ル モン フジ ドゥピュイ ラ フネートル ア ドロワット",
+        "ja": "空が澄んでいれば、右側の窓から富士山を眺めることさえできます。",
+        "note": "pouvoir の3人称単数 peut＋不定詞、depuis la fenêtre（窓から）、à droite（右側に）"
+      },
+      {
+        "p": 2,
+        "fr": "Avant de monter dans le train, beaucoup de voyageurs achètent un « ekiben » à la gare.",
+        "kana": "アヴァン ドゥ モンテ ダン ル トラン、ボク ドゥ ヴォワイヤジュール ザシェット アン ネキベン ア ラ ギャール",
+        "ja": "列車に乗る前に、多くの旅行客が駅で「駅弁」を買います。",
+        "note": "monter dans le train（列車に乗る）、acheter の3人称複数 achètent（アクセント記号 è に変化）"
+      },
+      {
+        "p": 2,
+        "fr": "C'est un coffret-repas délicieux qui présente les spécialités locales de chaque région.",
+        "kana": "セ タン コフレ ルパ デリスィユ キ プレザント レ スペスィアリテ ロカル ドゥ シャック レジオン",
+        "ja": "それは各地域の地元の名物料理を楽しめる、美味しいお弁当箱です。",
+        "note": "un coffret-repas（お弁当箱）、主格関係代名詞 qui（〜するところの）、chaque（それぞれの）"
+      },
+      {
+        "p": 2,
+        "fr": "À bord du shinkansen, les passagers respectent le calme : on ne téléphone pas à sa place.",
+        "kana": "ア ボール デュ シンカンセン、レ パサジェ レスペクト ル カルム：オン ヌ テレフォンヌ パ ア サ プラス",
+        "ja": "新幹線の車内では乗客たちは静けさを大切にし、自分の席で電話はしません。",
+        "note": "à bord de（〜の車内・機内で）、sa place（自分の座席）"
+      },
+      {
+        "p": 2,
+        "fr": "Pour un grand bagage, pensez à réserver un siège spécial : votre voyage va être très confortable !",
+        "kana": "プール アン グラン バガージュ、パンセ ア レゼルヴェ アン スィエージュ スペスィアル：ヴォトル ヴォワイヤージュ ヴァ エートル トレ コンフォルターブル！",
+        "ja": "大きな荷物がある場合は特大荷物座席の予約をお忘れなく。きっととても快適な旅になりますよ！",
+        "note": "penser à＋不定詞（忘れずに〜する）、近接未来（va être＝〜になるでしょう）"
+      }
+    ],
+    "vocab": [
+      { "fr": "un moyen de transport", "kana": "アン モワイヤン ドゥ トランスポール", "ja": "交通手段" },
+      { "fr": "la ponctualité", "kana": "ラ ポンクチュアリテ", "ja": "時間の正確さ・定時運行" },
+      { "fr": "admirer", "kana": "アドミレ", "ja": "眺める・感嘆する" },
+      { "fr": "une spécialité locale", "kana": "ユヌ スペスィアリテ ロカル", "ja": "地元の名物・郷土料理" },
+      { "fr": "à bord de", "kana": "ア ボール ドゥ", "ja": "〜の車内（機内）で" },
+      { "fr": "un siège", "kana": "アン スィエージュ", "ja": "座席" }
+    ],
+    "questions": [
+      {
+        "prompt": "本文によると、新幹線で東京から京都までどれくらいの時間がかかりますか？",
+        "choices": [
+          "約1時間30分",
+          "約2時間45分",
+          "約2時間15分",
+          "約3時間15分"
+        ],
+        "answer": 2,
+        "hint": "第1段落の3文目（en deux heures quinze）を読みましょう。",
+        "explain": "en deux heures quinze seulement（たった2時間15分で）とあります。"
+      },
+      {
+        "prompt": "乗車前に駅で買う「ekiben（駅弁）」について、本文に書かれている特徴はどれですか？",
+        "choices": [
+          "各地域の地元の名物料理を楽しめるお弁当である",
+          "東京駅のホームだけで販売されている甘いパンである",
+          "車内では食べず、ホテルに着いてから食べる",
+          "予約した特大荷物座席の乗客だけに配られる"
+        ],
+        "answer": 0,
+        "hint": "第2段落の2文目（les spécialités locales ...）を確認しましょう。",
+        "explain": "les spécialités locales de chaque région（各地域の地元の名物）を楽しめる美味しいお弁当箱とあります。"
+      },
+      {
+        "prompt": "新幹線の車内マナーとして本文に書かれているものはどれですか？",
+        "choices": [
+          "車内では飲み物や駅弁を食べてはいけない",
+          "静けさを大切にし、自分の席で電話をしない",
+          "窓のカーテンは常に閉めておかなければならない",
+          "到着の15分前にはデッキに並ばなければならない"
+        ],
+        "answer": 1,
+        "hint": "第2段落の3文目（À bord du shinkansen ...）に注目しましょう。",
+        "explain": "les passagers respectent le calme : on ne téléphone pas à sa place（静けさを守り、自分の席で電話をしない）とあります。"
+      }
+    ]
+  }
+]
