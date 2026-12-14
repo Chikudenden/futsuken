@@ -1,7 +1,8 @@
 /* =========================================================
-   Futsuken Study Suite — shared.js (v2.0)
-   全5アプリ共通エンジン（音声 / 設定同期 / 誤取込ガード /
-   オフラインキャッシュ / 弱点インボックス / 統合バックアップ）
+   Futsuken Study Suite — shared.js (v2.1)
+   全5アプリ共通エンジン（iOSプレミアム音声対策 / 音声診断 /
+   設定同期 / 誤取込ガード / オフラインキャッシュ /
+   折りたたみ管理パネル / 弱点インボックス / 統合バックアップ）
    ========================================================= */
 (() => {
 'use strict';
@@ -84,6 +85,18 @@ function writeLS(key, val) {
   catch { showToast('保存容量エラー：バックアップをおすすめします'); return false; }
 }
 
+function downloadJson(filename, dataObj) {
+  const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 let toastTimer = null;
 function showToast(msg, ms = 2400) {
   const el = document.getElementById('toast');
@@ -153,42 +166,79 @@ function onPrefsSync(cb) {
   });
 }
 
-/* ---------- 3. 統一音声エンジン（Audrey プレミアム最優先・日仏両対応） ---------- */
+/* ---------- 3. 統一音声エンジン（iOS プレミアム音声対応＋診断機能） ---------- */
 let playToken = 0;
 const voiceCache = { fr: null, ja: null, frList: [], jaList: [] };
 const voiceTag = (v) => `${v.name || ''} ${v.voiceURI || ''}`;
+const voiceQualityLabel = (v) => {
+  const t = voiceTag(v);
+  if (/premium|プレミアム/i.test(t)) return 'プレミアム';
+  if (/enhanced|拡張/i.test(t)) return '拡張';
+  if (/compact|コンパクト/i.test(t)) return '標準';
+  return '標準';
+};
+
+function selectFromLiveList(list) {
+  const frList = list.filter(v => /^fr(-|_)?/i.test(v.lang));
+  const jaList = list.filter(v => /^ja(-|_)?/i.test(v.lang));
+
+  // Audrey プレミアム → 拡張 → 通常 → 他プレミアム の順に見やすくソート
+  const rankFr = (v) => {
+    const t = voiceTag(v);
+    let score = 0;
+    if (/audrey/i.test(t)) score += 100;
+    if (/premium|プレミアム/i.test(t)) score += 50;
+    else if (/enhanced|拡張/i.test(t)) score += 30;
+    if (/fr(-|_)FR/i.test(v.lang)) score += 10;
+    return -score;
+  };
+  frList.sort((a, b) => rankFr(a) - rankFr(b));
+
+  const { voiceURI } = loadPrefs();
+  const manual = voiceURI
+    ? (frList.find(v => v.voiceURI === voiceURI) || frList.find(v => v.name === voiceURI))
+    : null;
+
+  const fr =
+    manual ||
+    frList.find(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v))) ||
+    frList.find(v => /audrey/i.test(voiceTag(v)) && /enhanced|拡張/i.test(voiceTag(v))) ||
+    frList.find(v => /audrey/i.test(voiceTag(v))) ||
+    frList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v)) && /fr(-|_)FR/i.test(v.lang)) ||
+    frList.find(v => /fr(-|_)FR/i.test(v.lang)) ||
+    frList[0] || null;
+
+  const ja =
+    jaList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v))) ||
+    jaList.find(v => /kyoko|o-ren|hattori/i.test(v.name)) ||
+    jaList[0] || null;
+
+  return { fr, ja, frList, jaList };
+}
 
 const speech = {
   pickVoices() {
     if (!('speechSynthesis' in window)) return voiceCache;
     const list = speechSynthesis.getVoices() || [];
     if (!list.length) return voiceCache;
-
-    const frList = list.filter(v => /^fr(-|_)?/i.test(v.lang));
-    const jaList = list.filter(v => /^ja(-|_)?/i.test(v.lang));
-    voiceCache.frList = frList;
-    voiceCache.jaList = jaList;
-
-    const { voiceURI } = loadPrefs();
-    const manual = voiceURI
-      ? frList.find(v => v.voiceURI === voiceURI || v.name === voiceURI)
-      : null;
-
-    voiceCache.fr =
-      manual ||
-      frList.find(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v))) ||
-      frList.find(v => /audrey/i.test(voiceTag(v)) && /enhanced|拡張/i.test(voiceTag(v))) ||
-      frList.find(v => /audrey/i.test(voiceTag(v))) ||
-      frList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v)) && /fr-FR/i.test(v.lang)) ||
-      frList.find(v => /fr-FR/i.test(v.lang)) ||
-      frList[0] || null;
-
-    voiceCache.ja =
-      jaList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v))) ||
-      jaList.find(v => /kyoko|o-ren|hattori/i.test(v.name)) ||
-      jaList[0] || null;
-
+    const sel = selectFromLiveList(list);
+    voiceCache.fr = sel.fr;
+    voiceCache.ja = sel.ja;
+    voiceCache.frList = sel.frList;
+    voiceCache.jaList = sel.jaList;
     return voiceCache;
+  },
+
+  resolveLiveVoice(lang = 'fr-FR') {
+    if (!('speechSynthesis' in window)) return null;
+    const list = speechSynthesis.getVoices() || [];
+    if (!list.length) return lang.startsWith('fr') ? voiceCache.fr : voiceCache.ja;
+    const sel = selectFromLiveList(list);
+    voiceCache.fr = sel.fr;
+    voiceCache.ja = sel.ja;
+    voiceCache.frList = sel.frList;
+    voiceCache.jaList = sel.jaList;
+    return lang.startsWith('fr') ? sel.fr : sel.ja;
   },
 
   getFrVoice() { this.pickVoices(); return voiceCache.fr; },
@@ -205,19 +255,21 @@ const speech = {
 
   async speakOnce(text, lang = 'fr-FR', rate = 1.0, token = playToken) {
     if (!text || !('speechSynthesis' in window) || token !== playToken) return;
-    this.pickVoices();
     try { speechSynthesis.cancel(); } catch {}
-    await waitMs(70);
+    await waitMs(80);
     if (token !== playToken) return;
+
+    // 発話直前に最新インスタンスを取得（iOS Safari キャッシュ失効対策）
+    const liveVoice = this.resolveLiveVoice(lang);
 
     await new Promise(resolve => {
       let settled = false;
       const done = () => { if (!settled) { settled = true; clearTimeout(wd); resolve(); } };
       const u = new SpeechSynthesisUtterance(String(text));
+      // iOS WebKit対策：lang は必ず voice より前に設定し、voice 設定後に lang を再代入しない
       u.lang = lang;
       u.rate = rate;
-      const v = lang.startsWith('fr') ? voiceCache.fr : voiceCache.ja;
-      if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+      if (liveVoice) u.voice = liveVoice;
       u.onend = done;
       u.onerror = done;
       const maxMs = Math.max(5000, Math.min(40000, Math.round((String(text).length * 180) / Math.max(0.45, rate)) + 3200));
@@ -249,8 +301,12 @@ const speech = {
     this.pickVoices();
     const prefs = loadPrefs();
     const cur = voiceCache.fr;
-    const curLabel = cur ? `${cur.name} (${cur.lang})` : '未取得（音声テストか再取得を押してください）';
+    const curLabel = cur
+      ? `${cur.name} [${voiceQualityLabel(cur)} / ${cur.lang}]`
+      : '未取得（音声テストか再取得を押してください）';
+    const hasAudreyPrem = voiceCache.frList.some(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v)));
     const extraBtn = opts.extraBtnHtml || '';
+
     return `
       <div class="card">
         <div class="card-title">読み上げ音声設定（全5アプリ共通）</div>
@@ -261,16 +317,25 @@ const speech = {
             ${voiceCache.frList.map(v => {
               const val = v.voiceURI || v.name;
               const sel = prefs.voiceURI === val || prefs.voiceURI === v.name;
-              return `<option value="${esc(val)}" ${sel ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`;
+              return `<option value="${esc(val)}" ${sel ? 'selected' : ''}>${esc(v.name)} [${voiceQualityLabel(v)}] (${esc(v.lang)})</option>`;
             }).join('')}
           </select>
         </div>
-        <div class="muted" style="margin-bottom:8px;">現在の適用音声：<strong>${esc(curLabel)}</strong></div>
+        <div class="muted" style="margin-bottom:6px;">現在の適用音声：<strong>${esc(curLabel)}</strong></div>
+        ${!hasAudreyPrem && voiceCache.frList.length ? `<div class="hint-box" style="margin:0 0 8px;">⚠ 現在このブラウザには <strong>Audrey（プレミアム）</strong> の識別子が届いていません。iPhoneの「設定 ＞ アクセシビリティ ＞ 読み上げコンテンツ ＞ 声 ＞ フランス語」でダウンロード＋選択後、端末を1回再起動してください。</div>` : ''}
         <div class="grid-2">
-          <button class="btn btn-soft btn-sm" data-fk="test-voice">🔊 音声をテスト</button>
+          <button class="btn btn-soft btn-sm" data-fk="test-voice">🔊 テスト (1.0x)</button>
           <button class="btn btn-sm" data-fk="refresh-voices">🔄 音声一覧を再取得</button>
         </div>
         ${extraBtn ? `<div style="margin-top:8px;">${extraBtn}</div>` : ''}
+        <details style="margin-top:10px;">
+          <summary class="muted" style="cursor:pointer;font-weight:600;">🔍 音声の診断情報を見る（検出 ${voiceCache.frList.length}件）</summary>
+          <div style="margin-top:6px;font-size:12px;color:var(--muted);max-height:180px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--bg);">
+            <div style="margin-bottom:6px;"><strong>保存URI：</strong><code>${esc(prefs.voiceURI || '(自動)')}</code></div>
+            <div style="margin-bottom:6px;"><strong>適用URI：</strong><code>${esc(cur ? cur.voiceURI : 'なし')}</code></div>
+            ${voiceCache.frList.map(v => `<div style="padding:3px 0;border-top:1px solid var(--border);"><strong>${esc(v.name)}</strong> (${esc(v.lang)})<br><code>${esc(v.voiceURI)}</code></div>`).join('') || '<div>フランス語音声が未検出です</div>'}
+          </div>
+        </details>
       </div>
     `;
   },
@@ -290,8 +355,9 @@ const speech = {
       if (el.dataset.fk === 'test-voice') {
         this.pickVoices();
         const cur = this.getFrVoice();
-        showToast(`テスト再生：${cur ? cur.name : '既定音声'}`);
-        await this.speak("Bonjour ! Je m'appelle Audrey. Bon courage pour vos études !", 'fr-FR');
+        showToast(`テスト再生 (1.0x)：${cur ? cur.name : '既定音声'}`);
+        // 速度フォールバックを切り分けるため必ず 1.0x でテスト
+        await this.speak("Bonjour ! Je m'appelle Audrey. Bon courage pour vos études !", 'fr-FR', 1.0);
         if (onChanged) onChanged();
       } else if (el.dataset.fk === 'refresh-voices') {
         this.pickVoices();
@@ -302,7 +368,6 @@ const speech = {
   }
 };
 
-// iOS Safari 起動直後の空リスト対策
 if ('speechSynthesis' in window) {
   speech.pickVoices();
   let tries = 0;
@@ -313,7 +378,47 @@ if ('speechSynthesis' in window) {
   speechSynthesis.onvoiceschanged = () => speech.pickVoices();
 }
 
-/* ---------- 4. オフライン耐性つき外部JSONローダー ---------- */
+/* ---------- 4. 折りたたみ式・手動取込データ管理UI（共通ヘルパー） ---------- */
+function renderCustomManager({ items, unitLabel = '件', deleteAct = 'del-custom', exportAct = '', clearAct = '' }) {
+  if (!Array.isArray(items) || !items.length) return '';
+  const groups = new Map();
+  items.forEach(it => {
+    const g = String(it.grade || 'その他');
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(it);
+  });
+  const summaryBadges = [...groups.entries()]
+    .map(([g, arr]) => `${esc(g)} ${arr.length}`)
+    .join(' ／ ');
+
+  return `
+    <details style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--bg);">
+      <summary style="cursor:pointer;font-size:13.5px;font-weight:700;color:var(--text);">
+        端末内（手動取込）の一覧を管理（計 ${items.length}${esc(unitLabel)}）
+        <div class="muted" style="font-weight:500;margin-top:2px;">${summaryBadges}</div>
+      </summary>
+      ${(exportAct || clearAct) ? `
+        <div class="grid-2" style="margin:10px 0 8px;">
+          ${exportAct ? `<button class="btn btn-soft btn-sm" data-act="${esc(exportAct)}">⬇ JSON書き出し</button>` : '<span></span>'}
+          ${clearAct ? `<button class="btn btn-danger btn-sm" data-act="${esc(clearAct)}">🗑 すべて削除</button>` : '<span></span>'}
+        </div>
+      ` : ''}
+      <div style="max-height:260px;overflow-y:auto;background:#fff;border:1px solid var(--border);border-radius:9px;padding:4px 10px;margin-top:8px;">
+        ${[...groups.entries()].map(([g, arr]) => `
+          <div style="font-size:12px;font-weight:800;color:var(--blue-dark);padding:8px 0 4px;border-bottom:1px solid var(--border);">${esc(g)}（${arr.length}${esc(unitLabel)}）</div>
+          ${arr.map(x => `
+            <div class="between" style="padding:7px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:13px;font-weight:600;min-width:0;flex:1;">${esc(x.title)}</span>
+              <button class="btn btn-sm btn-danger" data-act="${esc(deleteAct)}" data-id="${esc(x.id)}">削除</button>
+            </div>
+          `).join('')}
+        `).join('')}
+      </div>
+    </details>
+  `;
+}
+
+/* ---------- 5. オフライン耐性つき外部JSONローダー ---------- */
 async function loadRemoteJsonFiles(fileDefs, normalizer) {
   const items = [];
   const status = {};
@@ -343,18 +448,14 @@ async function loadRemoteJsonFiles(fileDefs, normalizer) {
   return { items, status };
 }
 
-/* ---------- 5. 厳密JSONパーサー＆6種データ誤取込ガード ---------- */
+/* ---------- 6. 厳密JSONパーサー＆6種データ誤取込ガード ---------- */
 function extractJsonString(rawText) {
   const txt = String(rawText || '').trim();
   if (!txt) return '';
-  // コードフェンス（```json ... ```）があれば優先抽出
   const fence = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const candidate = fence ? fence[1].trim() : txt;
-
-  // そのままパースできれば最優先
   try { JSON.parse(candidate); return candidate; } catch {}
 
-  // 最初の { または [ から対応する閉じ括弧までを走査抽出
   const sArr = candidate.indexOf('[');
   const sObj = candidate.indexOf('{');
   const start = (sArr !== -1 && (sObj === -1 || sArr < sObj)) ? sArr : sObj;
@@ -381,13 +482,10 @@ function extractJsonString(rawText) {
 
 function detectJsonType(parsed) {
   if (!parsed || typeof parsed !== 'object') return 'unknown';
-
-  // バックアップ形式の判定
   if (!Array.isArray(parsed)) {
     if (parsed.format === 'futsuken_suite_backup_v1' && parsed.stores) return 'suite_backup';
     if (Array.isArray(parsed.lessons) && ('targetGrade' in parsed || 'studyDates' in parsed)) return 'study_backup';
   }
-
   const arr = Array.isArray(parsed) ? parsed : [parsed];
   const objs = arr.filter(x => x && typeof x === 'object');
   if (!objs.length) return 'unknown';
@@ -428,7 +526,7 @@ function parseJsonInput(rawText, expectedType) {
   return { ok: true, items, detected };
 }
 
-/* ---------- 6. 学習カレンダー連携・弱点インボックス・統合ダッシュボード ---------- */
+/* ---------- 7. カレンダー連携・弱点インボックス・ダッシュボード・バックアップ ---------- */
 function markStudyToday() {
   const raw = readLS(KEYS.STUDY, null);
   if (!raw || typeof raw !== 'object') return;
@@ -478,9 +576,7 @@ function removeFromInbox(id) {
   return list;
 }
 
-function clearInbox() {
-  writeLS(KEYS.INBOX, []);
-}
+function clearInbox() { writeLS(KEYS.INBOX, []); }
 
 function getDashboardSummary() {
   const reading = readLS(KEYS.READING, {});
@@ -504,7 +600,6 @@ function getDashboardSummary() {
   };
 }
 
-/* ---------- 7. 全5アプリ統合バックアップ＆復元 ---------- */
 function exportSuiteBackup() {
   const payload = {
     format: 'futsuken_suite_backup_v1',
@@ -519,22 +614,14 @@ function exportSuiteBackup() {
       inbox: readLS(KEYS.INBOX, null)
     }
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `futsuken_all_backup_${payload.exportedAt}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadJson(`futsuken_all_backup_${payload.exportedAt}.json`, payload);
   return payload.exportedAt;
 }
 
 function restoreSuiteBackup(parsed) {
   if (!parsed || typeof parsed !== 'object') return { ok: false, msg: '無効なバックアップファイルです' };
   if (parsed.format === 'futsuken_suite_backup_v1' && parsed.stores) {
-    const map = [
+    [
       ['study', KEYS.STUDY],
       ['reading', KEYS.READING],
       ['grammar', KEYS.GRAMMAR],
@@ -542,15 +629,11 @@ function restoreSuiteBackup(parsed) {
       ['speaking', KEYS.SPEAKING],
       ['prefs', KEYS.PREFS],
       ['inbox', KEYS.INBOX]
-    ];
-    map.forEach(([k, lsKey]) => {
-      if (parsed.stores[k] !== null && parsed.stores[k] !== undefined) {
-        writeLS(lsKey, parsed.stores[k]);
-      }
+    ].forEach(([k, lsKey]) => {
+      if (parsed.stores[k] !== null && parsed.stores[k] !== undefined) writeLS(lsKey, parsed.stores[k]);
     });
     return { ok: true, mode: 'suite', msg: '全5アプリ＋共通設定を一括復元しました' };
   }
-  // 従来の学習ノート単体バックアップとの後方互換
   if (Array.isArray(parsed.lessons)) {
     return { ok: true, mode: 'study_only', data: parsed, msg: '学習ノート単体バックアップから復元しました' };
   }
@@ -560,9 +643,9 @@ function restoreSuiteBackup(parsed) {
 window.FK = Object.freeze({
   KEYS, APPS, GRADES, RATES, ACCENTS,
   esc, fmtRate, fmtClock, fmtYMD, todayStr, diffDays, waitMs, shuffle, normText, normNum,
-  readLS, writeLS, showToast, buildHref, initBackLink,
+  readLS, writeLS, downloadJson, showToast, buildHref, initBackLink,
   loadPrefs, savePrefs, cycleRate, onPrefsSync,
-  speech, loadRemoteJsonFiles, parseJsonInput, detectJsonType,
+  speech, renderCustomManager, loadRemoteJsonFiles, parseJsonInput, detectJsonType,
   markStudyToday, getInbox, pushToInbox, removeFromInbox, clearInbox,
   getDashboardSummary, exportSuiteBackup, restoreSuiteBackup
 });
