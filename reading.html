@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="仏検長文">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="stylesheet" href="./shared.css">
-<title>仏検 長文リーダー v3.0</title>
+<link rel="stylesheet" href="./shared.css?v=2.3">
+<title>仏検 長文リーダー v3.1</title>
 <style>
 /* reading.html 専用スタイル（共通部品は shared.css） */
 .sent-row {
@@ -58,9 +58,9 @@
 
 const {
   KEYS, esc, fmtRate, waitMs,
-  readLS, writeLS, showToast, initBackLink,
+  readLS, writeLS, downloadJson, todayStr, showToast, initBackLink,
   loadPrefs, savePrefs, cycleRate, onPrefsSync,
-  speech, loadRemoteJsonFiles, parseJsonInput,
+  speech, renderCustomManager, loadRemoteJsonFiles, parseJsonInput,
   markStudyToday, pushToInbox
 } = window.FK;
 
@@ -146,11 +146,11 @@ const prefs = loadPrefs();
 const params = new URLSearchParams(location.search);
 
 const ui = {
-  view: 'list',          // list | detail | settings
+  view: 'list',
   grade: READING_GRADES.includes(params.get('grade')) ? params.get('grade') : '5級',
   topic: 'all',
   activeId: null,
-  readMode: 'intensive', // intensive | flow
+  readMode: 'intensive',
   showJa: true,
   showKana: prefs.showKana,
   rate: prefs.rate,
@@ -183,7 +183,7 @@ function getArticleScore(art) {
 }
 
 /* =========================================================
-   3. SPEECH CONTROL (shared.js 統一エンジン)
+   3. SPEECH CONTROL
    ========================================================= */
 function updatePlayHighlights() {
   document.querySelectorAll('[data-sidx]').forEach(el => {
@@ -205,7 +205,7 @@ async function playSingleSentence(text, sidx = -1) {
   const tok = speech.getToken();
   ui.playingSentIdx = sidx;
   updatePlayHighlights();
-  await speech.speakOnce(text, 'fr-FR', ui.rate, tok);
+  await speech.speakOnce(text, 'fr-FR', ui.rate, tok, { sync: true });
   if (tok === speech.getToken()) {
     ui.playingSentIdx = -1;
     updatePlayHighlights();
@@ -222,7 +222,7 @@ async function playAllSentences(art) {
     if (!ui.playingAll || tok !== speech.getToken()) break;
     ui.playingSentIdx = i;
     updatePlayHighlights();
-    await speech.speakOnce(art.sentences[i].fr, 'fr-FR', ui.rate, tok);
+    await speech.speakOnce(art.sentences[i].fr, 'fr-FR', ui.rate, tok, { sync: i === 0 });
     if (!ui.playingAll || tok !== speech.getToken()) break;
     await waitMs(320);
   }
@@ -430,17 +430,13 @@ function viewSettings() {
       <textarea class="textarea" id="reading-json" placeholder="ここに長文JSON配列（sentences を含む形式）を貼り付け..."></textarea>
       <button class="btn btn-primary btn-block" style="margin-top:8px;" data-act="import-reading">📥 長文を取り込む</button>
       ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
-      ${store.customArticles.length ? `
-        <div style="margin-top:12px;">
-          <div class="muted" style="margin-bottom:6px;">端末内（手動取込）の長文（${store.customArticles.length}本）</div>
-          ${store.customArticles.map(a => `
-            <div class="between" style="padding:7px 0;border-top:1px solid var(--border);">
-              <span style="font-size:13.5px;font-weight:600;">[${esc(a.grade)}] ${esc(a.title)}</span>
-              <button class="btn btn-sm btn-danger" data-act="del-custom" data-id="${esc(a.id)}">削除</button>
-            </div>
-          `).join('')}
-        </div>
-      ` : ''}
+      ${renderCustomManager({
+        items: store.customArticles,
+        unitLabel: '本',
+        deleteAct: 'del-custom',
+        exportAct: 'export-custom',
+        clearAct: 'clear-custom'
+      })}
     </div>
 
     ${speech.renderVoiceCard()}
@@ -520,6 +516,18 @@ document.addEventListener('click', (ev) => {
   if (act === 'del-custom') {
     store.customArticles = store.customArticles.filter(a => a.id !== el.dataset.id);
     saveStore(); render(); showToast('長文を削除しました'); return;
+  }
+  if (act === 'export-custom') {
+    if (!store.customArticles.length) return;
+    downloadJson(`reading_custom_${todayStr()}.json`, store.customArticles);
+    showToast('手動取込した長文をJSONで書き出しました'); return;
+  }
+  if (act === 'clear-custom') {
+    if (confirm('端末内に手動取り込みした長文をすべて削除しますか？（読了履歴と外部JSONは残ります）')) {
+      store.customArticles = [];
+      saveStore(); render(); showToast('手動取込データをすべて削除しました');
+    }
+    return;
   }
 
   const art = getAllArticles().find(a => a.id === ui.activeId);

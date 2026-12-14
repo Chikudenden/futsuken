@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="仏検ノート">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="stylesheet" href="./shared.css">
+<link rel="stylesheet" href="./shared.css?v=2.3">
 <title>仏検 学習ノート v6.0</title>
 <style>
 /* index.html 専用スタイル（共通部品は shared.css） */
@@ -120,7 +120,7 @@ const {
   esc, fmtRate, fmtYMD, todayStr, diffDays, waitMs, shuffle, normText,
   readLS, writeLS, showToast, buildHref,
   loadPrefs, savePrefs, cycleRate, onPrefsSync,
-  speech, parseJsonInput,
+  speech, renderCustomManager, parseJsonInput,
   getInbox, removeFromInbox, clearInbox,
   getDashboardSummary, exportSuiteBackup, restoreSuiteBackup
 } = window.FK;
@@ -343,7 +343,7 @@ const ui = {
   showKana: initPrefs.showKana,
   rate: initPrefs.rate,
   earMode: 'radio',
-  radioSource: urlParams.get('radio') === 'inbox' ? 'inbox' : 'latest', // latest | weak | inbox
+  radioSource: urlParams.get('radio') === 'inbox' ? 'inbox' : 'latest',
   radioSlowRate: 0.5,
   radioExplain: true,
   radioPlaying: false,
@@ -424,7 +424,7 @@ function getScheduleInfo() {
 }
 
 /* =========================================================
-   4. SANDWICH RADIO (共通音声エンジン + インボックス対応)
+   4. SANDWICH RADIO
    ========================================================= */
 function stopRadio() {
   ui.radioPlaying = false;
@@ -490,11 +490,12 @@ async function startRadio(fromIdx = ui.radioIdx) {
     if (ui.radioExplain && tr.note) steps.push({ label: '③ ポイント解説', text: tr.note, lang: 'ja-JP', rate: 1.0 });
     steps.push({ label: '④ 標準仏語 (1.0x)', text: tr.fr, lang: 'fr-FR', rate: 1.0 });
 
-    for (const st of steps) {
+    for (let si = 0; si < steps.length; si++) {
+      const st = steps[si];
       if (!ui.radioPlaying || tok !== speech.getToken()) break;
       ui.radioStepText = st.label;
       updateRadioDOM();
-      await speech.speakOnce(st.text, st.lang, st.rate, tok);
+      await speech.speakOnce(st.text, st.lang, st.rate, tok, { sync: si === 0 && ui.radioIdx === fromIdx });
       if (!ui.radioPlaying || tok !== speech.getToken()) break;
       await waitMs(280);
     }
@@ -638,7 +639,7 @@ function nextDrill(autoSpeak = true) {
 }
 
 /* =========================================================
-   6. SMART PROMPT & JSON IMPORT (6種誤取込ガード)
+   6. SMART PROMPT & JSON IMPORT
    ========================================================= */
 function buildSmartPrompt(part = 'first') {
   const sch = getScheduleInfo();
@@ -1310,6 +1311,12 @@ function viewVocab() {
 
 function viewSettings() {
   const sch = getScheduleInfo();
+  const lessonManageItems = state.lessons.map(l => ({
+    id: l.id,
+    grade: l.grade,
+    title: `${l.code}：${l.title}`
+  }));
+
   return `
     <div class="card">
       <div class="card-title">目標級・スケジュール設定</div>
@@ -1342,6 +1349,7 @@ function viewSettings() {
       <textarea class="textarea" id="import-json" placeholder="ここに学習ノート用レッスンJSON配列を貼り付け..."></textarea>
       <button class="btn btn-soft btn-block" data-act="run-import" style="margin-top:8px;">📥 JSONを一括取り込み</button>
       ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
+      ${renderCustomManager({ items: lessonManageItems, unitLabel: '回', deleteAct: 'del-lesson' })}
     </div>
 
     <div class="card">
@@ -1539,6 +1547,15 @@ document.addEventListener('click', async (ev) => {
     if (res.ok && ta) ta.value = '';
     render(); showToast(res.ok ? 'レッスンを取り込みました' : '取り込みを中止しました'); return;
   }
+  if (act === 'del-lesson') {
+    const lid = el.dataset.id;
+    state.lessons = state.lessons.filter(l => l.id !== lid);
+    state.completedIds = state.completedIds.filter(id => id !== lid);
+    const prefix = `${lid}:`;
+    Object.keys(state.answers).forEach(k => { if (k.startsWith(prefix)) delete state.answers[k]; });
+    Object.keys(state.weaknesses).forEach(k => { if (k.startsWith(prefix)) delete state.weaknesses[k]; });
+    saveState(true); render(); showToast('レッスンを削除しました'); return;
+  }
   if (act === 'export-suite') {
     state.lastBackup = todayStr(); saveState(false);
     exportSuiteBackup();
@@ -1587,7 +1604,6 @@ document.addEventListener('keydown', (ev) => {
   }
 });
 
-// 他アプリから戻った際に設定・カレンダー学習日・ダッシュボードを自動再同期
 onPrefsSync((synced) => {
   ui.rate = synced.rate;
   ui.showKana = synced.showKana;

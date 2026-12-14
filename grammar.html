@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="仏検文法図鑑">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="stylesheet" href="./shared.css">
-<title>仏検 文法図鑑 v3.0</title>
+<link rel="stylesheet" href="./shared.css?v=2.3">
+<title>仏検 文法図鑑 v3.1</title>
 <style>
 /* grammar.html 専用スタイル（共通部品は shared.css） */
 .g-summary {
@@ -62,9 +62,9 @@
 
 const {
   KEYS, esc, fmtRate,
-  readLS, writeLS, showToast, initBackLink,
+  readLS, writeLS, downloadJson, todayStr, showToast, initBackLink,
   loadPrefs, savePrefs, cycleRate, onPrefsSync,
-  speech, loadRemoteJsonFiles, parseJsonInput
+  speech, renderCustomManager, loadRemoteJsonFiles, parseJsonInput
 } = window.FK;
 
 /* =========================================================
@@ -192,7 +192,7 @@ const prefs = loadPrefs();
 const params = new URLSearchParams(location.search);
 
 const ui = {
-  view: 'list',          // list | detail | settings
+  view: 'list',
   grade: GRAMMAR_GRADES.includes(params.get('grade')) ? params.get('grade') : '5級',
   category: 'all',
   query: String(params.get('q') || '').trim(),
@@ -398,17 +398,13 @@ function viewSettings() {
       <textarea class="textarea" id="grammar-json" placeholder="ここに文法図鑑JSON配列を貼り付け..."></textarea>
       <button class="btn btn-primary btn-block" style="margin-top:8px;" data-act="import-grammar">📥 文法項目を取り込む</button>
       ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
-      ${store.customEntries.length ? `
-        <div style="margin-top:12px;">
-          <div class="muted" style="margin-bottom:6px;">端末内（手動取込）の文法項目（${store.customEntries.length}項目）</div>
-          ${store.customEntries.map(e => `
-            <div class="between" style="padding:7px 0;border-top:1px solid var(--border);">
-              <span style="font-size:13.5px;font-weight:600;">[${esc(e.grade)}] ${esc(e.title)}</span>
-              <button class="btn btn-sm btn-danger" data-act="del-custom" data-id="${esc(e.id)}">削除</button>
-            </div>
-          `).join('')}
-        </div>
-      ` : ''}
+      ${renderCustomManager({
+        items: store.customEntries,
+        unitLabel: '項目',
+        deleteAct: 'del-custom',
+        exportAct: 'export-custom',
+        clearAct: 'clear-custom'
+      })}
     </div>
 
     ${speech.renderVoiceCard()}
@@ -489,6 +485,18 @@ document.addEventListener('click', (ev) => {
   if (act === 'del-custom') {
     store.customEntries = store.customEntries.filter(e => e.id !== el.dataset.id);
     saveStore(); render(); showToast('削除しました'); return;
+  }
+  if (act === 'export-custom') {
+    if (!store.customEntries.length) return;
+    downloadJson(`grammar_custom_${todayStr()}.json`, store.customEntries);
+    showToast('手動取込した文法項目をJSONで書き出しました'); return;
+  }
+  if (act === 'clear-custom') {
+    if (confirm('端末内に手動取り込みした文法項目をすべて削除しますか？')) {
+      store.customEntries = [];
+      saveStore(); render(); showToast('手動取込データをすべて削除しました');
+    }
+    return;
   }
 });
 

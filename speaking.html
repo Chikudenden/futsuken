@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="仏検口述">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="stylesheet" href="./shared.css">
-<title>仏検・案内士 口述＆瞬間仏作文トレーナー v1.0</title>
+<link rel="stylesheet" href="./shared.css?v=2.3">
+<title>仏検・案内士 口述＆瞬間仏作文トレーナー v1.1</title>
 <style>
 /* speaking.html 専用スタイル（共通部品は shared.css） */
 .stage-card {
@@ -92,9 +92,9 @@
 
 const {
   KEYS, APPS, esc, fmtRate, fmtClock, waitMs, shuffle,
-  readLS, writeLS, showToast, buildHref, initBackLink,
+  readLS, writeLS, downloadJson, todayStr, showToast, buildHref, initBackLink,
   loadPrefs, savePrefs, cycleRate, onPrefsSync,
-  speech, loadRemoteJsonFiles, parseJsonInput,
+  speech, renderCustomManager, loadRemoteJsonFiles, parseJsonInput,
   markStudyToday, pushToInbox
 } = window.FK;
 
@@ -233,7 +233,6 @@ function saveStore() { writeLS(KEYS.SPEAKING, store); }
 
 function normalizeDeck(raw, idx = 0) {
   if (!raw || typeof raw !== 'object') return null;
-  // 単一プレゼンオブジェクトが配列で来た場合にも柔軟に包む
   if (!Array.isArray(raw.cards) && raw.scriptFr && raw.topicJa) {
     raw = {
       id: raw.id || `spk_p_${Date.now()}_${idx}`,
@@ -297,12 +296,12 @@ const prefs = loadPrefs();
 const params = new URLSearchParams(location.search);
 
 const ui = {
-  view: 'list',          // list | train | pres | summary | settings
+  view: 'list',
   grade: SPK_GRADES.includes(params.get('grade')) ? params.get('grade') : '5級',
   modeFilter: 'all',
   rate: prefs.rate,
   showKana: prefs.showKana,
-  countdownSec: 5,       // 0 | 3 | 5 | 8
+  countdownSec: 5,
   autoSpeakAns: true,
   sess: null,
   pres: null,
@@ -384,11 +383,9 @@ async function runHandsFreeLoop() {
     s.remain = ui.countdownSec > 0 ? ui.countdownSec : 4;
     render();
 
-    // ① 日本語音声を再生
-    await speech.speakOnce(card.ja, 'ja-JP', 1.05, tok);
+    await speech.speakOnce(card.ja, 'ja-JP', 1.05, tok, { sync: true });
     if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
 
-    // ② 声に出す無音待機（カウントダウン表示）
     const waitSec = ui.countdownSec > 0 ? ui.countdownSec : 4;
     for (let sec = waitSec; sec > 0; sec--) {
       if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
@@ -399,13 +396,12 @@ async function runHandsFreeLoop() {
     }
     if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
 
-    // ③ 模範仏語を表示して再生（2回：通常→もう1回）
     s.revealed = true;
     render();
-    await speech.speakOnce(card.fr, 'fr-FR', ui.rate, tok);
+    await speech.speakOnce(card.fr, 'fr-FR', ui.rate, tok, { sync: false });
     if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
     await waitMs(700);
-    await speech.speakOnce(card.fr, 'fr-FR', 1.0, tok);
+    await speech.speakOnce(card.fr, 'fr-FR', 1.0, tok, { sync: false });
     if (!ui.handsFreeRunning || tok !== speech.getToken()) break;
     await waitMs(900);
 
@@ -472,7 +468,7 @@ async function playPresScriptAll() {
     if (!ui.pres || !ui.pres.playingAll || tok !== speech.getToken()) break;
     ui.pres.playingIdx = i;
     document.querySelectorAll('[data-psidx]').forEach(el => el.classList.toggle('playing', Number(el.dataset.psidx) === i));
-    await speech.speakOnce(sents[i], 'fr-FR', ui.rate, tok);
+    await speech.speakOnce(sents[i], 'fr-FR', ui.rate, tok, { sync: i === 0 });
     if (!ui.pres || !ui.pres.playingAll || tok !== speech.getToken()) break;
     await waitMs(280);
   }
@@ -533,7 +529,7 @@ function openPresPicker(deck, drawThree = false) {
     pool,
     drawThree,
     card: pool.length === 1 ? pool[0] : null,
-    phase: pool.length === 1 ? 'prep' : 'pick', // pick | prep | speak | review
+    phase: pool.length === 1 ? 'prep' : 'pick',
     remainSec: 30,
     running: false,
     memo: '',
@@ -599,7 +595,6 @@ function viewList() {
   const all = getAllDecks();
   const byGrade = all.filter(d => d.grade === ui.grade);
   const list = byGrade.filter(d => ui.modeFilter === 'all' || d.mode === ui.modeFilter);
-  const presCards = byGrade.filter(d => d.mode === 'presentation');
 
   const gradePills = SPK_GRADES.map(g => {
     const cnt = all.filter(d => d.grade === g).length;
@@ -927,17 +922,13 @@ function viewSettings() {
       <textarea class="textarea" id="spk-json" placeholder="ここに口述・瞬間仏作文用JSONを貼り付け..."></textarea>
       <button class="btn btn-primary btn-block" style="margin-top:8px;" data-act="import-spk">📥 デッキを取り込む</button>
       ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
-      ${store.customDecks.length ? `
-        <div style="margin-top:12px;">
-          <div class="muted" style="margin-bottom:6px;">端末内（手動取込）のデッキ（${store.customDecks.length}件）</div>
-          ${store.customDecks.map(d => `
-            <div class="between" style="padding:7px 0;border-top:1px solid var(--border);">
-              <span style="font-size:13.5px;font-weight:600;">[${esc(d.grade)}] ${esc(d.title)}</span>
-              <button class="btn btn-sm btn-danger" data-act="del-custom" data-id="${esc(d.id)}">削除</button>
-            </div>
-          `).join('')}
-        </div>
-      ` : ''}
+      ${renderCustomManager({
+        items: store.customDecks,
+        unitLabel: '件',
+        deleteAct: 'del-custom',
+        exportAct: 'export-custom',
+        clearAct: 'clear-custom'
+      })}
     </div>
 
     ${speech.renderVoiceCard({
@@ -1030,6 +1021,18 @@ document.addEventListener('click', (ev) => {
   if (act === 'del-custom') {
     store.customDecks = store.customDecks.filter(d => d.id !== el.dataset.id);
     saveStore(); render(); showToast('削除しました'); return;
+  }
+  if (act === 'export-custom') {
+    if (!store.customDecks.length) return;
+    downloadJson(`speaking_custom_${todayStr()}.json`, store.customDecks);
+    showToast('手動取込したデッキをJSONで書き出しました'); return;
+  }
+  if (act === 'clear-custom') {
+    if (confirm('端末内に手動取り込みしたデッキをすべて削除しますか？')) {
+      store.customDecks = [];
+      saveStore(); render(); showToast('手動取込データをすべて削除しました');
+    }
+    return;
   }
 
   // 瞬間仏作文・逐次通訳セッション操作
