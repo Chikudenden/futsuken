@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="仏検模試">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="stylesheet" href="./shared.css">
-<title>仏検・案内士 模擬試験センター v2.0</title>
+<link rel="stylesheet" href="./shared.css?v=2.3">
+<title>仏検・案内士 模擬試験センター v2.3</title>
 <style>
 /* exam.html 専用スタイル（共通部品は shared.css） */
 .exam-sticky {
@@ -99,7 +99,7 @@ const {
   KEYS, APPS, esc, fmtRate, fmtClock, normText, normNum,
   readLS, writeLS, showToast, buildHref, initBackLink,
   loadPrefs, savePrefs, cycleRate, onPrefsSync,
-  speech, loadRemoteJsonFiles, parseJsonInput,
+  speech, renderCustomManager, loadRemoteJsonFiles, parseJsonInput,
   markStudyToday, pushToInbox
 } = window.FK;
 
@@ -207,7 +207,7 @@ const STARTER_EXAMS = [
     id: 'starter_exam_guide_trial',
     grade: '案内士',
     title: '全国通訳案内士 1次試験 4科目お試し模試',
-    subtitle: '日本地理・日本歴史・一般常識・通訳案内の実務（各2問＝全8問・合格目安70%）',
+    subtitle: '日本地理・日本歴史・一般常識・通訳案内の実務（各2問＝全8問・合格目安70%／2026年12月時点基準）',
     passScore: 70,
     writtenMin: 10,
     listeningMin: 0,
@@ -233,7 +233,7 @@ const STARTER_EXAMS = [
         instruction: '日本の文化や観光制度に関する最も適切な選択肢を1つ選びなさい。',
         questions: [
           { id: 'g5', type: 'choice', points: 12, prompt: '「和食；日本人の伝統的な食文化」がユネスコ無形文化遺産に登録された年はいつか？', choices: ['2005年', '2013年', '2019年', '2022年'], answer: 1, explain: '「和食」は2013年12月にユネスコ無形文化遺産に登録されました。' },
-          { id: 'g6', type: 'choice', points: 13, prompt: '訪日外国人旅行者向けの消費税免税（Tax-Free）購入の原則として正しいものはどれか？', choices: ['日本国内で消費する飲食代も免税対象になる', '通常生活の用に供する物品を、国外へ持ち出す目的で非居住者が購入する場合が対象', 'パスポートの提示は不要で、クレジットカードのみで免税になる', '日本に長期居住している外国人も常に免税対象になる'], answer: 1, explain: '免税は原則として「非居住者（短期滞在者等）」が「日本国外へ持ち出す」目的で購入する通常生活用品が対象です。' }
+          { id: 'g6', type: 'choice', points: 13, prompt: '訪日外国人旅行者向けの消費税免税（Tax-Free）購入の原則として正しいものはどれか？', choices: ['日本国内で消費する飲食代も免税対象になる', '通常生活の用に供する物品を、国外へ持ち出す目的で非居住者が購入する場合が対象', 'パスポートの提示は不要で、クレジットカードのみで免税になる', '日本に長期居住している外国人も常に免税対象になる'], answer: 1, explain: '免税は原則として「非居住者（短期滞在者等）」が「日本国外へ持ち出す」目的で購入する通常生活用品が対象です。（※免税制度はリファンド方式への移行等を含め改正されるため、受験時は観光庁等の最新要項も必ずご確認ください）' }
         ]
       },
       {
@@ -830,17 +830,7 @@ function viewSettings() {
       <textarea class="textarea" id="exam-json" placeholder="ここに模試JSON（{...} または [...]）を貼り付け..."></textarea>
       <button class="btn btn-primary btn-block" style="margin-top:8px;" data-act="import-exam">📥 模試パックを取り込む</button>
       ${ui.importMsg ? `<div class="${ui.importOk ? 'alert-ok' : 'alert-ng'}">${esc(ui.importMsg)}</div>` : ''}
-      ${store.customExams.length ? `
-        <div style="margin-top:12px;">
-          <div class="muted" style="margin-bottom:6px;">端末内（手動取込）の模試パック（${store.customExams.length}件）</div>
-          ${store.customExams.map(e => `
-            <div class="between" style="padding:7px 0;border-top:1px solid var(--border);">
-              <span style="font-size:13.5px;font-weight:600;">[${esc(e.grade)}] ${esc(e.title)}</span>
-              <button class="btn btn-sm btn-danger" data-act="del-custom" data-id="${esc(e.id)}">削除</button>
-            </div>
-          `).join('')}
-        </div>
-      ` : ''}
+      ${renderCustomManager({ items: store.customExams, unitLabel: '件' })}
     </div>
 
     ${speech.renderVoiceCard({
