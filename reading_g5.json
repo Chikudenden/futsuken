@@ -652,5 +652,656 @@
         "explain": "du savon à la lavande et de l'huile d'olive（ラベンダーの石けんとオリーブオイル）とあります。"
       }
     ]
+  },
+[
+  {
+    "id": "r_g5_07",
+    "grade": "5級",
+    "topic": "文化・競馬",
+    "title": "パリロンシャン競馬場と日曜日のピクニック",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "À l'ouest de Paris, dans le grand bois de Boulogne, il y a le célèbre hippodrome de ParisLongchamp.",
+        "kana": "ア ルエスト ドゥ パリ、ダン ル グラン ボワ ドゥ ブローニュ、イ リ ア ル セレーブル イポドローム ドゥ パリロンシャン",
+        "ja": "パリの西側、広いブローニュの森の中に、有名なパリロンシャン競馬場があります。",
+        "note": "à l'ouest de（〜の西に）、hippodrome は無音の h で始まる男性名詞"
+      },
+      {
+        "p": 1,
+        "fr": "La piste en herbe est très verte et entourée de grands arbres.",
+        "kana": "ラ ピスト アン ネルブ エ トレ ヴェルト エ アントゥレ ドゥ グラン ザルブル",
+        "ja": "芝のコースはとても緑が美しく、大きな木々に囲まれています。",
+        "note": "en herbe（芝の）、piste（女性名詞）に合わせて verte、grands‿arbres はリエゾン"
+      },
+      {
+        "p": 1,
+        "fr": "Le dimanche après-midi, beaucoup de Parisiens viennent ici en famille ou entre amis.",
+        "kana": "ル ディマンシュ アプレミディ、ボク ドゥ パリズィアン ヴィエンヌ ティスィ アン ファミーユ ウ アントル アミ",
+        "ja": "日曜日の午後、多くのパリっ子たちが家族連れや友人同士でここへやって来ます。",
+        "note": "venir の3人称複数 viennent、en famille（家族で）、entre amis（友人同士で）"
+      },
+      {
+        "p": 1,
+        "fr": "En France, les courses de chevaux sont aussi une belle sortie pour le week-end.",
+        "kana": "アン フランス、レ クルス ドゥ シュヴォ ソン トスィ ユヌ ベル ソルティ プール ル ウィークエンド",
+        "ja": "フランスでは、競馬は週末の素敵なお出かけ先でもあります。",
+        "note": "un cheval の複数形は des chevaux（-al → -aux）。sortie（女性名詞）→ belle"
+      },
+      {
+        "p": 2,
+        "fr": "Sur la grande pelouse, les enfants jouent pendant que les parents préparent un pique-nique.",
+        "kana": "スュール ラ グランド プルーズ、レ ザンファン ジュ パンダン ク レ パラン プレパール アン ピックニック",
+        "ja": "広い芝生の上では、両親がピクニックの準備をする間、子どもたちが遊んでいます。",
+        "note": "jouer の3人称複数 jouent（-ent は発音しない）、pendant que（〜する間）"
+      },
+      {
+        "p": 2,
+        "fr": "Il y a souvent de la musique, des glaces et de petits jeux gratuits pour tout le monde.",
+        "kana": "イ リ ア スーヴァン ドゥ ラ ミュズィック、デ グラス エ ドゥ プティ ジュ グラテュイ プール トゥ ル モンド",
+        "ja": "音楽やアイスクリーム、そして誰でも楽しめる無料の小さな遊びもよく用意されています。",
+        "note": "部分冠詞 de la musique、複数形容詞が名詞の前で des → de（de petits jeux）"
+      },
+      {
+        "p": 2,
+        "fr": "Quand les chevaux passent devant les tribunes, tout le public applaudit les jockeys.",
+        "kana": "カン レ シュヴォ パス ドゥヴァン レ トリビュヌ、トゥ ル ピュブリック アプロディ レ ジョケ",
+        "ja": "馬たちがスタンドの前を駆け抜けると、観客全員が騎手たちに拍手を送ります。",
+        "note": "devant（〜の前に）、le public は単数扱いなので applaudit（applaudir の3人称単数）"
+      },
+      {
+        "p": 2,
+        "fr": "À ParisLongchamp, on profite à la fois du sport et de la nature !",
+        "kana": "ア パリロンシャン、オン プロフィット ア ラ フォワ デュ スポール エ ドゥ ラ ナテュール！",
+        "ja": "パリロンシャンでは、スポーツと自然の両方を満喫できます！",
+        "note": "profiter de（〜を楽しむ・満喫する）＋ le sport → du sport（縮約）、à la fois A et B（AとBの両方）"
+      }
+    ],
+    "vocab": [
+      { "fr": "un hippodrome", "kana": "アン ニポドローム", "ja": "競馬場" },
+      { "fr": "la piste en herbe", "kana": "ラ ピスト アン ネルブ", "ja": "芝コース" },
+      { "fr": "la pelouse", "kana": "ラ プルーズ", "ja": "芝生・芝生広場" },
+      { "fr": "les tribunes (f)", "kana": "レ トリビュヌ", "ja": "観覧スタンド" },
+      { "fr": "applaudir", "kana": "アプロディール", "ja": "拍手する" }
+    ],
+    "questions": [
+      {
+        "prompt": "パリロンシャン競馬場はどこにありますか？",
+        "choices": [
+          "パリの西側、ブローニュの森の中",
+          "パリの東側、ヴァンセンヌの森の中",
+          "パリの南側、リヨン駅のすぐ隣",
+          "ノルマンディー地方の海辺"
+        ],
+        "answer": 0,
+        "hint": "第1段落の1文目（À l'ouest de Paris ...）を確認しましょう。",
+        "explain": "À l'ouest de Paris, dans le grand bois de Boulogne（パリの西側、広いブローニュの森の中）とあります。"
+      },
+      {
+        "prompt": "日曜日の午後、広い芝生の上で人々は何をしていますか？",
+        "choices": [
+          "馬のセリ市を開いている",
+          "自転車のレースをしている",
+          "子どもたちが遊び、両親がピクニックの準備をしている",
+          "馬の朝の調教を見学している"
+        ],
+        "answer": 2,
+        "hint": "第2段落の1文目（Sur la grande pelouse ...）を読みましょう。",
+        "explain": "les enfants jouent pendant que les parents préparent un pique-nique（子どもたちが遊ぶ間、両親がピクニックの準備をする）とあります。"
+      },
+      {
+        "prompt": "馬たちがスタンドの前を通過するとき、観客は何をしますか？",
+        "choices": [
+          "静かに席を立つ",
+          "騎手たちに拍手を送る",
+          "パドックへ移動する",
+          "音楽を止めて時計を見る"
+        ],
+        "answer": 1,
+        "hint": "第2段落の3文目（Quand les chevaux passent ...）に注目しましょう。",
+        "explain": "tout le public applaudit les jockeys（観客全員が騎手たちに拍手する）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_08",
+    "grade": "5級",
+    "topic": "文化・競馬",
+    "title": "馬の街シャンティイと美しいお城",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "À quarante kilomètres au nord de Paris se trouve Chantilly, la capitale du cheval.",
+        "kana": "ア キャラント キロメートル オ ノール ドゥ パリ ス トルーヴ シャンティイ、ラ キャピタル デュ シュヴァル",
+        "ja": "パリの北40キロのところに、「馬の都」シャンティイがあります。",
+        "note": "au nord de（〜の北に）、se trouver（位置する）、de + le cheval → du cheval"
+      },
+      {
+        "p": 1,
+        "fr": "Dans cette petite ville calme, plus de deux mille cinq cents chevaux vivent et s'entraînent.",
+        "kana": "ダン セット プティット ヴィル カルム、プリュ ドゥ ドゥ ミル サンク サン シュヴォ ヴィーヴ エ サントレーヌ",
+        "ja": "この静かな小さな街では、2,500頭以上の馬が暮らし、トレーニングをしています。",
+        "note": "mille は複数でも -s が付かない。vivre（生きる・暮らす）と s'entraîner（練習・調教する）の3人称複数"
+      },
+      {
+        "p": 1,
+        "fr": "Tôt le matin, on voit les chevaux galoper sur les pistes de sable dans la grande forêt.",
+        "kana": "ト ル マタン、オン ヴォワ レ シュヴォ ガロペ スュール レ ピスト ドゥ サーブル ダン ラ グランド フォレ",
+        "ja": "朝早くには、広い森の中の砂のコースで馬たちが駆ける姿を見ることができます。",
+        "note": "tôt le matin（朝早くに）、voir＋目的語＋不定詞（〜が…するのを見る）、de sable（砂の）"
+      },
+      {
+        "p": 1,
+        "fr": "L'hippodrome de Chantilly est juste devant un magnifique château entouré d'eau.",
+        "kana": "リポドローム ドゥ シャンティイ エ ジュスト ドゥヴァン タン マニフィック シャトー アントゥレ ド",
+        "ja": "シャンティイ競馬場は、水に囲まれた壮麗なお城のすぐ目の前にあります。",
+        "note": "juste devant（すぐ目の前に）、un château（城）"
+      },
+      {
+        "p": 2,
+        "fr": "À côté de l'hippodrome, il y a les Grandes Écuries, un bâtiment historique du dix-huitième siècle.",
+        "kana": "ア コテ ドゥ リポドローム、イ リ ア レ グランド ゼキュリ、アン バティマン イストリック デュ ディ ズュイティエム スィエクル",
+        "ja": "競馬場の隣には、18世紀の歴史的建造物である「大厩舎（グラン・ゼキュリ）」があります。",
+        "note": "à côté de（〜の隣に）、une écurie（厩舎・馬小屋）、le siècle（世紀）"
+      },
+      {
+        "p": 2,
+        "fr": "Aujourd'hui, ce lieu abrite le Musée Vivant du Cheval avec de beaux spectacles équestres.",
+        "kana": "オジュルドュイ、ス リユ アブリット ル ミュゼ ヴィヴァン デュ シュヴァル アヴェック ドゥ ボ スペクタクル ゼケストル",
+        "ja": "現在この場所には「生きている馬博物館」が入っており、美しい馬術ショーも行われます。",
+        "note": "abriter（収容する・入る）、un spectacle équestre（馬術ショー）"
+      },
+      {
+        "p": 2,
+        "fr": "En juin, Chantilly organise deux courses très célèbres : le Prix du Jockey Club et le Prix de Diane.",
+        "kana": "アン ジュアン、シャンティイ オルガニーズ ドゥ クルス トレ セレーブル：ル プリ デュ ジョケ クルブ エ ル プリ ドゥ ディアーヌ",
+        "ja": "6月にシャンティイでは、ジョッケクルブ賞とディアヌ賞という2つの非常に有名なレースが行われます。",
+        "note": "月名の前は en（en juin＝6月に）。それぞれフランスのダービーとオークスにあたる大レース"
+      },
+      {
+        "p": 2,
+        "fr": "À la fin de la visite, n'oubliez pas de goûter la vraie crème Chantilly !",
+        "kana": "ア ラ ファン ドゥ ラ ヴィズィット、ヌブリエ パ ドゥ グテ ラ ヴレ クレーム シャンティイ！",
+        "ja": "見学の最後には、本場のクレーム・シャンティイ（ホイップクリーム）を味わうのをお忘れなく！",
+        "note": "oublier de＋不定詞の否定命令（〜するのを忘れないで）、vrai の女性形 vraie"
+      }
+    ],
+    "vocab": [
+      { "fr": "s'entraîner", "kana": "サントレーネ", "ja": "トレーニングする・調教を受ける" },
+      { "fr": "le sable", "kana": "ル サーブル", "ja": "砂" },
+      { "fr": "un château", "kana": "アン シャトー", "ja": "お城（複数 châteaux）" },
+      { "fr": "une écurie", "kana": "ユヌ エキュリ", "ja": "厩舎・馬小屋" },
+      { "fr": "goûter", "kana": "グテ", "ja": "味わう・試食する" }
+    ],
+    "questions": [
+      {
+        "prompt": "シャンティイはパリのどちらの方角にありますか？",
+        "choices": [
+          "パリの南20キロ",
+          "パリの西10キロ",
+          "パリの北40キロ",
+          "パリの東50キロ"
+        ],
+        "answer": 2,
+        "hint": "第1段落の1文目（À quarante kilomètres au nord de Paris ...）を確認しましょう。",
+        "explain": "À quarante kilomètres au nord de Paris（パリの北40キロのところに）とあります。"
+      },
+      {
+        "prompt": "シャンティイ競馬場のすぐ目の前にある建物は何ですか？",
+        "choices": [
+          "水に囲まれた壮麗なお城",
+          "新しい地下鉄の駅",
+          "大きなガラスのピラミッド",
+          "海辺のホテル"
+        ],
+        "answer": 0,
+        "hint": "第1段落の4文目（juste devant ...）を読みましょう。",
+        "explain": "juste devant un magnifique château entouré d'eau（水に囲まれた壮麗なお城のすぐ目の前）とあります。"
+      },
+      {
+        "prompt": "大厩舎（Grandes Écuries）の中に現在入っている施設はどれですか？",
+        "choices": [
+          "古い図書館",
+          "生きている馬博物館",
+          "市立の映画館",
+          "大きな魚市場"
+        ],
+        "answer": 1,
+        "hint": "第2段落の2文目（ce lieu abrite ...）に注目しましょう。",
+        "explain": "ce lieu abrite le Musée Vivant du Cheval（この場所には生きている馬博物館が入っている）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_09",
+    "grade": "5級",
+    "topic": "文化・競馬",
+    "title": "秋の祭典・凱旋門賞（Prix de l'Arc de Triomphe）",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "Le premier dimanche d'octobre, tous les yeux du monde se tournent vers Paris.",
+        "kana": "ル プルミエ ディマンシュ ドクトーブル、トゥ レ ズィユ デュ モンド ス トゥルヌ ヴェール パリ",
+        "ja": "10月の第1日曜日、世界中のすべての視線がパリへと向けられます。",
+        "note": "le premier（第1の）、un œil の不規則複数形は des yeux（デ ズィユ）"
+      },
+      {
+        "p": 1,
+        "fr": "C'est le jour du Prix de l'Arc de Triomphe, la plus grande course sur herbe du monde.",
+        "kana": "セ ル ジュール デュ プリ ドゥ ラルク ドゥ トリヨンフ、ラ プリュ グランド クルス スュール エルブ デュ モンド",
+        "ja": "この日は世界最大の芝レース、凱旋門賞の日です。",
+        "note": "最上級 la plus grande course（最も大きなレース）、sur herbe（芝の上の）"
+      },
+      {
+        "p": 1,
+        "fr": "Cette course célèbre a lieu chaque année sur l'hippodrome de ParisLongchamp.",
+        "kana": "セット クルス セレーブル ア リユ シャック アネ スュール リポドローム ドゥ パリロンシャン",
+        "ja": "この有名なレースは毎年パリロンシャン競馬場で行われます。",
+        "note": "avoir lieu（開催される・行われる）、chaque année（毎年）"
+      },
+      {
+        "p": 1,
+        "fr": "Les meilleurs chevaux d'Europe et du Japon courent sur une distance de deux mille quatre cents mètres.",
+        "kana": "レ メユール シュヴォ ドゥロップ エ デュ ジャポン クール スュール ユヌ ディスタンス ドゥ ドゥ ミル キャトル サン メートル",
+        "ja": "ヨーロッパと日本の最高峰の馬たちが、2,400メートルの距離を走ります。",
+        "note": "meilleur（より良い・最高の）、courir の3人称複数 courent（語尾 -ent は無音）"
+      },
+      {
+        "p": 2,
+        "fr": "Dans les tribunes, on voit des drapeaux français, anglais, irlandais et japonais.",
+        "kana": "ダン レ トリビュヌ、オン ヴォワ デ ドラポ フランセ、アングレ、イルランデ エ ジャポネ",
+        "ja": "スタンドには、フランス、イギリス、アイルランド、そして日本の国旗が見られます。",
+        "note": "un drapeau（旗・国旗）、国籍の形容詞は小文字で始め、後ろに置く"
+      },
+      {
+        "p": 2,
+        "fr": "De nombreux fans viennent spécialement du Japon pour encourager les chevaux japonais.",
+        "kana": "ドゥ ノンブルー ファン ヴィエンヌ スペスィアルマン デュ ジャポン プール アンクラジェ レ シュヴォ ジャポネ",
+        "ja": "日本の馬たちを応援するため、日本からも数多くのファンが特別にやって来ます。",
+        "note": "de nombreux＋複数名詞（数多くの〜）、encourager（応援する・励ます）"
+      },
+      {
+        "p": 2,
+        "fr": "La course dure environ deux minutes et demie, mais l'émotion reste toute l'année.",
+        "kana": "ラ クルス デュール アンヴィロン ドゥ ミニュット エ ドゥミ、メ レモスィオン レスト トゥット ラネ",
+        "ja": "レースは約2分半続きますが、その感動は一年中残ります。",
+        "note": "durer（続く）、environ（約〜）、toute l'année（一年中）"
+      },
+      {
+        "p": 2,
+        "fr": "Gagner l'Arc de Triomphe est le plus grand rêve de tous les jockeys et entraîneurs !",
+        "kana": "ギャニェ ラルク ドゥ トリヨンフ エ ル プリュ グラン レーヴ ドゥ トゥ レ ジョケ エ アントレヌール！",
+        "ja": "凱旋門賞に勝つことは、すべての騎手と調教師にとって最大の夢です！",
+        "note": "gagner（勝つ）、un rêve（夢）、un entraîneur（調教師・トレーナー）"
+      }
+    ],
+    "vocab": [
+      { "fr": "avoir lieu", "kana": "アヴォワール リユ", "ja": "行われる・開催される" },
+      { "fr": "meilleur(e)", "kana": "メユール", "ja": "より良い・最高の" },
+      { "fr": "un drapeau", "kana": "アン ドラポ", "ja": "旗・国旗（複数 drapeaux）" },
+      { "fr": "encourager", "kana": "アンクラジェ", "ja": "応援する・励ます" },
+      { "fr": "un entraîneur", "kana": "アン ナントレヌール", "ja": "調教師・コーチ" }
+    ],
+    "questions": [
+      {
+        "prompt": "凱旋門賞（Prix de l'Arc de Triomphe）は毎年いつ開催されますか？",
+        "choices": [
+          "10月の第1日曜日",
+          "8月の第2日曜日",
+          "1月の最終日曜日",
+          "6月の第1土曜日"
+        ],
+        "answer": 0,
+        "hint": "第1段落の1文目（Le premier dimanche d'octobre ...）を確認しましょう。",
+        "explain": "Le premier dimanche d'octobre（10月の第1日曜日）とあります。"
+      },
+      {
+        "prompt": "凱旋門賞のレース距離は何メートルですか？",
+        "choices": [
+          "1,600メートル",
+          "2,000メートル",
+          "2,400メートル",
+          "3,000メートル"
+        ],
+        "answer": 2,
+        "hint": "第1段落の4文目にある数字（deux mille quatre cents mètres）を読みましょう。",
+        "explain": "deux mille quatre cents ＝ 2,000 + 400 ＝ 2,400メートルです。"
+      },
+      {
+        "prompt": "レースの所要時間について本文に書かれているものはどれですか？",
+        "choices": [
+          "約1分半",
+          "約2分半",
+          "約3分半",
+          "約5分"
+        ],
+        "answer": 1,
+        "hint": "第2段落の3文目（La course dure environ ...）に注目しましょう。",
+        "explain": "environ deux minutes et demie（約2分半）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_10",
+    "grade": "5級",
+    "topic": "文化・競馬",
+    "title": "海辺の街ドーヴィルと夏の競馬",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "En été, beaucoup de Parisiens vont à Deauville, une jolie ville au bord de la mer.",
+        "kana": "アン ネテ、ボク ドゥ パリズィアン ヴォン タ ドーヴィル、ユヌ ジョリ ヴィル オ ボール ドゥ ラ メール",
+        "ja": "夏になると、多くのパリっ子たちが海辺の美しい街ドーヴィルへ行きます。",
+        "note": "夏は en été、aller の3人称複数 vont、au bord de（〜のほとりに・〜辺に）"
+      },
+      {
+        "p": 1,
+        "fr": "Deauville se trouve en Normandie, une région célèbre pour ses haras et ses chevaux.",
+        "kana": "ドーヴィル ス トルーヴ アン ノルマンディ、ユヌ レジオン セレーブル プール セ アラ エ セ シュヴォ",
+        "ja": "ドーヴィルはノルマンディー地方にあり、この地域は牧場（種馬場）と馬で有名です。",
+        "note": "se trouver（位置する）、célèbre pour（〜で有名）、haras は有音の h なのでリエゾンしない"
+      },
+      {
+        "p": 1,
+        "fr": "En août, la ville organise un grand meeting de courses sur l'hippodrome de Deauville-La Touques.",
+        "kana": "アン ウット、ラ ヴィル オルガニーズ アン グラン ミーティング ドゥ クルス スュール リポドローム ドゥ ドーヴィル ラ トゥック",
+        "ja": "8月に、街はドーヴィル・ラ・トゥック競馬場で大きな競馬開催を行います。",
+        "note": "月名の前は en（en août＝8月に）、un grand meeting（大規模な開催）"
+      },
+      {
+        "p": 1,
+        "fr": "Chaque après-midi, les spectateurs regardent les courses sous le soleil d'été.",
+        "kana": "シャック アプレミディ、レ スペクタトゥール ルガルドゥ レ クルス ス ル ソレイユ デテ",
+        "ja": "毎日午後になると、観客たちは夏の太陽の下でレースを観戦します。",
+        "note": "chaque＋単数名詞（毎〜）、regarder は前置詞なしで目的語を直結"
+      },
+      {
+        "p": 2,
+        "fr": "Juste à côté de l'hippodrome, il y a aussi les grandes ventes de jeunes chevaux.",
+        "kana": "ジュスト ア コテ ドゥ リポドローム、イ リ ア オスィ レ グランド ヴァント ドゥ ジュヌ シュヴォ",
+        "ja": "競馬場のすぐ隣では、若馬の大きなセリ市も行われます。",
+        "note": "à côté de（〜の隣に）、複数形容詞の前で des → de（de jeunes chevaux）"
+      },
+      {
+        "p": 2,
+        "fr": "Des acheteurs viennent du Japon, d'Angleterre et des États-Unis pour choisir de futurs champions.",
+        "kana": "デ ザシュトゥール ヴィエンヌ デュ ジャポン、ダングルトゥール エ デ ゼタ ズュニ プール ショワズィール ドゥ フュテュール シャンピオン",
+        "ja": "日本、イギリス、アメリカからバイヤーたちが将来のチャンピオンを選ぶためにやって来ます。",
+        "note": "出身・出発の de：男性国名 du Japon、女性国名 d'Angleterre、複数国名 des États-Unis"
+      },
+      {
+        "p": 2,
+        "fr": "Après les courses, on marche sur les célèbres planches devant la plage.",
+        "kana": "アプレ レ クルス、オン マルシュ スュール レ セレーブル プランシュ ドゥヴァン ラ プラージュ",
+        "ja": "レースの後、人々は浜辺の前の有名な木道（ボードウォーク）を歩きます。",
+        "note": "主語 on（人々は）＋3人称単数 marche、devant（〜の前に）"
+      },
+      {
+        "p": 2,
+        "fr": "En août, Deauville est vraiment le rendez-vous de la mer et du cheval !",
+        "kana": "アン ウット、ドーヴィル エ ヴレマン ル ランデヴー ドゥ ラ メール エ デュ シュヴァル！",
+        "ja": "8月のドーヴィルは、まさに海と馬が出会う場所です！",
+        "note": "de + le cheval → du cheval（縮約）、le rendez-vous（待ち合わせ場所・集う場）"
+      }
+    ],
+    "vocab": [
+      { "fr": "au bord de la mer", "kana": "オ ボール ドゥ ラ メール", "ja": "海辺に" },
+      { "fr": "un haras", "kana": "アン アラ", "ja": "種馬場・牧場（s は発音しない）" },
+      { "fr": "une vente", "kana": "ユヌ ヴァント", "ja": "販売・セリ市" },
+      { "fr": "un acheteur", "kana": "アン ナシュトゥール", "ja": "買い手・バイヤー" },
+      { "fr": "les planches (f)", "kana": "レ プランシュ", "ja": "（ドーヴィル名物の）木道・板張り遊歩道" }
+    ],
+    "questions": [
+      {
+        "prompt": "ドーヴィルがあるノルマンディー地方は何で有名ですか？",
+        "choices": [
+          "高い山とスキー場",
+          "牧場（種馬場）と馬",
+          "古い地下鉄と駅",
+          "冬の雪祭り"
+        ],
+        "answer": 1,
+        "hint": "第1段落の2文目にある célèbre pour ... を確認しましょう。",
+        "explain": "célèbre pour ses haras et ses chevaux（牧場と馬で有名）とあります。"
+      },
+      {
+        "prompt": "ドーヴィルで大きな夏の競馬開催（ミーティング）が行われるのは何月ですか？",
+        "choices": ["5月", "6月", "8月", "10月"],
+        "answer": 2,
+        "hint": "第1段落の3文目の冒頭（En août）を読みましょう。",
+        "explain": "août は8月です。En août, la ville organise un grand meeting とあります。"
+      },
+      {
+        "prompt": "競馬場のすぐ隣では何が行われていますか？",
+        "choices": [
+          "若馬の大きなセリ市",
+          "無料の音楽コンサート",
+          "大きな魚市場",
+          "自転車のレース"
+        ],
+        "answer": 0,
+        "hint": "第2段落の1文目（Juste à côté de l'hippodrome ...）に注目しましょう。",
+        "explain": "il y a aussi les grandes ventes de jeunes chevaux（若馬の大きなセリ市もある）とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_11",
+    "grade": "5級",
+    "topic": "文化・競馬",
+    "title": "冬のヴァンセンヌ競馬場とアメリカ賞",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "À l'est de Paris, dans le bois de Vincennes, il y a un autre grand hippodrome : Paris-Vincennes.",
+        "kana": "ア レスト ドゥ パリ、ダン ル ボワ ドゥ ヴァンセンヌ、イ リ ア アン ノートル グラン ティポドローム：パリ ヴァンセンヌ",
+        "ja": "パリの東側、ヴァンセンヌの森の中に、もう一つの大きな競馬場、パリ・ヴァンセンヌがあります。",
+        "note": "à l'est de（〜の東に）、un autre（もう一つの）"
+      },
+      {
+        "p": 1,
+        "fr": "Ici, on ne court pas au galop : c'est le temple des courses de trot.",
+        "kana": "イスィ、オン ヌ クール パ オ ガロ：セ ル タンプル デ クルス ドゥ トロ",
+        "ja": "ここではギャロップ競走は行われません。ここは速歩（トロット）競走の殿堂です。",
+        "note": "courir の3人称単数 court、de + les courses → des courses（縮約）"
+      },
+      {
+        "p": 1,
+        "fr": "Dans une course de trot attelé, le driver est assis dans un petit sulky derrière le cheval.",
+        "kana": "ダン ズュヌ クルス ドゥ トロ アトレ、ル ドライヴァー エ タスィ ダン ザン プティ スュルキ デリエール ル シュヴァル",
+        "ja": "繋駕（けいが）速歩競走では、御者が馬の後ろにある小さな二輪馬車（サルキー）に座ります。",
+        "note": "être assis（座っている）、derrière（〜の後ろに）"
+      },
+      {
+        "p": 1,
+        "fr": "La piste de Vincennes est célèbre pour sa couleur noire et sa grande montée.",
+        "kana": "ラ ピスト ドゥ ヴァンセンヌ エ セレーブル プール サ クルール ノワール エ サ グランド モンテ",
+        "ja": "ヴァンセンヌのコースは、その黒い色と大きな上り坂で有名です。",
+        "note": "couleur（女性単数）→ 所有形容詞 sa・色形容詞 noire（後置き）、grande は前置き"
+      },
+      {
+        "p": 2,
+        "fr": "En hiver, le meeting d'hiver dure de novembre à mars avec de nombreuses courses.",
+        "kana": "アン ニヴェール、ル ミーティング ディヴェール デュール ドゥ ノヴァンブル ア マルス アヴェック ドゥ ノンブルーズ クルス",
+        "ja": "冬には、11月から3月まで数多くのレースが行われる冬季開催が続きます。",
+        "note": "冬は en hiver、durer（続く）、de ... à ...（〜から〜まで）"
+      },
+      {
+        "p": 2,
+        "fr": "Le grand événement de la saison est le Prix d'Amérique, le dernier dimanche de janvier.",
+        "kana": "ル グラン テヴェヌマン ドゥ ラ セゾン エ ル プリ ダメリック、ル デルニエ ディマンシュ ドゥ ジャンヴィエ",
+        "ja": "シーズンの最大のイベントは、1月の最終日曜日に行われるアメリカ賞です。",
+        "note": "le dernier（最後の）、janvier（1月）"
+      },
+      {
+        "p": 2,
+        "fr": "Même quand il fait très froid, quarante mille spectateurs viennent encourager les meilleurs trotteurs du monde.",
+        "kana": "メーム カン ティル フェ トレ フロワ、キャラント ミル スペクタトゥール ヴィエンヌ タンクラジェ レ メユール トロトゥール デュ モンド",
+        "ja": "とても寒い日でも、世界最高峰のトロッターたちを応援しに4万人の観客が集まります。",
+        "note": "mille（1,000）は複数でも -s が付かない。venir＋不定詞（〜しに来る）"
+      },
+      {
+        "p": 2,
+        "fr": "Avant la grande course, il y a un beau défilé et de la musique : l'ambiance est incroyable !",
+        "kana": "アヴァン ラ グランド クルス、イ リ ア アン ボ デフィレ エ ドゥ ラ ミュズィック：ランビアンス エ タンクロワイヤブル！",
+        "ja": "大レースの前には美しいパレードと音楽があり、会場の熱気は信じられないほどです！",
+        "note": "avant（〜の前に）、部分冠詞 de la musique、incroyable（信じられないほど素晴らしい）"
+      }
+    ],
+    "vocab": [
+      { "fr": "le trot attelé", "kana": "ル トロ アトレ", "ja": "繋駕（けいが）速歩競走" },
+      { "fr": "une montée", "kana": "ユヌ モンテ", "ja": "上り坂" },
+      { "fr": "durer", "kana": "デュレ", "ja": "続く" },
+      { "fr": "un événement", "kana": "アン ネヴェヌマン", "ja": "イベント・出来事" },
+      { "fr": "un défilé", "kana": "アン デフィレ", "ja": "パレード・行進" }
+    ],
+    "questions": [
+      {
+        "prompt": "パリ・ヴァンセンヌ競馬場では主にどんなレースが行われますか？",
+        "choices": [
+          "平地のギャロップ競走",
+          "障害レース",
+          "速歩（トロット）競走",
+          "芝の長距離レース"
+        ],
+        "answer": 2,
+        "hint": "第1段落の2文目（on ne court pas au galop ...）を確認しましょう。",
+        "explain": "c'est le temple des courses de trot（速歩競走の殿堂）とあります。"
+      },
+      {
+        "prompt": "アメリカ賞（Prix d'Amérique）はいつ開催されますか？",
+        "choices": [
+          "10月の第1日曜日",
+          "1月の最終日曜日",
+          "3月の第1土曜日",
+          "11月の最終日曜日"
+        ],
+        "answer": 1,
+        "hint": "第2段落の2文目にある le dernier dimanche de janvier を読みましょう。",
+        "explain": "le dernier dimanche de janvier（1月の最終日曜日）とあります。"
+      },
+      {
+        "prompt": "ヴァンセンヌ競馬場のコースの特徴として本文に書かれているものはどれですか？",
+        "choices": [
+          "白い砂と平坦なコース",
+          "緑の芝と大きな池",
+          "黒い色と大きな上り坂",
+          "海辺の砂浜コース"
+        ],
+        "answer": 2,
+        "hint": "第1段落の4文目（sa couleur noire et sa grande montée）に注目しましょう。",
+        "explain": "sa couleur noire et sa grande montée（その黒い色と大きな上り坂）で有名とあります。"
+      }
+    ]
+  },
+  {
+    "id": "r_g5_12",
+    "grade": "5級",
+    "topic": "文化・競馬",
+    "title": "フランスの競馬場で馬券を買う",
+    "sentences": [
+      {
+        "p": 1,
+        "fr": "À l'hippodrome, il est très facile de jouer une petite somme pour le plaisir.",
+        "kana": "ア リポドローム、イ レ トレ ファスィル ドゥ ジュエ ユヌ プティット ソム プール ル プレズィール",
+        "ja": "競馬場では、楽しみのために少額で馬券を買うのがとても簡単です。",
+        "note": "il est＋形容詞＋de＋不定詞（〜するのは…だ）、pour le plaisir（楽しみのために）"
+      },
+      {
+        "p": 1,
+        "fr": "D'abord, on va au rond de présentation pour observer les chevaux avant la course.",
+        "kana": "ダボール、オン ヴァ オ ロン ドゥ プレザンタスィオン プール オプセルヴェ レ シュヴォ アヴァン ラ クルス",
+        "ja": "まず、レースの前に馬を観察するためパドック（下見所）へ行きます。",
+        "note": "d'abord（最初に）、à + le rond → au rond（縮約）"
+      },
+      {
+        "p": 1,
+        "fr": "On regarde le numéro du cheval, sa forme et les couleurs de la casaque du jockey.",
+        "kana": "オン ルガルドゥ ル ニュメロ デュ シュヴァル、サ フォルム エ レ クルール ドゥ ラ カザック デュ ジョケ",
+        "ja": "馬番や馬の調子、そして騎手の勝負服の色を見ます。",
+        "note": "de + le cheval → du cheval、de + le jockey → du jockey"
+      },
+      {
+        "p": 1,
+        "fr": "Ensuite, on choisit un pari simple, par exemple « gagnant » ou « placé ».",
+        "kana": "アンスュイット、オン ショワズィ アン パリ サンプル、パール エグザンプル ギャニャン ウ プラセ",
+        "ja": "次に、例えば「単勝（ギャニャン）」や「複勝（プラセ）」のようなシンプルな馬券を選びます。",
+        "note": "ensuite（次に）、規則 -ir 動詞 choisir の3人称単数 choisit"
+      },
+      {
+        "p": 2,
+        "fr": "Avec un pari « gagnant », votre cheval doit finir premier pour gagner.",
+        "kana": "アヴェック アン パリ ギャニャン、ヴォトル シュヴァル ドワ フィニール プルミエ プール ギャニェ",
+        "ja": "「単勝」の馬券では、的中するために選んだ馬が1着でゴールしなければなりません。",
+        "note": "devoir の3人称単数 doit＋不定詞（〜しなければならない）"
+      },
+      {
+        "p": 2,
+        "fr": "Avec un pari « placé », votre cheval peut finir dans les trois premiers !",
+        "kana": "アヴェック アン パリ プラセ、ヴォトル シュヴァル プ フィニール ダン レ トロワ プルミエ！",
+        "ja": "「複勝」の馬券なら、選んだ馬は3着以内に入れば大丈夫です！",
+        "note": "pouvoir の3人称単数 peut、les trois premiers（上位3頭・3着以内）"
+      },
+      {
+        "p": 2,
+        "fr": "Au guichet, on dit simplement : « Bonjour, le numéro cinq placé pour deux euros, s'il vous plaît. »",
+        "kana": "オ ギシェ、オン ディ サンプルマン：「ボンジュール、ル ニュメロ サンク プラセ プール ドゥ ズーロ、スィル ヴ プレ」",
+        "ja": "窓口ではシンプルにこう言います。「こんにちは、5番の複勝を2ユーロお願いします。」",
+        "note": "dire の3人称単数 dit、le guichet（窓口）→ au guichet"
+      },
+      {
+        "p": 2,
+        "fr": "Pendant la course, tout le monde crie dans les tribunes : même avec deux euros, l'émotion est grande !",
+        "kana": "パンダン ラ クルス、トゥ ル モンド クリ ダン レ トリビュヌ：メーム アヴェック ドゥ ズーロ、レモスィオン エ グランド！",
+        "ja": "レース中、スタンドのみんなが声を上げて応援します。たとえ2ユーロでも、感動は大きいです！",
+        "note": "pendant（〜の間）、tout le monde は3人称単数扱い（crie）、émotion（女性名詞）→ grande"
+      }
+    ],
+    "vocab": [
+      { "fr": "le rond de présentation", "kana": "ル ロン ドゥ プレザンタスィオン", "ja": "パドック（下見所）" },
+      { "fr": "la casaque", "kana": "ラ カザック", "ja": "（騎手の）勝負服" },
+      { "fr": "un pari", "kana": "アン パリ", "ja": "馬券・賭け" },
+      { "fr": "gagnant / placé", "kana": "ギャニャン / プラセ", "ja": "単勝 / 複勝" },
+      { "fr": "un guichet", "kana": "アン ギシェ", "ja": "窓口" }
+    ],
+    "questions": [
+      {
+        "prompt": "レース前に馬の様子を観察するため、最初にどこへ行きますか？",
+        "choices": [
+          "パドック（下見所）",
+          "駅前のカフェ",
+          "お城の中庭",
+          "スタンドの売店"
+        ],
+        "answer": 0,
+        "hint": "第1段落の2文目（D'abord, on va au ...）を確認しましょう。",
+        "explain": "on va au rond de présentation（パドックへ行く）とあります。"
+      },
+      {
+        "prompt": "「複勝（placé）」の馬券について、本文に書かれている条件はどれですか？",
+        "choices": [
+          "1着にならなければならない",
+          "2着以内に入ればよい",
+          "3着以内に入ればよい",
+          "5着以内に入ればよい"
+        ],
+        "answer": 2,
+        "hint": "第2段落の2文目（dans les trois premiers）を読みましょう。",
+        "explain": "dans les trois premiers（3着以内）に入れば的中とあります。"
+      },
+      {
+        "prompt": "窓口で注文している馬券の内容として正しいものはどれですか？",
+        "choices": [
+          "5番の単勝を10ユーロ",
+          "5番の複勝を2ユーロ",
+          "2番の単勝を5ユーロ",
+          "3番の複勝を5ユーロ"
+        ],
+        "answer": 1,
+        "hint": "第2段落の3文目のセリフ（le numéro cinq placé pour deux euros）を確認しましょう。",
+        "explain": "le numéro cinq（5番）＋ placé（複勝）＋ pour deux euros（2ユーロ分）です。"
+      }
+    ]
   }
+]
 ]
