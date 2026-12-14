@@ -1,14 +1,13 @@
 /* =========================================================
-   Futsuken Study Suite — shared.js (v2.2)
-   全5アプリ共通エンジン（OS既定まかせモード / 同期再生化 /
-   voiceURI完全一致 / onvoiceschanged再描画 / 聴き比べ診断 /
-   設定同期 / 誤取込ガード / オフラインキャッシュ /
-   折りたたみ管理パネル / 弱点インボックス / 統合バックアップ）
+   Futsuken Study Suite — shared.js (v2.3)
+   全5アプリ共通エンジン（ホワイトリスト戻り先検証 / 同期音声再生 /
+   案3ハイブリッド運用UI / キャッシュ管理 / 非公式免責表示 /
+   設定同期 / 誤取込ガード / オフラインキャッシュ / 統合バックアップ）
    ========================================================= */
 (() => {
 'use strict';
 
-const SUITE_VER = 'v2.2';
+const SUITE_VER = 'v2.3';
 const OS_DEFAULT_URI = '__os_default__';
 
 const KEYS = Object.freeze({
@@ -29,6 +28,14 @@ const APPS = Object.freeze({
   EXAM: 'exam.html',
   SPEAKING: 'speaking.html'
 });
+
+const SAFE_BACK_TARGETS = new Set([
+  './', './index.html', 'index.html',
+  './reading.html', 'reading.html',
+  './grammar.html', 'grammar.html',
+  './exam.html', 'exam.html',
+  './speaking.html', 'speaking.html'
+]);
 
 const GRADES = Object.freeze(['5級', '4級', '3級', '準2級', '2級', '準1級', '1級']);
 const RATES = Object.freeze([1.0, 0.75, 0.5]);
@@ -86,7 +93,42 @@ function readLS(key, fallback) {
 
 function writeLS(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); return true; }
-  catch { showToast('保存容量エラー：バックアップをおすすめします'); return false; }
+  catch { showToast('保存容量エラー：不要キャッシュ削除かバックアップを実行してください'); return false; }
+}
+
+function getStorageUsage() {
+  let totalBytes = 0, cacheBytes = 0, cacheCount = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('futsuken_')) continue;
+      const v = localStorage.getItem(k) || '';
+      const bytes = (k.length + v.length) * 2;
+      totalBytes += bytes;
+      if (k.startsWith(KEYS.CACHE_PREFIX)) {
+        cacheBytes += bytes;
+        cacheCount++;
+      }
+    }
+  } catch {}
+  return {
+    totalKB: Math.round(totalBytes / 1024),
+    cacheKB: Math.round(cacheBytes / 1024),
+    cacheCount
+  };
+}
+
+function clearRemoteCache() {
+  let removed = 0;
+  try {
+    const targets = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(KEYS.CACHE_PREFIX)) targets.push(k);
+    }
+    targets.forEach(k => { localStorage.removeItem(k); removed++; });
+  } catch {}
+  return removed;
 }
 
 function downloadJson(filename, dataObj) {
@@ -118,7 +160,7 @@ function buildHref(appFile, paramsObj = {}) {
   });
   if (!sp.has('from')) {
     const selfFile = location.pathname.split('/').pop();
-    sp.set('from', selfFile && selfFile.endsWith('.html') ? selfFile : './');
+    sp.set('from', selfFile && SAFE_BACK_TARGETS.has(selfFile) ? selfFile : './index.html');
   }
   let baseDir = location.href.split(/[?#]/)[0];
   if (!baseDir.endsWith('/')) {
@@ -129,10 +171,16 @@ function buildHref(appFile, paramsObj = {}) {
   return qs ? `${baseDir}${appFile}?${qs}` : `${baseDir}${appFile}`;
 }
 
+/* ホワイトリスト検証済み戻り先リンク設定（XSS / オープンリダイレクト対策） */
 function initBackLink(elId = 'back-link') {
-  const from = new URLSearchParams(location.search).get('from');
   const el = document.getElementById(elId);
-  if (from && el) el.href = from;
+  if (!el) return;
+  const from = (new URLSearchParams(location.search).get('from') || '').trim();
+  if (SAFE_BACK_TARGETS.has(from)) {
+    el.href = from.startsWith('./') ? from : `./${from}`;
+  } else {
+    el.href = './index.html';
+  }
 }
 
 /* ---------- 2. 共通UI設定（速度・カナ・音声URI） ---------- */
@@ -170,7 +218,7 @@ function onPrefsSync(cb) {
   });
 }
 
-/* ---------- 3. 統一音声エンジン（v2.2：OS既定まかせ / 同期再生 / 診断） ---------- */
+/* ---------- 3. 統一音声エンジン（v2.3：シンプル・同期再生・案3運用ガイド付） ---------- */
 let playToken = 0;
 let lastVoiceSig = '';
 const voiceListeners = [];
@@ -185,15 +233,6 @@ const voiceQualityLabel = (v) => {
   if (/siri/i.test(t)) return 'Siri';
   return '標準';
 };
-
-function findBestAudrey(frList) {
-  return (
-    frList.find(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v))) ||
-    frList.find(v => /audrey/i.test(voiceTag(v)) && /enhanced|拡張/i.test(voiceTag(v))) ||
-    frList.find(v => /audrey/i.test(voiceTag(v))) ||
-    null
-  );
-}
 
 function selectFromLiveList(list) {
   const frList = list.filter(v => /^fr(-|_)?/i.test(v.lang));
@@ -216,15 +255,15 @@ function selectFromLiveList(list) {
 
   let fr = null;
   if (!isOsDefault) {
-    // voiceURI 完全一致のみを優先（同名音声の衝突を防止）
     const manual = voiceURI
       ? (frList.find(v => voiceKey(v) === voiceURI || v.voiceURI === voiceURI) || null)
       : null;
 
     fr =
       manual ||
-      findBestAudrey(frList) ||
-      frList.find(v => /premium|プレミアム|enhanced|拡張/i.test(voiceTag(v)) && /fr(-|_)FR/i.test(v.lang)) ||
+      frList.find(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v))) ||
+      frList.find(v => /audrey/i.test(voiceTag(v)) && /enhanced|拡張/i.test(voiceTag(v))) ||
+      frList.find(v => /audrey/i.test(voiceTag(v))) ||
       frList.find(v => /fr(-|_)FR/i.test(v.lang)) ||
       frList[0] || null;
   }
@@ -305,7 +344,6 @@ const speech = {
     return playToken;
   },
 
-  /* 同期・非同期の両対応発話コア（opts.sync=true時はタップ直後に同期speak実行） */
   speakOnce(text, lang = 'fr-FR', rate = 1.0, token = playToken, opts = {}) {
     if (!text || !('speechSynthesis' in window) || token !== playToken) {
       return Promise.resolve();
@@ -318,21 +356,12 @@ const speech = {
       const u = new SpeechSynthesisUtterance(String(text));
       u.rate = rate;
 
-      if (opts.forceOsDefault) {
-        // テストA / OS既定まかせ：u.voice を一切指定せず lang のみ渡す
+      const resolved = this.resolveLiveVoice(lang);
+      if (resolved.isOsDefault || !resolved.voice) {
         u.lang = lang;
-      } else if (opts.forceVoice) {
-        // テストB：指定インスタンスを直接セット（lang は必ず voice より前に揃える）
-        u.lang = opts.forceVoice.lang || lang;
-        u.voice = opts.forceVoice;
       } else {
-        const resolved = this.resolveLiveVoice(lang);
-        if (resolved.isOsDefault || !resolved.voice) {
-          u.lang = lang;
-        } else {
-          u.lang = resolved.voice.lang || lang;
-          u.voice = resolved.voice;
-        }
+        u.lang = resolved.voice.lang || lang;
+        u.voice = resolved.voice;
       }
 
       u.onend = done;
@@ -346,12 +375,7 @@ const speech = {
       } catch { done(); }
     });
 
-    if (opts.sync) {
-      // 単発再生：User Gesture コンテキストを切らさないよう待機せず同期発火
-      return runSpeak();
-    }
-
-    // 連続再生（ラジオ・全文読み上げ等）：再生中のときだけ短く待機して切替
+    if (opts.sync) return runSpeak();
     const hadActive = safeCancelSynthesis();
     return hadActive ? waitMs(60).then(runSpeak) : runSpeak();
   },
@@ -377,15 +401,12 @@ const speech = {
     const prefs = loadPrefs();
     const cur = voiceCache.fr;
     const isOsDef = prefs.voiceURI === OS_DEFAULT_URI;
-    const audrey = findBestAudrey(voiceCache.frList);
-
     const curLabel = isOsDef
-      ? 'OS既定まかせ（u.voice未指定・iPhone本体設定に委譲）'
+      ? 'OS既定まかせ（lang=fr-FR）'
       : cur
         ? `${cur.name} [${voiceQualityLabel(cur)} / ${cur.lang}]`
-        : '未取得（音声一覧を再取得を押してください）';
-
-    const hasAudreyPrem = voiceCache.frList.some(v => /audrey/i.test(voiceTag(v)) && /premium|プレミアム/i.test(voiceTag(v)));
+        : '標準音声（自動）';
+    const usage = getStorageUsage();
     const extraBtn = opts.extraBtnHtml || '';
 
     return `
@@ -395,10 +416,10 @@ const speech = {
           <span class="badge badge-gray">${SUITE_VER}</span>
         </div>
         <div class="field">
-          <label class="field-label" for="fk-set-voice">使用するフランス語音声</label>
+          <label class="field-label" for="fk-set-voice">ブラウザ内再生に使うフランス語音声</label>
           <select class="select" id="fk-set-voice">
-            <option value="" ${!prefs.voiceURI ? 'selected' : ''}>自動（Audrey プレミアム最優先）</option>
-            <option value="${OS_DEFAULT_URI}" ${isOsDef ? 'selected' : ''}>OS既定まかせ（u.voice未指定・iPhone本体設定を優先）</option>
+            <option value="" ${!prefs.voiceURI ? 'selected' : ''}>自動選択</option>
+            <option value="${OS_DEFAULT_URI}" ${isOsDef ? 'selected' : ''}>OS既定まかせ</option>
             ${voiceCache.frList.map(v => {
               const val = voiceKey(v);
               const sel = prefs.voiceURI === val || prefs.voiceURI === v.voiceURI;
@@ -406,39 +427,29 @@ const speech = {
             }).join('')}
           </select>
         </div>
-        <div class="muted" style="margin-bottom:8px;">現在の適用モード：<strong>${esc(curLabel)}</strong></div>
-
-        ${!hasAudreyPrem && voiceCache.frList.length ? `
-          <div class="hint-box" style="margin:0 0 10px;">
-            💡 ブラウザの一覧に <strong>Audrey（プレミアム）</strong> が見えていません。下の「テストA（OS既定まかせ）」でプレミアム音声が鳴る場合は、上のプルダウンを <strong>「OS既定まかせ」</strong> に切り替えてお使いください。
-          </div>
-        ` : ''}
-
-        <div class="grid-2" style="margin-bottom:8px;">
-          <button class="btn btn-primary btn-sm" data-fk="test-os">🔊 テストA：OS既定 (1.0x)</button>
-          <button class="btn btn-soft btn-sm" data-fk="test-audrey">🔊 テストB：Audrey直接 (1.0x)</button>
-        </div>
+        <div class="muted" style="margin-bottom:8px;">現在の適用音声：<strong>${esc(curLabel)}</strong></div>
         <div class="grid-2">
-          <button class="btn btn-sm" data-fk="test-current">▶ 現在の設定で再生</button>
+          <button class="btn btn-soft btn-sm" data-fk="test-voice">🔊 音声をテスト</button>
           <button class="btn btn-sm" data-fk="refresh-voices">🔄 音声一覧を再取得</button>
         </div>
         ${extraBtn ? `<div style="margin-top:8px;">${extraBtn}</div>` : ''}
+        <div class="explain-box" style="margin-top:10px;font-size:12.5px;color:var(--muted);">
+          💡 <strong>高品質音声（Audrey プレミアム等）の併用ヒント：</strong>iOSの仕様上、ブラウザ内再生は標準音声になります。長文や例文をプレミアム音声で確認したいときは、フランス語を長押し選択して iPhone 標準の「読み上げ」をご利用ください。
+        </div>
+      </div>
 
-        <details style="margin-top:10px;">
-          <summary class="muted" style="cursor:pointer;font-weight:600;">🔍 音声の診断情報を見る（検出 ${voiceCache.frList.length}件）</summary>
-          <div style="margin-top:6px;font-size:12px;color:var(--muted);max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--bg);">
-            <div style="margin-bottom:4px;"><strong>エンジン：</strong><code>shared.js ${SUITE_VER}</code></div>
-            <div style="margin-bottom:4px;"><strong>保存設定：</strong><code>${esc(prefs.voiceURI || '(自動)')}</code></div>
-            <div style="margin-bottom:4px;"><strong>適用URI：</strong><code>${esc(isOsDef ? '(u.voice未指定 / lang=fr-FR)' : (cur ? cur.voiceURI : 'なし'))}</code></div>
-            <div style="margin-bottom:6px;"><strong>Audrey候補：</strong><code>${esc(audrey ? `${audrey.name} | ${audrey.voiceURI}` : '未検出')}</code></div>
-            ${voiceCache.frList.map(v => `
-              <div style="padding:4px 0;border-top:1px solid var(--border);">
-                <strong>${esc(v.name)}</strong> [${voiceQualityLabel(v)}] (${esc(v.lang)} / local:${v.localService ? 'Y' : 'N'} / def:${v.default ? 'Y' : 'N'})<br>
-                <code>${esc(v.voiceURI)}</code>
-              </div>
-            `).join('') || '<div>フランス語音声が未検出です</div>'}
-          </div>
-        </details>
+      <div class="card">
+        <div class="card-title">
+          <span>端末ストレージ・オフラインキャッシュ</span>
+          <span class="badge badge-gray">計 約 ${usage.totalKB} KB</span>
+        </div>
+        <div class="between" style="margin-bottom:8px;">
+          <span class="muted">外部JSONキャッシュ：${usage.cacheCount}件（約 ${usage.cacheKB} KB）</span>
+          <button class="btn btn-sm" data-fk="clear-cache" ${usage.cacheCount ? '' : 'disabled'}>キャッシュ消去</button>
+        </div>
+        <div class="muted" style="font-size:11.5px;line-height:1.5;border-top:1px solid var(--border);padding-top:8px;">
+          ※ 本ツールは個人学習用の非公式Webアプリです。公益財団法人フランス語教育振興協会（APEF）、日本政府観光局（JNTO）等の関係機関とは一切関係ありません。学習履歴はすべてお使いの端末内（localStorage）にのみ保存され、外部サーバーへ送信されません。制度・実務に関わる設問は最新の公式要項をあわせてご確認ください。
+        </div>
       </div>
     `;
   },
@@ -454,12 +465,8 @@ const speech = {
       if (ev.target && ev.target.id === 'fk-set-voice') {
         const val = ev.target.value;
         savePrefs({ voiceURI: val });
-        if (val === OS_DEFAULT_URI) {
-          showToast('音声を「OS既定まかせ」に変更しました');
-        } else {
-          const cur = this.getFrVoice();
-          showToast(cur ? `音声を ${cur.name} [${voiceQualityLabel(cur)}] に変更しました` : '音声設定を保存しました');
-        }
+        const cur = this.getFrVoice();
+        showToast(val === OS_DEFAULT_URI ? '音声を「OS既定まかせ」に変更しました' : (cur ? `音声を ${cur.name} に変更しました` : '音声設定を保存しました'));
         notifyVoiceListeners();
       }
     });
@@ -468,37 +475,25 @@ const speech = {
       const el = ev.target.closest('[data-fk]');
       if (!el) return;
       const act = el.dataset.fk;
-      const sample = "Bonjour ! Je m'appelle Audrey. Bon courage pour vos études !";
 
-      if (act === 'test-os') {
-        showToast('テストA：OS既定まかせ（u.voice未指定・1.0x）');
-        this.speak(sample, 'fr-FR', 1.0, { forceOsDefault: true });
-      } else if (act === 'test-audrey') {
+      if (act === 'test-voice') {
         this.pickVoices();
-        const audrey = findBestAudrey(voiceCache.frList);
-        if (!audrey) {
-          showToast('一覧にAudreyが見つかりません（診断情報を確認）');
-          return;
-        }
-        showToast(`テストB：${audrey.name} [${voiceQualityLabel(audrey)}] 直接指定`);
-        this.speak(sample, audrey.lang || 'fr-FR', 1.0, { forceVoice: audrey });
-      } else if (act === 'test-current' || act === 'test-voice') {
-        this.pickVoices();
-        const label = voiceCache.isOsDefault
-          ? 'OS既定まかせ'
-          : (voiceCache.fr ? `${voiceCache.fr.name} [${voiceQualityLabel(voiceCache.fr)}]` : '既定音声');
-        showToast(`現在設定で再生：${label}`);
-        this.speak(sample, 'fr-FR', loadPrefs().rate);
+        const label = voiceCache.isOsDefault ? 'OS既定まかせ' : (voiceCache.fr ? voiceCache.fr.name : '既定音声');
+        showToast(`テスト再生：${label}`);
+        this.speak("Bonjour ! Bon courage pour vos études de français !", 'fr-FR', loadPrefs().rate);
       } else if (act === 'refresh-voices') {
         this.pickVoices(false);
         showToast(`フランス語音声を ${this.getFrVoices().length} 件検出しました`);
+        notifyVoiceListeners();
+      } else if (act === 'clear-cache') {
+        const removed = clearRemoteCache();
+        showToast(removed ? `オフラインキャッシュ ${removed}件を消去しました（学習履歴は保持）` : '消去対象のキャッシュはありません');
         notifyVoiceListeners();
       }
     });
   }
 };
 
-// 起動時遅延ポーリング＋onvoiceschangedで自動再描画
 if ('speechSynthesis' in window) {
   speech.pickVoices(false);
   let tries = 0;
@@ -774,7 +769,7 @@ function restoreSuiteBackup(parsed) {
 window.FK = Object.freeze({
   SUITE_VER, OS_DEFAULT_URI, KEYS, APPS, GRADES, RATES, ACCENTS,
   esc, fmtRate, fmtClock, fmtYMD, todayStr, diffDays, waitMs, shuffle, normText, normNum,
-  readLS, writeLS, downloadJson, showToast, buildHref, initBackLink,
+  readLS, writeLS, getStorageUsage, clearRemoteCache, downloadJson, showToast, buildHref, initBackLink,
   loadPrefs, savePrefs, cycleRate, onPrefsSync,
   speech, renderCustomManager, loadRemoteJsonFiles, parseJsonInput, detectJsonType,
   markStudyToday, getInbox, pushToInbox, removeFromInbox, clearInbox,
