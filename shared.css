@@ -1,7 +1,7 @@
 /* =========================================================
-   Futsuken Study Suite — shared.css (v2.3)
+   Futsuken Study Suite — shared.css (v2.4)
    全5アプリ共通デザイン（CSS変数・レイアウト・ボタン・
-   カード・バッジ・フォーム・モーダル/トースト・赤シート）
+   カード・バッジ・フォーム・トースト・赤シート・日付入力対策）
    ========================================================= */
 :root {
   --bg: #f4f6f9;
@@ -171,8 +171,20 @@ button, input, select, textarea { font-family: inherit; color: var(--text); }
 .field:last-child { margin-bottom: 0; }
 .field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
 .input, .select, .textarea {
-  width: 100%; border: 1px solid #cbd5e1; border-radius: 10px;
+  width: 100%; min-width: 0; max-width: 100%;
+  border: 1px solid #cbd5e1; border-radius: 10px;
   padding: 10px 12px; font-size: 15px; background: var(--card);
+}
+input[type="date"].input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
 }
 .select {
   appearance: none; -webkit-appearance: none; padding-right: 34px;
